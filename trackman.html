@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TrackMan Numbers Explained | Caleb Kimmel Golf</title>
+  <meta name="claude:search" content="A learning page on a golf coach's website that explains TrackMan launch monitor numbers in plain language for GolfTRK members: speed, launch, spin, club path, face angle, and results, with simple diagrams and a PGA Tour reference table.">
+  <meta name="description" content="What your TrackMan numbers mean, in plain English. A guide for GolfTRK members from TrackMan Level 2 certified coach Caleb Kimmel.">
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* TrackMan page only (kept here so it doesn't touch shared styles) */
+    .tm-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; counter-reset: s; }
+    .tm-steps li { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 20px 20px 18px; counter-increment: s; }
+    .tm-steps li::before { content: counter(s); display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--green); color: #fff; font-weight: 600; margin-bottom: 12px; }
+    .tm-steps strong { display: block; color: var(--green); font-weight: 600; margin-bottom: 4px; }
+    .tm-steps p { margin: 0; font-size: 16px; }
+    .modules { align-items: start; }
+    .metric .unit { display: inline-block; font-size: 13px; font-weight: 600; color: var(--muted); background: var(--gray); border-radius: 999px; padding: 3px 10px; margin: -4px 0 12px; }
+    .metric .tip { border-left: 3px solid var(--green); padding-left: 12px; margin-top: 14px; }
+    .tm-figure { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 22px; margin: 0 0 24px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 28px; align-items: center; }
+    .tm-figure svg { width: 100%; height: auto; max-width: 420px; margin: 0 auto; display: block; }
+    .tm-figure h3 { margin: 0 0 10px; color: var(--green); font-size: 22px; font-weight: 600; }
+    .tm-figure p { margin: 0 0 10px; }
+    .tm-figure figcaption { font-size: 14px; color: var(--muted); }
+    .tm-table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 10px; overflow: hidden; font-size: 16px; }
+    .tm-table th, .tm-table td { padding: 12px 14px; text-align: right; border-bottom: 1px solid var(--line); white-space: nowrap; }
+    .tm-table th:first-child, .tm-table td:first-child { text-align: left; }
+    .tm-table thead th { background: var(--green); color: #fff; font-weight: 600; }
+    .tm-table tbody tr:last-child td { border-bottom: 0; }
+    @media (max-width: 760px) { .tm-figure { grid-template-columns: minmax(0, 1fr); } }
+  </style>
+</head>
+<body>
+
+  <!-- Shared header: copy to every page -->
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html">
+        <img src="images/logo-mark.png" alt="" width="39" height="43">
+        <span>CALEB KIMMEL</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="trackman.html" aria-current="page">TrackMan</a>
+        <a href="tour.html">TRK Tour</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- DRAFT: all written content on this page is a draft for Caleb to review -->
+    <section class="page-head">
+      <div class="wrap">
+        <h1>Your TrackMan Numbers, Explained</h1>
+        <p>A plain-English guide for GolfTRK members. What each number means, why it matters, and which ones to look at first.</p>
+        <nav class="jump" aria-label="On this page">
+          <a href="#start">Start here</a>
+          <a href="#speed">Speed</a>
+          <a href="#launch">Launch &amp; spin</a>
+          <a href="#direction">Direction &amp; curve</a>
+          <a href="#results">Results</a>
+          <a href="#tour">Tour numbers</a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- DRAFT -->
+    <section class="block" id="start">
+      <div class="wrap">
+        <h2>Start here</h2>
+        <p class="lead">TrackMan shows a lot of numbers. You don't need all of them. Here's how to read the screen without getting lost.</p>
+        <ol class="tm-steps">
+          <li><strong>Club numbers vs. ball numbers</strong><p>Club numbers (club speed, path, face, attack angle) tell you <em>what you did</em>. Ball numbers (ball speed, launch, spin, carry) tell you <em>what happened</em>.</p></li>
+          <li><strong>Plus and minus</strong><p>For direction numbers, plus (+) means right and minus (&minus;) means left of your target. For up and down numbers, plus means up and minus means down.</p></li>
+          <li><strong>Look at patterns, not one shot</strong><p>Hit 5 to 10 balls and look at the average. One great or bad swing doesn't tell you much.</p></li>
+          <li><strong>Pick one number to work on</strong><p>Most players should start with <b>smash factor</b> (contact) and <b>face to path</b> (curve). Fix those and a lot of other numbers get better too.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- DRAFT -->
+    <section class="block section-gray" id="speed">
+      <div class="wrap">
+        <h2>Speed &amp; contact</h2>
+        <p class="lead">How fast you swing, how fast the ball leaves, and how well you hit the middle of the face.</p>
+        <div class="modules">
+          <article class="module metric">
+            <h3>Club Speed</h3>
+            <span class="unit">mph</span>
+            <p>How fast the clubhead is moving just before it hits the ball.</p>
+            <p>More club speed gives you the <em>potential</em> to hit it farther. It's your engine.</p>
+          </article>
+          <article class="module metric">
+            <h3>Ball Speed</h3>
+            <span class="unit">mph</span>
+            <p>How fast the ball is moving right after it leaves the face.</p>
+            <p>This is the biggest single factor in how far the ball goes. It comes from club speed <em>and</em> how well you strike it.</p>
+          </article>
+          <article class="module metric">
+            <h3>Smash Factor</h3>
+            <span class="unit">ball speed &divide; club speed</span>
+            <p>Your contact score. Two players can swing the same speed, and the one who hits the center of the face gets more ball speed.</p>
+            <p>With a driver, about 1.50 is close to the top end. Irons are lower, because they have more loft.</p>
+            <p class="tip">Low smash factor? Work on center contact before you try to swing faster.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- DRAFT -->
+    <section class="block" id="launch">
+      <div class="wrap">
+        <h2>Launch &amp; spin</h2>
+        <p class="lead">How high the ball starts and how much it spins. Together these decide how the ball flies and where it stops.</p>
+        <div class="modules">
+          <article class="module metric">
+            <h3>Launch Angle</h3>
+            <span class="unit">degrees</span>
+            <p>How steeply the ball takes off compared to the ground.</p>
+            <p>Too low and the ball doesn't stay in the air. Too high and you lose distance. The right number depends on the club and your speed.</p>
+          </article>
+          <article class="module metric">
+            <h3>Spin Rate</h3>
+            <span class="unit">rpm</span>
+            <p>How fast the ball is spinning backward after it leaves the face.</p>
+            <p>Drivers want less spin so the ball keeps going. Wedges want more spin so the ball stops on the green.</p>
+          </article>
+          <article class="module metric">
+            <h3>Attack Angle</h3>
+            <span class="unit">degrees</span>
+            <p>Whether the club is moving down (&minus;) or up (+) when it hits the ball.</p>
+            <p>Irons and wedges should hit slightly down so you strike ball first, then turf. Many players gain distance with the driver by hitting slightly up.</p>
+          </article>
+          <article class="module metric">
+            <h3>Dynamic Loft</h3>
+            <span class="unit">degrees</span>
+            <p>How much loft the clubface actually has at impact. It's often different from the loft stamped on the club.</p>
+            <p>Hands ahead of the ball lowers it. Flipping the wrists adds it.</p>
+          </article>
+          <article class="module metric">
+            <h3>Spin Loft</h3>
+            <span class="unit">degrees</span>
+            <p>The difference between where the face points up and down (dynamic loft) and where the club is moving (attack angle).</p>
+            <p>More spin loft means more spin. It's a big reason one player's 7-iron spins more than another's.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- DRAFT -->
+    <section class="block section-gray" id="direction">
+      <div class="wrap">
+        <h2>Direction &amp; curve</h2>
+        <p class="lead">Why the ball starts where it does and why it curves. This is where TrackMan helps the most.</p>
+
+        <figure class="tm-figure">
+          <svg viewBox="0 0 400 300" role="img" aria-labelledby="pathTitle pathDesc">
+            <title id="pathTitle">Club path seen from above</title>
+            <desc id="pathDesc">A ball with the target straight up the page. A green arrow moving right of the target line is labeled plus, in-to-out. A gray arrow straight along the target line is labeled zero. A dark arrow moving left is labeled minus, out-to-in.</desc>
+            <defs>
+              <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker>
+            </defs>
+            <text x="200" y="22" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="14" font-weight="600" fill="#1A3E24">TARGET</text>
+            <line x1="200" y1="34" x2="200" y2="280" stroke="#e2e4e0" stroke-width="2" stroke-dasharray="6 6"/>
+            <line x1="148" y1="262" x2="252" y2="78" stroke="#1A3E24" stroke-width="5" stroke-linecap="round" marker-end="url(#ah)"/>
+            <line x1="200" y1="262" x2="200" y2="70" stroke="#9aa19b" stroke-width="5" stroke-linecap="round" marker-end="url(#ah)"/>
+            <line x1="252" y1="262" x2="148" y2="78" stroke="#5b625c" stroke-width="5" stroke-linecap="round" marker-end="url(#ah)"/>
+            <circle cx="200" cy="170" r="11" fill="#fff" stroke="#1c211d" stroke-width="2"/>
+            <text x="262" y="92" font-family="Montserrat, sans-serif" font-size="14" font-weight="600" fill="#1A3E24">+ In-to-out</text>
+            <text x="138" y="92" text-anchor="end" font-family="Montserrat, sans-serif" font-size="14" font-weight="600" fill="#5b625c">&minus; Out-to-in</text>
+            <text x="200" y="298" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="13" fill="#5b625c">0 = straight down the target line</text>
+          </svg>
+          <div>
+            <h3>Club Path</h3>
+            <p>The direction the clubhead is moving, left or right, when it hits the ball. It's measured against your target line.</p>
+            <p><b>Plus (+)</b> means the club is moving right of the target. For a right-handed golfer that's "in-to-out." <b>Minus (&minus;)</b> means moving left, or "out-to-in."</p>
+            <p>A draw needs an in-to-out path. A fade needs an out-to-in path. A perfect zero isn't always the goal. Many coaches like a few degrees one way so your shot curves in a predictable direction.</p>
+            <figcaption>Diagram for a right-handed golfer, seen from above. Learn more in TrackMan's <a href="https://www.trackman.com/blog/golf/club-path" rel="noopener">What is Club Path?</a> article.</figcaption>
+          </div>
+        </figure>
+
+        <div class="modules">
+          <article class="module metric">
+            <h3>Face Angle</h3>
+            <span class="unit">degrees</span>
+            <p>Where the clubface is pointing, left or right, at impact. It's measured against your target line. Plus (+) means pointing right, or "open" for a right-handed golfer. Minus (&minus;) means pointing left, or "closed."</p>
+            <p>This is the number one factor in where the ball <em>starts</em>. The ball takes off very close to where the face points.</p>
+            <p>Zero isn't always the goal. A fade usually starts a little left, so the face is a little left. A draw usually starts a little right, so the face is a little right.</p>
+            <p class="tip">Ball starting way off line? Check where your face is aimed at setup first. Many players aim it left without knowing.</p>
+            <p><a href="https://www.trackman.com/blog/golf/what-is-face-angle" rel="noopener">More from TrackMan: What is Face Angle?</a></p>
+          </article>
+          <article class="module metric">
+            <h3>Face to Path</h3>
+            <span class="unit">degrees</span>
+            <p>Face angle compared to club path. This is what makes the ball curve.</p>
+            <ul>
+              <li>Face to path <b>plus</b>: ball curves right.</li>
+              <li>Face to path <b>minus</b>: ball curves left.</li>
+              <li>Close to <b>zero</b>: ball flies fairly straight.</li>
+            </ul>
+            <p class="tip">Slicing it? Check this number first.</p>
+          </article>
+          <article class="module metric">
+            <h3>Launch Direction</h3>
+            <span class="unit">degrees</span>
+            <p>Which way the ball starts, left or right of the target. It mostly follows the face, with some help from the path.</p>
+          </article>
+          <article class="module metric">
+            <h3>Spin Axis</h3>
+            <span class="unit">degrees</span>
+            <p>The tilt of the ball's spin. Tilted right (+) and the ball curves right. Tilted left (&minus;) and it curves left.</p>
+            <p>It mostly comes from face to path.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- DRAFT -->
+    <section class="block" id="results">
+      <div class="wrap">
+        <h2>Results</h2>
+        <p class="lead">What the ball actually did. These are the numbers you'll use on the course.</p>
+        <div class="modules">
+          <article class="module metric">
+            <h3>Carry</h3>
+            <span class="unit">yards</span>
+            <p>How far the ball flies in the air before it lands.</p>
+            <p class="tip">Learn your carry number for every club. It's the most useful thing you can take from TrackMan to the course.</p>
+          </article>
+          <article class="module metric">
+            <h3>Total</h3>
+            <span class="unit">yards</span>
+            <p>Carry plus roll. Roll changes a lot with firm or soft ground, so use carry for picking clubs.</p>
+          </article>
+          <article class="module metric">
+            <h3>Max Height</h3>
+            <span class="unit">feet / yards</span>
+            <p>The highest point of the ball flight. Enough height helps the ball land softly and hold the green.</p>
+          </article>
+          <article class="module metric">
+            <h3>Landing Angle</h3>
+            <span class="unit">degrees</span>
+            <p>How steeply the ball comes down. Steeper landings stop faster on the green.</p>
+          </article>
+          <article class="module metric">
+            <h3>Side</h3>
+            <span class="unit">yards</span>
+            <p>How far left (&minus;) or right (+) of your target the ball landed. Look at your spread over 10 shots to see how consistent you are.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- DRAFT: numbers from TrackMan's published PGA Tour averages table -->
+    <section class="block section-gray" id="tour">
+      <div class="wrap">
+        <h2>What the pros average</h2>
+        <p class="lead">These are TrackMan's PGA Tour averages. They're a reference point, not a goal. Your best numbers depend on your speed and your game.</p>
+        <div class="scroll">
+          <table class="tm-table">
+            <thead>
+              <tr><th scope="col">Number</th><th scope="col">Driver</th><th scope="col">7-iron</th><th scope="col">Pitching wedge</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Club speed</td><td>113 mph</td><td>90 mph</td><td>83 mph</td></tr>
+              <tr><td>Ball speed</td><td>167 mph</td><td>120 mph</td><td>102 mph</td></tr>
+              <tr><td>Smash factor</td><td>1.48</td><td>1.33</td><td>1.23</td></tr>
+              <tr><td>Attack angle</td><td>&minus;1.3&deg;</td><td>&minus;4.3&deg;</td><td>&minus;5.0&deg;</td></tr>
+              <tr><td>Launch angle</td><td>10.9&deg;</td><td>16.3&deg;</td><td>24.2&deg;</td></tr>
+              <tr><td>Spin rate</td><td>2,686 rpm</td><td>7,097 rpm</td><td>9,304 rpm</td></tr>
+              <tr><td>Max height</td><td>32 yds</td><td>32 yds</td><td>29 yds</td></tr>
+              <tr><td>Landing angle</td><td>38&deg;</td><td>50&deg;</td><td>52&deg;</td></tr>
+              <tr><td>Carry</td><td>275 yds</td><td>172 yds</td><td>136 yds</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="source">Source: <a href="https://support.trackmangolf.com/hc/en-us/article_attachments/7349802113051" rel="noopener">TrackMan PGA Tour averages</a>. TrackMan's <a href="https://www.trackman.com/blog/golf/introducing-updated-tour-averages" rel="noopener">2023 update</a> shows tour players now hitting driver a little faster with less spin. Definitions on this page are based on <a href="https://www.trackman.com/blog/golf/40-trackman-parameters" rel="noopener">TrackMan's parameter guide</a>, written in plain English.</p>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="wrap">
+        <h2>Want help reading your numbers?</h2>
+        <a class="btn" href="index.html#contact">Book a session with Caleb</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Shared footer: copy to every page -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>&copy; 2026 Caleb Kimmel Golf &middot; Kansas City</span>
+      <nav aria-label="Footer">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="trackman.html">TrackMan</a>
+        <a href="tour.html">TRK Tour</a>
+      </nav>
+    </div>
+  </footer>
+
+</body>
+</html>
