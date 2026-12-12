@@ -19,12 +19,16 @@
     .tm-steps strong { display: block; color: var(--green); font-weight: 600; margin-bottom: 4px; }
     .tm-steps p { margin: 0; font-size: 16px; }
     .modules { align-items: start; }
-    .metric .unit { display: inline-block; font-size: 13px; font-weight: 600; color: var(--muted); background: var(--gray); border-radius: 999px; padding: 3px 10px; margin: -4px 0 12px; }
+    .metric .unit { display: table; font-size: 13px; font-weight: 600; color: var(--muted); background: var(--gray); border-radius: 999px; padding: 3px 10px; margin: -4px 0 12px; }
     .metric .tip { border-left: 3px solid var(--green); padding-left: 12px; margin-top: 14px; }
     .tm-figure { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 22px; margin: 0 0 24px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 28px; align-items: center; }
     .tm-figure svg { width: 100%; height: auto; max-width: 420px; margin: 0 auto; display: block; }
     .tm-figure h3 { margin: 0 0 10px; color: var(--green); font-size: 22px; font-weight: 600; }
     .tm-figure p { margin: 0 0 10px; }
+    .tm-figure h4 { margin: 18px 0 6px; font-size: 16px; font-weight: 600; color: var(--green); }
+    .tm-figure ul { margin: 0 0 10px; padding-left: 20px; }
+    .tm-figure li { margin-bottom: 8px; }
+    .tm-smash { margin: 24px 0 0; align-items: start; }
     .tm-figure figcaption { font-size: 14px; color: var(--muted); }
     .tm-table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 10px; overflow: hidden; font-size: 16px; }
     .tm-table th, .tm-table td { padding: 10px 12px; text-align: right; border-bottom: 1px solid var(--line); white-space: nowrap; }
@@ -108,14 +112,43 @@
             <p>How fast the ball is moving right after it leaves the face.</p>
             <p>This is the biggest single factor in how far the ball goes. It comes from club speed <em>and</em> how well you strike it.</p>
           </article>
-          <article class="module metric">
+        </div>
+
+        <figure class="tm-figure tm-smash metric">
+          <svg viewBox="0 0 400 260" role="img" aria-labelledby="smashTitle smashDesc">
+            <title id="smashTitle">Same club speed, different smash factor</title>
+            <desc id="smashDesc">Two golfers both swing 100 mph. Golfer A has a smash factor of 1.40 and 140 mph ball speed. Golfer B has 1.50 and 150 mph ball speed, about 20 yards farther.</desc>
+            <g font-family="Montserrat, sans-serif">
+              <text x="20" y="28" font-size="13" fill="#5b625c">Both golfers swing 100 mph</text>
+              <text x="20" y="72" font-size="14" font-weight="600" fill="#1c211d">Golfer A</text>
+              <text x="20" y="90" font-size="12" fill="#5b625c">Smash 1.40</text>
+              <rect x="110" y="58" width="196" height="34" rx="6" fill="#9aa19b"/>
+              <text x="296" y="80" text-anchor="end" font-size="14" font-weight="600" fill="#fff">140 mph</text>
+              <text x="20" y="142" font-size="14" font-weight="600" fill="#1c211d">Golfer B</text>
+              <text x="20" y="160" font-size="12" fill="#5b625c">Smash 1.50</text>
+              <rect x="110" y="128" width="210" height="34" rx="6" fill="#1A3E24"/>
+              <text x="310" y="150" text-anchor="end" font-size="14" font-weight="600" fill="#fff">150 mph</text>
+              <text x="20" y="210" font-size="15" font-weight="600" fill="#1A3E24">About 20 more yards for Golfer B</text>
+              <text x="20" y="232" font-size="13" fill="#5b625c">Same swing speed. Better strike.</text>
+            </g>
+          </svg>
+          <div>
             <h3>Smash Factor</h3>
             <span class="unit">ball speed &divide; club speed</span>
-            <p>Your contact score. Two players can swing the same speed, and the one who hits the center of the face gets more ball speed.</p>
-            <p>With a driver, about 1.50 is close to the top end. Irons are lower, because they have more loft.</p>
-            <p class="tip">Low smash factor? Work on center contact before you try to swing faster.</p>
-          </article>
-        </div>
+            <p>How well you turn club speed into ball speed. Higher is better.</p>
+            <p><b>Driver:</b> aim for close to 1.50. That means a 100 mph swing makes about 150 mph of ball speed. <b>Pitching wedge:</b> closer to 1.25. More loft always means a lower smash factor, so don't compare clubs to each other.</p>
+            <p>For reference, TrackMan's combine data has the average male amateur around 1.44 with the driver, and scratch players around 1.49.</p>
+            <h4>What lowers your smash factor</h4>
+            <ul>
+              <li><b>Off-center contact.</b> Heel, toe, high, or low strikes lose speed. This is the most common cause.</li>
+              <li><b>Big face to path.</b> When the face and path point in very different directions, the club glances across the ball. Some of your energy goes into sidespin and curve instead of ball speed. A big slice usually comes with a low smash factor.</li>
+              <li><b>Too much spin loft.</b> Spin loft is the gap between where the face points up and where the club is moving. A bigger gap is another kind of glancing blow: more spin, less ball speed. That's why wedges (lots of spin loft) have lower smash than drivers (little spin loft). With a driver, adding loft at impact or hitting down on it raises spin loft and costs you speed.</li>
+              <li><b>Equipment.</b> If your contact, path, and spin loft all look good but smash is still low, your club may not fit you.</li>
+            </ul>
+            <p class="tip">Low smash factor? Fix the strike first, then check face to path and spin loft. Chasing more club speed can wait.</p>
+            <figcaption>Learn more in TrackMan's <a href="https://www.trackman.com/blog/smash-factor" rel="noopener">What is Smash Factor?</a> and <a href="https://www.trackman.com/blog/spin-loft" rel="noopener">What is Spin Loft?</a> articles.</figcaption>
+          </div>
+        </figure>
       </div>
     </section>
 
