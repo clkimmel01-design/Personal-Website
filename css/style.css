@@ -300,3 +300,14 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--green); outline
     url("../images/photos/course-sunset.jpg") center / cover no-repeat;
   padding: 96px 0;
 }
+
+/* Booking buttons */
+.btn-sm { padding: 10px 18px; min-height: 44px; font-size: 15px; }
+.site-header .header-book:hover { transform: none; box-shadow: none; }
+.btn-row.center { justify-content: center; }
+.book-lead { text-align: center; margin: -12px auto 24px; color: var(--muted); }
+.book-cta { text-align: center; margin: 0 0 36px; }
+.contact-or { text-align: center; margin: 0 0 18px; color: var(--muted); font-size: 15px; font-weight: 500; }
+@media (max-width: 600px) {
+  .header-book { display: none; }
+}
