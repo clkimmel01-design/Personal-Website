@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TRK Tour Leaderboard | Caleb Kimmel Golf Coaching</title>
+  <meta name="claude:search" content="Leaderboard page for a winter simulator golf league on a golf coach's website. Tabs switch between season points standings, each event's results, and team best ball standings. Clean white and deep green tables.">
+  <meta name="description" content="TRK Tour Winter Series 2026–27 leaderboard: season standings, event results, and team best ball.">
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Shared header: copy to every page -->
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html">
+        <img src="images/logo-mark.png" alt="" width="40" height="43">
+        <span>CALEB KIMMEL</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="learn.html">Learn the Game</a>
+        <a href="tour.html" aria-current="page">TRK Tour</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-head">
+      <div class="wrap">
+        <h1>TRK Tour Leaderboard</h1>
+        <p>Winter Series 2026–27 at GolfTRK. Updated December 12, 2026.</p>
+      </div>
+    </section>
+
+    <!-- Built by tools/build_tour.py from the TRK_Tour_Leaderboard sheet. Don't edit the tables by hand. -->
+    <div class="block tour">
+      <div class="wrap">
+        <div class="tabs scroll" role="tablist" aria-label="Leaderboards"><button role="tab" id="t-season" aria-controls="p-season" aria-selected="true">Season</button><button role="tab" id="t-event1" aria-controls="p-event1" aria-selected="false">Event 1</button><button role="tab" id="t-event2" aria-controls="p-event2" aria-selected="false">Event 2</button><button role="tab" id="t-event3" aria-controls="p-event3" aria-selected="false">Event 3</button><button role="tab" id="t-major" aria-controls="p-major" aria-selected="false">The Major</button><button role="tab" id="t-teams" aria-controls="p-teams" aria-selected="false">Teams</button><button role="tab" id="t-stroke" aria-controls="p-stroke" aria-selected="false">Stroke</button></div>
+
+      <section class="panel" role="tabpanel" id="p-season" aria-labelledby="t-season">
+        <h2>Season: Player of the Year race</h2>
+        <p class="info">Points: every player in an event&#x27;s field earns points (1st place earns the most). The Major counts double. Ties split points.</p>
+        <div class="scroll"><table class="lb"><thead><tr><th>Pos</th><th>Player</th><th>Facility</th><th class=n>Events</th><th class=n>Points</th><th class=n>Best</th></tr></thead><tbody>
+<tr><td>1</td><td>Owen Uridge</td><td>Overland Park</td><td class=n>2</td><td class=n>89</td><td class=n>1</td></tr>
+<tr><td>T2</td><td>Jack Becker</td><td>Overland Park</td><td class=n>2</td><td class=n>80.5</td><td class=n>4</td></tr>
+<tr><td>T2</td><td>Kevin Ahrens</td><td>Overland Park</td><td class=n>2</td><td class=n>80.5</td><td class=n>4</td></tr>
+<tr><td>4</td><td>Bill Reilly</td><td>Overland Park</td><td class=n>2</td><td class=n>80</td><td class=n>2</td></tr>
+<tr><td>5</td><td>Ian Seibert</td><td>Lenexa</td><td class=n>2</td><td class=n>78</td><td class=n>1</td></tr>
+<tr><td>6</td><td>Chris Morris</td><td>Overland Park</td><td class=n>2</td><td class=n>77</td><td class=n>3</td></tr>
+<tr><td>7</td><td>Pat Murphy</td><td>Overland Park</td><td class=n>3</td><td class=n>76</td><td class=n>2</td></tr>
+<tr><td>8</td><td>Ames Rolf</td><td>Overland Park</td><td class=n>2</td><td class=n>75.5</td><td class=n>7</td></tr>
+<tr><td>9</td><td>Chris Roark</td><td>Liberty</td><td class=n>2</td><td class=n>70</td><td class=n>8</td></tr>
+<tr><td>10</td><td>Brad Bingham</td><td>Overland Park</td><td class=n>2</td><td class=n>67.5</td><td class=n>8</td></tr>
+<tr><td>11</td><td>Scott Harrick</td><td>Overland Park</td><td class=n>2</td><td class=n>63.5</td><td class=n>4</td></tr>
+<tr><td>12</td><td>Ramsey Attaria</td><td>Lenexa</td><td class=n>2</td><td class=n>61</td><td class=n>11</td></tr>
+<tr><td>T13</td><td>Noah Hanny</td><td>Overland Park</td><td class=n>2</td><td class=n>59.5</td><td class=n>1</td></tr>
+<tr><td>T13</td><td>Chance Holland</td><td>Overland Park</td><td class=n>2</td><td class=n>59.5</td><td class=n>9</td></tr>
+<tr><td>15</td><td>Nic Mormando</td><td>Overland Park</td><td class=n>2</td><td class=n>56</td><td class=n>17</td></tr>
+<tr><td>16</td><td>Caleb Kimmel</td><td>Overland Park</td><td class=n>2</td><td class=n>53</td><td class=n>17</td></tr>
+<tr><td>17</td><td>David Tai</td><td>Overland Park</td><td class=n>3</td><td class=n>52.5</td><td class=n>4</td></tr>
+<tr><td>18</td><td>Craig Lamfers</td><td>Overland Park</td><td class=n>2</td><td class=n>49.5</td><td class=n>5</td></tr>
+<tr><td>19</td><td>Aaron Hollister</td><td>Overland Park</td><td class=n>2</td><td class=n>47</td><td class=n>3</td></tr>
+<tr><td>20</td><td>Brandon Foster</td><td>Overland Park</td><td class=n>2</td><td class=n>46.5</td><td class=n>11</td></tr>
+<tr><td>21</td><td>Ty Ritter</td><td>Lenexa</td><td class=n>2</td><td class=n>43</td><td class=n>13</td></tr>
+<tr><td>T22</td><td>Ryan Weldy</td><td>Liberty</td><td class=n>3</td><td class=n>42.5</td><td class=n>3</td></tr>
+<tr><td>T22</td><td>Ryan Eckroat</td><td>Lenexa</td><td class=n>2</td><td class=n>42.5</td><td class=n>22</td></tr>
+<tr><td>T24</td><td>Chandler Caldwell</td><td>Overland Park</td><td class=n>2</td><td class=n>41</td><td class=n>8</td></tr>
+<tr><td>T24</td><td>Wes Hampp</td><td>Overland Park</td><td class=n>2</td><td class=n>41</td><td class=n>15</td></tr>
+<tr><td>T24</td><td>Brandon Baum</td><td>Lenexa</td><td class=n>2</td><td class=n>41</td><td class=n>22</td></tr>
+<tr><td>27</td><td>Ben Jones</td><td>Overland Park</td><td class=n>2</td><td class=n>40</td><td class=n>9</td></tr>
+<tr><td>T28</td><td>Bryan Wassenberg</td><td>Overland Park</td><td class=n>3</td><td class=n>39</td><td class=n>1</td></tr>
+<tr><td>T28</td><td>Sean Dougherty</td><td>Lenexa</td><td class=n>2</td><td class=n>39</td><td class=n>17</td></tr>
+<tr><td>30</td><td>Paul Washington</td><td>Overland Park</td><td class=n>2</td><td class=n>38.5</td><td class=n>11</td></tr>
+<tr><td>31</td><td>Kyle Uhlig</td><td>Lenexa</td><td class=n>2</td><td class=n>37.5</td><td class=n>19</td></tr>
+<tr><td>32</td><td>Jim Clifford</td><td>Lenexa</td><td class=n>2</td><td class=n>36.5</td><td class=n>22</td></tr>
+<tr><td>33</td><td>Alec Nichols</td><td>Prairie Village</td><td class=n>2</td><td class=n>35</td><td class=n>25</td></tr>
+<tr><td>34</td><td>Sean Harman</td><td>Liberty</td><td class=n>2</td><td class=n>32.5</td><td class=n>22</td></tr>
+<tr><td>35</td><td>Nate Salts</td><td>Prairie Village</td><td class=n>2</td><td class=n>32</td><td class=n>28</td></tr>
+<tr><td>36</td><td>Jamie Byars</td><td>Overland Park</td><td class=n>1</td><td class=n>30</td><td class=n>17</td></tr>
+<tr><td>37</td><td>Peter McMullan</td><td>Overland Park</td><td class=n>2</td><td class=n>27</td><td class=n>31</td></tr>
+<tr><td>38</td><td>Hank Hansen</td><td>Overland Park</td><td class=n>1</td><td class=n>26</td><td class=n>22</td></tr>
+<tr><td>39</td><td>Jerrod Pearce</td><td>Overland Park</td><td class=n>3</td><td class=n>23.5</td><td class=n>5</td></tr>
+<tr><td>40</td><td>Pat Phelan</td><td>Liberty</td><td class=n>2</td><td class=n>20.5</td><td class=n>31</td></tr>
+<tr><td>T41</td><td>Bailey Jarrett</td><td>Lenexa</td><td class=n>1</td><td class=n>20</td><td class=n>28</td></tr>
+<tr><td>T41</td><td>Brandon Blanchard</td><td>Overland Park</td><td class=n>1</td><td class=n>20</td><td class=n>28</td></tr>
+<tr><td>T41</td><td>Jonathan Steele</td><td>Lenexa</td><td class=n>2</td><td class=n>20</td><td class=n>28</td></tr>
+<tr><td>44</td><td>Chad Barth</td><td>Lenexa</td><td class=n>2</td><td class=n>14.5</td><td class=n>38</td></tr>
+<tr><td>45</td><td>Maddox Sundet</td><td>Overland Park</td><td class=n>1</td><td class=n>10</td><td class=n>39</td></tr>
+<tr><td>46</td><td>Travis Morris</td><td>Lenexa</td><td class=n>2</td><td class=n>8.5</td><td class=n>36</td></tr>
+<tr><td>T47</td><td>Adam Venegas</td><td>Lenexa</td><td class=n>2</td><td class=n>7</td><td class=n>41</td></tr>
+<tr><td>T47</td><td>Andrew Warner</td><td>Overland Park</td><td class=n>2</td><td class=n>7</td><td class=n>39</td></tr>
+</tbody></table></div>
+      </section>
+      <section class="panel" role="tabpanel" id="p-event1" aria-labelledby="t-event1" hidden>
+        <h2>Event 1: Lofoten Links, Norway</h2>
+        <p class="info">Window: Nov 9 – Nov 22, 2026  ·  Players: 48  ·  Yet to play: 2</p>
+        <div class="scroll"><table class="lb"><thead><tr><th>Pos</th><th>Player</th><th>Facility</th><th class=n>Gross</th><th class=n>Net</th><th class=n>Points</th></tr></thead><tbody>
+<tr><td>1</td><td>Ian Seibert</td><td>Lenexa</td><td class=n>75</td><td class=n>64</td><td class=n>48</td></tr>
+<tr><td>T2</td><td>Bill Reilly</td><td>Overland Park</td><td class=n>73</td><td class=n>65</td><td class=n>46.5</td></tr>
+<tr><td>T2</td><td>Owen Uridge</td><td>Overland Park</td><td class=n>80</td><td class=n>65</td><td class=n>46.5</td></tr>
+<tr><td>T4</td><td>Kevin Ahrens</td><td>Overland Park</td><td class=n>79</td><td class=n>66</td><td class=n>44</td></tr>
+<tr><td>T4</td><td>Scott Harrick</td><td>Overland Park</td><td class=n>84</td><td class=n>66</td><td class=n>44</td></tr>
+<tr><td>T4</td><td>Jack Becker</td><td>Overland Park</td><td class=n>88</td><td class=n>66</td><td class=n>44</td></tr>
+<tr><td>7</td><td>Ames Rolf</td><td>Overland Park</td><td class=n>65</td><td class=n>67</td><td class=n>42</td></tr>
+<tr><td>T8</td><td>Chandler Caldwell</td><td>Overland Park</td><td class=n>76</td><td class=n>69</td><td class=n>40</td></tr>
+<tr><td>T8</td><td>Brad Bingham</td><td>Overland Park</td><td class=n>80</td><td class=n>69</td><td class=n>40</td></tr>
+<tr><td>T8</td><td>Chris Roark</td><td>Liberty</td><td class=n>87</td><td class=n>69</td><td class=n>40</td></tr>
+<tr><td>T11</td><td>Brandon Foster</td><td>Overland Park</td><td class=n>81</td><td class=n>70</td><td class=n>36.5</td></tr>
+<tr><td>T11</td><td>Ramsey Attaria</td><td>Lenexa</td><td class=n>84</td><td class=n>70</td><td class=n>36.5</td></tr>
+<tr><td>T11</td><td>Chris Morris</td><td>Overland Park</td><td class=n>91</td><td class=n>70</td><td class=n>36.5</td></tr>
+<tr><td>T11</td><td>Paul Washington</td><td>Overland Park</td><td class=n>92</td><td class=n>70</td><td class=n>36.5</td></tr>
+<tr><td>T15</td><td>Wes Hampp</td><td>Overland Park</td><td class=n>78</td><td class=n>71</td><td class=n>33.5</td></tr>
+<tr><td>T15</td><td>Pat Murphy</td><td>Overland Park</td><td class=n>81</td><td class=n>71</td><td class=n>33.5</td></tr>
+<tr><td>T17</td><td>Caleb Kimmel</td><td>Overland Park</td><td class=n>68</td><td class=n>72</td><td class=n>30</td></tr>
+<tr><td>T17</td><td>Sean Dougherty</td><td>Lenexa</td><td class=n>69</td><td class=n>72</td><td class=n>30</td></tr>
+<tr><td>T17</td><td>Nic Mormando</td><td>Overland Park</td><td class=n>82</td><td class=n>72</td><td class=n>30</td></tr>
+<tr><td>T17</td><td>Bryan Wassenberg</td><td>Overland Park</td><td class=n>86</td><td class=n>72</td><td class=n>30</td></tr>
+<tr><td>T17</td><td>Jamie Byars</td><td>Overland Park</td><td class=n>91</td><td class=n>72</td><td class=n>30</td></tr>
+<tr><td>T22</td><td>Brandon Baum</td><td>Lenexa</td><td class=n>73</td><td class=n>73</td><td class=n>26</td></tr>
+<tr><td>T22</td><td>Hank Hansen</td><td>Overland Park</td><td class=n>78</td><td class=n>73</td><td class=n>26</td></tr>
+<tr><td>T22</td><td>Chance Holland</td><td>Overland Park</td><td class=n>86</td><td class=n>73</td><td class=n>26</td></tr>
+<tr class="mc"><td>T25</td><td>Ryan Eckroat</td><td>Lenexa</td><td class=n>70</td><td class=n>74</td><td class=n>23</td></tr>
+<tr class="mc"><td>T25</td><td>David Tai</td><td>Overland Park</td><td class=n>76</td><td class=n>74</td><td class=n>23</td></tr>
+<tr class="mc"><td>T25</td><td>Alec Nichols</td><td>Prairie Village</td><td class=n>80</td><td class=n>74</td><td class=n>23</td></tr>
+<tr class="mc"><td>T28</td><td>Ryan Weldy</td><td>Liberty</td><td class=n>74</td><td class=n>75</td><td class=n>20</td></tr>
+<tr class="mc"><td>T28</td><td>Bailey Jarrett</td><td>Lenexa</td><td class=n>78</td><td class=n>75</td><td class=n>20</td></tr>
+<tr class="mc"><td>T28</td><td>Brandon Blanchard</td><td>Overland Park</td><td class=n>91</td><td class=n>75</td><td class=n>20</td></tr>
+<tr class="mc"><td>T31</td><td>Jim Clifford</td><td>Lenexa</td><td class=n>74</td><td class=n>76</td><td class=n>17</td></tr>
+<tr class="mc"><td>T31</td><td>Nate Salts</td><td>Prairie Village</td><td class=n>77</td><td class=n>76</td><td class=n>17</td></tr>
+<tr class="mc"><td>T31</td><td>Noah Hanny</td><td>Overland Park</td><td class=n>88</td><td class=n>76</td><td class=n>17</td></tr>
+<tr class="mc"><td>34</td><td>Peter McMullan</td><td>Overland Park</td><td class=n>91</td><td class=n>77</td><td class=n>15</td></tr>
+<tr class="mc"><td>T35</td><td>Sean Harman</td><td>Liberty</td><td class=n>80</td><td class=n>78</td><td class=n>13</td></tr>
+<tr class="mc"><td>T35</td><td>Kyle Uhlig</td><td>Lenexa</td><td class=n>86</td><td class=n>78</td><td class=n>13</td></tr>
+<tr class="mc"><td>T35</td><td>Ty Ritter</td><td>Lenexa</td><td class=n>87</td><td class=n>78</td><td class=n>13</td></tr>
+<tr class="mc"><td>38</td><td>Craig Lamfers</td><td>Overland Park</td><td class=n>98</td><td class=n>79</td><td class=n>11</td></tr>
+<tr class="mc"><td>39</td><td>Maddox Sundet</td><td>Overland Park</td><td class=n>77</td><td class=n>80</td><td class=n>10</td></tr>
+<tr class="mc"><td>T40</td><td>Pat Phelan</td><td>Liberty</td><td class=n>85</td><td class=n>81</td><td class=n>8.5</td></tr>
+<tr class="mc"><td>T40</td><td>Chad Barth</td><td>Lenexa</td><td class=n>90</td><td class=n>81</td><td class=n>8.5</td></tr>
+<tr class="mc"><td>T42</td><td>Aaron Hollister</td><td>Overland Park</td><td class=n>89</td><td class=n>83</td><td class=n>6.5</td></tr>
+<tr class="mc"><td>T42</td><td>Ben Jones</td><td>Overland Park</td><td class=n>104</td><td class=n>83</td><td class=n>6.5</td></tr>
+<tr class="mc"><td>44</td><td>Jonathan Steele</td><td>Lenexa</td><td class=n>86</td><td class=n>86</td><td class=n>5</td></tr>
+<tr class="mc"><td>45</td><td>Adam Venegas</td><td>Lenexa</td><td class=n>101</td><td class=n>87</td><td class=n>4</td></tr>
+<tr class="mc"><td>46</td><td>Jerrod Pearce</td><td>Overland Park</td><td class=n>110</td><td class=n>88</td><td class=n>3</td></tr>
+<tr class="mc"><td>47</td><td>Andrew Warner</td><td>Overland Park</td><td class=n>105</td><td class=n>89</td><td class=n>2</td></tr>
+<tr class="mc"><td>48</td><td>Travis Morris</td><td>Lenexa</td><td class=n>114</td><td class=n>105</td><td class=n>1</td></tr>
+</tbody></table></div><p class="key">Faded rows missed the cut.</p>
+      </section>
+      <section class="panel" role="tabpanel" id="p-event2" aria-labelledby="t-event2" hidden>
+        <h2>Event 2: Tiburón Golf Club, Gold</h2>
+        <p class="info">Window: Nov 23 – Dec 6, 2026  ·  Players: 43  ·  Yet to play: 7</p>
+        <div class="scroll"><table class="lb"><thead><tr><th>Pos</th><th>Player</th><th>Facility</th><th class=n>Gross</th><th class=n>Net</th><th class=n>Points</th></tr></thead><tbody>
+<tr><td>T1</td><td>Noah Hanny</td><td>Overland Park</td><td class=n>76</td><td class=n>63</td><td class=n>42.5</td></tr>
+<tr><td>T1</td><td>Owen Uridge</td><td>Overland Park</td><td class=n>76</td><td class=n>63</td><td class=n>42.5</td></tr>
+<tr><td>T3</td><td>Aaron Hollister</td><td>Overland Park</td><td class=n>76</td><td class=n>64</td><td class=n>40.5</td></tr>
+<tr><td>T3</td><td>Chris Morris</td><td>Overland Park</td><td class=n>84</td><td class=n>64</td><td class=n>40.5</td></tr>
+<tr><td>T5</td><td>Pat Murphy</td><td>Overland Park</td><td class=n>75</td><td class=n>65</td><td class=n>38.5</td></tr>
+<tr><td>T5</td><td>Craig Lamfers</td><td>Overland Park</td><td class=n>88</td><td class=n>65</td><td class=n>38.5</td></tr>
+<tr><td>T7</td><td>Kevin Ahrens</td><td>Overland Park</td><td class=n>77</td><td class=n>66</td><td class=n>36.5</td></tr>
+<tr><td>T7</td><td>Jack Becker</td><td>Overland Park</td><td class=n>87</td><td class=n>66</td><td class=n>36.5</td></tr>
+<tr><td>T9</td><td>Ames Rolf</td><td>Overland Park</td><td class=n>62</td><td class=n>67</td><td class=n>33.5</td></tr>
+<tr><td>T9</td><td>Bill Reilly</td><td>Overland Park</td><td class=n>73</td><td class=n>67</td><td class=n>33.5</td></tr>
+<tr><td>T9</td><td>Chance Holland</td><td>Overland Park</td><td class=n>80</td><td class=n>67</td><td class=n>33.5</td></tr>
+<tr><td>T9</td><td>Ben Jones</td><td>Overland Park</td><td class=n>94</td><td class=n>67</td><td class=n>33.5</td></tr>
+<tr><td>T13</td><td>Ian Seibert</td><td>Lenexa</td><td class=n>77</td><td class=n>68</td><td class=n>30</td></tr>
+<tr><td>T13</td><td>Ty Ritter</td><td>Lenexa</td><td class=n>80</td><td class=n>68</td><td class=n>30</td></tr>
+<tr><td>T13</td><td>Chris Roark</td><td>Liberty</td><td class=n>85</td><td class=n>68</td><td class=n>30</td></tr>
+<tr><td>T16</td><td>David Tai</td><td>Overland Park</td><td class=n>72</td><td class=n>69</td><td class=n>27.5</td></tr>
+<tr><td>T16</td><td>Brad Bingham</td><td>Overland Park</td><td class=n>78</td><td class=n>69</td><td class=n>27.5</td></tr>
+<tr><td>18</td><td>Nic Mormando</td><td>Overland Park</td><td class=n>80</td><td class=n>70</td><td class=n>26</td></tr>
+<tr><td>T19</td><td>Kyle Uhlig</td><td>Lenexa</td><td class=n>82</td><td class=n>71</td><td class=n>24.5</td></tr>
+<tr><td>T19</td><td>Ramsey Attaria</td><td>Lenexa</td><td class=n>84</td><td class=n>71</td><td class=n>24.5</td></tr>
+<tr><td>21</td><td>Caleb Kimmel</td><td>Overland Park</td><td class=n>67</td><td class=n>72</td><td class=n>23</td></tr>
+<tr><td>T22</td><td>Ryan Eckroat</td><td>Lenexa</td><td class=n>68</td><td class=n>73</td><td class=n>19.5</td></tr>
+<tr><td>T22</td><td>Jim Clifford</td><td>Lenexa</td><td class=n>73</td><td class=n>73</td><td class=n>19.5</td></tr>
+<tr><td>T22</td><td>Ryan Weldy</td><td>Liberty</td><td class=n>73</td><td class=n>73</td><td class=n>19.5</td></tr>
+<tr><td>T22</td><td>Sean Harman</td><td>Liberty</td><td class=n>78</td><td class=n>73</td><td class=n>19.5</td></tr>
+<tr><td>T22</td><td>Scott Harrick</td><td>Overland Park</td><td class=n>88</td><td class=n>73</td><td class=n>19.5</td></tr>
+<tr><td>T22</td><td>Jerrod Pearce</td><td>Overland Park</td><td class=n>104</td><td class=n>73</td><td class=n>19.5</td></tr>
+<tr class="mc"><td>T28</td><td>Brandon Baum</td><td>Lenexa</td><td class=n>73</td><td class=n>74</td><td class=n>15</td></tr>
+<tr class="mc"><td>T28</td><td>Nate Salts</td><td>Prairie Village</td><td class=n>77</td><td class=n>74</td><td class=n>15</td></tr>
+<tr class="mc"><td>T28</td><td>Jonathan Steele</td><td>Lenexa</td><td class=n>81</td><td class=n>74</td><td class=n>15</td></tr>
+<tr class="mc"><td>T31</td><td>Alec Nichols</td><td>Prairie Village</td><td class=n>82</td><td class=n>75</td><td class=n>12</td></tr>
+<tr class="mc"><td>T31</td><td>Pat Phelan</td><td>Liberty</td><td class=n>83</td><td class=n>75</td><td class=n>12</td></tr>
+<tr class="mc"><td>T31</td><td>Peter McMullan</td><td>Overland Park</td><td class=n>92</td><td class=n>75</td><td class=n>12</td></tr>
+<tr class="mc"><td>34</td><td>Brandon Foster</td><td>Overland Park</td><td class=n>86</td><td class=n>76</td><td class=n>10</td></tr>
+<tr class="mc"><td>35</td><td>Sean Dougherty</td><td>Lenexa</td><td class=n>73</td><td class=n>77</td><td class=n>9</td></tr>
+<tr class="mc"><td>T36</td><td>Wes Hampp</td><td>Overland Park</td><td class=n>86</td><td class=n>80</td><td class=n>7.5</td></tr>
+<tr class="mc"><td>T36</td><td>Travis Morris</td><td>Lenexa</td><td class=n>106</td><td class=n>80</td><td class=n>7.5</td></tr>
+<tr class="mc"><td>38</td><td>Chad Barth</td><td>Lenexa</td><td class=n>96</td><td class=n>82</td><td class=n>6</td></tr>
+<tr class="mc"><td>39</td><td>Andrew Warner</td><td>Overland Park</td><td class=n>109</td><td class=n>84</td><td class=n>5</td></tr>
+<tr class="mc"><td>40</td><td>Bryan Wassenberg</td><td>Overland Park</td><td class=n>100</td><td class=n>86</td><td class=n>4</td></tr>
+<tr class="mc"><td>41</td><td>Adam Venegas</td><td>Lenexa</td><td class=n>109</td><td class=n>87</td><td class=n>3</td></tr>
+<tr class="mc"><td>42</td><td>Paul Washington</td><td>Overland Park</td><td class=n>110</td><td class=n>89</td><td class=n>2</td></tr>
+<tr class="mc"><td>43</td><td>Chandler Caldwell</td><td>Overland Park</td><td class=n>99</td><td class=n>94</td><td class=n>1</td></tr>
+</tbody></table></div><p class="key">Faded rows missed the cut.</p>
+      </section>
+      <section class="panel" role="tabpanel" id="p-event3" aria-labelledby="t-event3" hidden>
+        <h2>Event 3: Te Arai Links, South</h2>
+        <p class="info">Window: Dec 7 – Dec 20, 2026  ·  Players: 5  ·  Yet to play: 45</p>
+        <div class="scroll"><table class="lb"><thead><tr><th>Pos</th><th>Player</th><th>Facility</th><th class=n>Gross</th><th class=n>Net</th><th class=n>Points</th></tr></thead><tbody>
+<tr><td>1</td><td>Bryan Wassenberg</td><td>Overland Park</td><td class=n>81</td><td class=n>63</td><td class=n>5</td></tr>
+<tr><td>2</td><td>Pat Murphy</td><td>Overland Park</td><td class=n>73</td><td class=n>64</td><td class=n>4</td></tr>
+<tr><td>3</td><td>Ryan Weldy</td><td>Liberty</td><td class=n>66</td><td class=n>65</td><td class=n>3</td></tr>
+<tr class="mc"><td>4</td><td>David Tai</td><td>Overland Park</td><td class=n>69</td><td class=n>67</td><td class=n>2</td></tr>
+<tr class="mc"><td>5</td><td>Jerrod Pearce</td><td>Overland Park</td><td class=n>99</td><td class=n>69</td><td class=n>1</td></tr>
+</tbody></table></div><p class="key">Faded rows missed the cut.</p>
+      </section>
+      <section class="panel" role="tabpanel" id="p-major" aria-labelledby="t-major" hidden>
+        <h2>The Major: Real Club Valderrama</h2>
+        <p class="info">Window: Dec 21, 2026 – Jan 10, 2027  ·  Players: 0  ·  Yet to play: 50</p>
+        <p class="empty">No scores posted yet.</p>
+      </section>
+      <section class="panel" role="tabpanel" id="p-teams" aria-labelledby="t-teams" hidden>
+        <h2>Teams: Two-player best ball (net)</h2>
+        <p class="info">Lowest total across all four rounds wins. Ties split.</p>
+        <div class="scroll"><table class="lb"><thead><tr><th>Pos</th><th>Team</th><th class=n>E1</th><th class=n>E2</th><th class=n>E3</th><th class=n>Major</th><th class=n>Total</th></tr></thead><tbody>
+<tr><td>1</td><td>Uridge &amp; Hanny</td><td class=n>65</td><td class=n>60</td><td class=n></td><td class=n></td><td class=n>125</td></tr>
+<tr><td>T2</td><td>Kimmel &amp; Rolf</td><td class=n>66</td><td class=n>60</td><td class=n></td><td class=n></td><td class=n>126</td></tr>
+<tr><td>T2</td><td>Morris &amp; Becker</td><td class=n>68</td><td class=n>58</td><td class=n></td><td class=n></td><td class=n>126</td></tr>
+<tr><td>4</td><td>Seibert &amp; Baum</td><td class=n>63</td><td class=n>64</td><td class=n></td><td class=n></td><td class=n>127</td></tr>
+<tr><td>5</td><td>Clifford &amp; Ritter</td><td class=n>68</td><td class=n>60</td><td class=n></td><td class=n></td><td class=n>128</td></tr>
+<tr><td>T6</td><td>Tai &amp; Reilly</td><td class=n>64</td><td class=n>65</td><td class=n></td><td class=n></td><td class=n>129</td></tr>
+<tr><td>T6</td><td>Weldy &amp; Roark</td><td class=n>67</td><td class=n>62</td><td class=n></td><td class=n></td><td class=n>129</td></tr>
+<tr><td>8</td><td>Harrick &amp; Lamfers</td><td class=n>67</td><td class=n>63</td><td class=n></td><td class=n></td><td class=n>130</td></tr>
+<tr><td>T9</td><td>Caldwell &amp; Holland</td><td class=n>64</td><td class=n>67</td><td class=n></td><td class=n></td><td class=n>131</td></tr>
+<tr><td>T9</td><td>Murphy &amp; Mormando</td><td class=n>69</td><td class=n>62</td><td class=n></td><td class=n></td><td class=n>131</td></tr>
+<tr><td>T11</td><td>Foster &amp; Hollister</td><td class=n>68</td><td class=n>64</td><td class=n></td><td class=n></td><td class=n>132</td></tr>
+<tr><td>T11</td><td>Ahrens &amp; Hampp</td><td class=n>66</td><td class=n>66</td><td class=n></td><td class=n></td><td class=n>132</td></tr>
+<tr><td>T11</td><td>Phelan &amp; Harman</td><td class=n>70</td><td class=n>62</td><td class=n></td><td class=n></td><td class=n>132</td></tr>
+<tr><td>T14</td><td>Pearce &amp; Wassenberg</td><td class=n>66</td><td class=n>67</td><td class=n></td><td class=n></td><td class=n>133</td></tr>
+<tr><td>T14</td><td>Bingham &amp; Byars</td><td class=n>62</td><td class=n>71</td><td class=n></td><td class=n></td><td class=n>133</td></tr>
+<tr><td>T16</td><td>Nichols &amp; Salts</td><td class=n>69</td><td class=n>66</td><td class=n></td><td class=n></td><td class=n>135</td></tr>
+<tr><td>T16</td><td>Steele &amp; Dougherty</td><td class=n>68</td><td class=n>67</td><td class=n></td><td class=n></td><td class=n>135</td></tr>
+<tr><td>18</td><td>Eckroat &amp; Jarrett</td><td class=n>66</td><td class=n>70</td><td class=n></td><td class=n></td><td class=n>136</td></tr>
+<tr><td>19</td><td>Uhlig &amp; Barth</td><td class=n>69</td><td class=n>68</td><td class=n></td><td class=n></td><td class=n>137</td></tr>
+<tr><td>20</td><td>Attaria &amp; Washington</td><td class=n>68</td><td class=n>71</td><td class=n></td><td class=n></td><td class=n>139</td></tr>
+<tr><td>T21</td><td>Jones &amp; Warner</td><td class=n>80</td><td class=n>71</td><td class=n></td><td class=n></td><td class=n>151</td></tr>
+<tr><td>T21</td><td>McMullan &amp; Graham</td><td class=n>77</td><td class=n>74</td><td class=n></td><td class=n></td><td class=n>151</td></tr>
+<tr><td>23</td><td>Venegas &amp; Morris</td><td class=n>76</td><td class=n>77</td><td class=n></td><td class=n></td><td class=n>153</td></tr>
+<tr><td>24</td><td>Hansen &amp; Sundet</td><td class=n>66</td><td class=n></td><td class=n></td><td class=n></td><td class=n>66</td></tr>
+</tbody></table></div>
+      </section>
+      <section class="panel" role="tabpanel" id="p-stroke" aria-labelledby="t-stroke" hidden>
+        <h2>Stroke: Season stroke play (gross)</h2>
+        <p class="info">Gross scores only, no handicaps. Ranked by lowest scoring average across every round played this season.</p>
+        <div class="scroll"><table class="lb"><thead><tr><th>Pos</th><th>Player</th><th class=n>E1</th><th class=n>E2</th><th class=n>E3</th><th class=n>Major</th><th class=n>Rds</th><th class=n>Total</th><th class=n>Avg</th></tr></thead><tbody>
+<tr><td>1</td><td>Ames Rolf</td><td class=n>65</td><td class=n>62</td><td class=n></td><td class=n></td><td class=n>2</td><td class=n>127</td><td class=n>63.5</td></tr>
+<tr><td>2</td><td>Caleb Kimmel</td><td class=n>68</td><td class=n>67</td><td class=n></td><td class=n></td><td class=n>2</td><td class=n>135</td><td class=n>67.5</td></tr>
+<tr><td>3</td><td>Ryan Eckroat</td><td class=n>70</td><td class=n>68</td><td class=n></td><td class=n></td><td class=n>2</td><td class=n>138</td><td class=n>69</td></tr>
+<tr><td>4</td><td>Ryan Weldy</td><td class=n>74</td><td class=n>73</td><td class=n>66</td><td class=n></td><td class=n>3</td><td class=n>213</td><td class=n>71</td></tr>
+<tr><td>5</td><td>Sean Dougherty</td><td class=n>69</td><td class=n>73</td><td class=n></td><td class=n></td><td class=n>2</td><td class=n>142</td><td class=n>71</td></tr>
+<tr><td>6</td><td>David Tai</td><td class=n>76</td><td class=n>72</td><td class=n>69</td><td class=n></td><td class=n>3</td><td class=n>217</td><td class=n>72.3</td></tr>
+<tr><td>T7</td><td>Bill Reilly</td><td class=n>73</td><td class=n>73</td><td class=n></td><td class=n></td><td class=n>2</td><td class=n>146</td><td class=n>73</td></tr>
+<tr><td>T7</td><td>Brandon Baum</td><td class=n>73</td><td class=n>73</td><td class=n></td><td class=n></td><td class=n>2</td><td class=n>146</td><td class=n>73</td></tr>
+<tr><td>9</td><td>Jim Clifford</td><td class=n>74</td><td class=n>73</td><td class=n></td><td class=n></td><td class=n>2</td><td class=n>147</td><td class=n>73.5</td></tr>
+<tr><td>10</td><td>Ian Seibert</td><td class=n>75</td><td class=n>77</td><td class=n></td><td class=n></td><td class=n>2</td><td class=n>152</td><td class=n>76</td></tr>
+<tr><td>11</td><td>Pat Murphy</td><td class=n>81</td><td class=n>75</td><td class=n>73</td><td class=n></td><td class=n>3</td><td class=n>229</td><td class=n>76.3</td></tr>
+<tr><td>12</td><td>Nate Salts</td><td class=n>77</td><td class=n>77</td><td class=n></td><td class=n></td><td class=n>2</td><td class=n>154</td><td class=n>77</td></tr>
+<tr><td>13</td><td>Maddox Sundet</td><td class=n>77</td><td class=n></td><td class=n></td><td class=n></td><td class=n>1</td><td class=n>77</td><td class=n>77</td></tr>
+<tr><td>T14</td><td>Owen Uridge</td><td class=n>80</td><td class=n>76</td><td class=n></td><td class=n></td><td class=n>2</td><td class=n>156</td><td class=n>78</td></tr>
+<tr><td>T14</td><td>Kevin Ahrens</td><td class=n>79</td><td class=n>77</td><td class=n></td><td class=n></td><td class=n>2</td><td class=n>156</td><td class=n>78</td></tr>
+<tr><td>T16</td><td>Hank Hansen</td><td class=n>78</td><td class=n></td><td class=n></td><td class=n></td><td class=n>1</td><td class=n>78</td><td class=n>78</td></tr>
+<tr><td>T16</td><td>Bailey Jarrett</td><td class=n>78</td><td class=n></td><td class=n></td><td class=n></td><td class=n>1</td><td class=n>78</td><td class=n>78</td></tr>
+<tr><td>T18</td><td>Brad Bingham</td><td class=n>80</td><td class=n>78</td><td class=n></td><td class=n></td><td class=n>2</td><td class=n>158</td><td class=n>79</td></tr>
+<tr><td>T18</td><td>Sean Harman</td><td class=n>80</td><td class=n>78</td><td class=n></td><td class=n></td><td class=n>2</td><td class=n>158</td><td class=n>79</td></tr>
+<tr><td>T20</td><td>Nic Mormando</td><td class=n>82</td><td class=n>80</td><td class=n></td><td class=n></td><td class=n>2</td><td class=n>162</td><td class=n>81</td></tr>
+<tr><td>T20</td><td>Alec Nichols</td><td class=n>80</td><td class=n>82</td><td class=n></td><td class=n></td><td class=n>2</td><td class=n>162</td><td class=n>81</td></tr>
+<tr><td>T22</td><td>Wes Hampp</td><td class=n>78</td><td class=n>86</td><td class=n></td><td class=n></td><td class=n>2</td><td class=n>164</td><td class=n>82</td></tr>
+<tr><td>T22</td><td>Noah Hanny</td><td class=n>88</td><td class=n>76</td><td class=n></td><td class=n></td><td class=n>2</td><td class=n>164</td><td class=n>82</td></tr>
+<tr><td>24</td><td>Aaron Hollister</td><td class=n>89</td><td class=n>76</td><td class=n></td><td class=n></td><td class=n>2</td><td class=n>165</td><td class=n>82.5</td></tr>
+<tr><td>25</td><td>Chance Holland</td><td class=n>86</td><td class=n>80</td><td class=n></td><td class=n></td><td class=n>2</td><td class=n>166</td><td class=n>83</td></tr>
+<tr><td>T26</td><td>Brandon Foster</td><td class=n>81</td><td class=n>86</td><td class=n></td><td class=n></td><td class=n>2</td><td class=n>167</td><td class=n>83.5</td></tr>
+<tr><td>T26</td><td>Ty Ritter</td><td class=n>87</td><td class=n>80</td><td class=n></td><td class=n></td><td class=n>2</td><td class=n>167</td><td class=n>83.5</td></tr>
+<tr><td>T26</td><td>Jonathan Steele</td><td class=n>86</td><td class=n>81</td><td class=n></td><td class=n></td><td class=n>2</td><td class=n>167</td><td class=n>83.5</td></tr>
+<tr><td>T29</td><td>Ramsey Attaria</td><td class=n>84</td><td class=n>84</td><td class=n></td><td class=n></td><td class=n>2</td><td class=n>168</td><td class=n>84</td></tr>
+<tr><td>T29</td><td>Kyle Uhlig</td><td class=n>86</td><td class=n>82</td><td class=n></td><td class=n></td><td class=n>2</td><td class=n>168</td><td class=n>84</td></tr>
+<tr><td>T29</td><td>Pat Phelan</td><td class=n>85</td><td class=n>83</td><td class=n></td><td class=n></td><td class=n>2</td><td class=n>168</td><td class=n>84</td></tr>
+<tr><td>T32</td><td>Scott Harrick</td><td class=n>84</td><td class=n>88</td><td class=n></td><td class=n></td><td class=n>2</td><td class=n>172</td><td class=n>86</td></tr>
+<tr><td>T32</td><td>Chris Roark</td><td class=n>87</td><td class=n>85</td><td class=n></td><td class=n></td><td class=n>2</td><td class=n>172</td><td class=n>86</td></tr>
+<tr><td>T34</td><td>Jack Becker</td><td class=n>88</td><td class=n>87</td><td class=n></td><td class=n></td><td class=n>2</td><td class=n>175</td><td class=n>87.5</td></tr>
+<tr><td>T34</td><td>Chandler Caldwell</td><td class=n>76</td><td class=n>99</td><td class=n></td><td class=n></td><td class=n>2</td><td class=n>175</td><td class=n>87.5</td></tr>
+<tr><td>T34</td><td>Chris Morris</td><td class=n>91</td><td class=n>84</td><td class=n></td><td class=n></td><td class=n>2</td><td class=n>175</td><td class=n>87.5</td></tr>
+<tr><td>37</td><td>Bryan Wassenberg</td><td class=n>86</td><td class=n>100</td><td class=n>81</td><td class=n></td><td class=n>3</td><td class=n>267</td><td class=n>89</td></tr>
+<tr><td>T38</td><td>Jamie Byars</td><td class=n>91</td><td class=n></td><td class=n></td><td class=n></td><td class=n>1</td><td class=n>91</td><td class=n>91</td></tr>
+<tr><td>T38</td><td>Brandon Blanchard</td><td class=n>91</td><td class=n></td><td class=n></td><td class=n></td><td class=n>1</td><td class=n>91</td><td class=n>91</td></tr>
+<tr><td>40</td><td>Peter McMullan</td><td class=n>91</td><td class=n>92</td><td class=n></td><td class=n></td><td class=n>2</td><td class=n>183</td><td class=n>91.5</td></tr>
+<tr><td>T41</td><td>Craig Lamfers</td><td class=n>98</td><td class=n>88</td><td class=n></td><td class=n></td><td class=n>2</td><td class=n>186</td><td class=n>93</td></tr>
+<tr><td>T41</td><td>Chad Barth</td><td class=n>90</td><td class=n>96</td><td class=n></td><td class=n></td><td class=n>2</td><td class=n>186</td><td class=n>93</td></tr>
+<tr><td>43</td><td>Ben Jones</td><td class=n>104</td><td class=n>94</td><td class=n></td><td class=n></td><td class=n>2</td><td class=n>198</td><td class=n>99</td></tr>
+<tr><td>44</td><td>Paul Washington</td><td class=n>92</td><td class=n>110</td><td class=n></td><td class=n></td><td class=n>2</td><td class=n>202</td><td class=n>101</td></tr>
+<tr><td>45</td><td>Jerrod Pearce</td><td class=n>110</td><td class=n>104</td><td class=n>99</td><td class=n></td><td class=n>3</td><td class=n>313</td><td class=n>104.3</td></tr>
+<tr><td>46</td><td>Adam Venegas</td><td class=n>101</td><td class=n>109</td><td class=n></td><td class=n></td><td class=n>2</td><td class=n>210</td><td class=n>105</td></tr>
+<tr><td>47</td><td>Andrew Warner</td><td class=n>105</td><td class=n>109</td><td class=n></td><td class=n></td><td class=n>2</td><td class=n>214</td><td class=n>107</td></tr>
+<tr><td>48</td><td>Travis Morris</td><td class=n>114</td><td class=n>106</td><td class=n></td><td class=n></td><td class=n>2</td><td class=n>220</td><td class=n>110</td></tr>
+</tbody></table></div>
+      </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- Shared footer: copy to every page -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>&copy; 2026 Caleb Kimmel Golf &middot; Kansas City</span>
+      <nav aria-label="Footer">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="learn.html">Learn the Game</a>
+        <a href="tour.html">TRK Tour</a>
+      </nav>
+    </div>
+  </footer>
+
+<script>
+{
+  const tabs = [...document.querySelectorAll('[role="tab"]')];
+  const show = (t, focus) => {
+    tabs.forEach(b => {
+      const on = b === t;
+      b.setAttribute("aria-selected", on);
+      b.tabIndex = on ? 0 : -1;
+      document.getElementById(b.getAttribute("aria-controls")).hidden = !on;
+    });
+    if (focus) t.focus();
+    t.scrollIntoView({ block: "nearest", inline: "nearest" });
+  };
+  tabs.forEach((b, i) => {
+    b.tabIndex = i ? -1 : 0;
+    b.addEventListener("click", () => show(b));
+    b.addEventListener("keydown", ev => {
+      const d = ev.key === "ArrowRight" ? 1 : ev.key === "ArrowLeft" ? -1 : 0;
+      if (d) { ev.preventDefault(); show(tabs[(i + d + tabs.length) % tabs.length], true); }
+    });
+  });
+}
+</script>
+</body>
+</html>
