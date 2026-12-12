@@ -216,3 +216,87 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--green); outline
   .lb { font-size: 14px; }
   .lb th, .lb td { padding: 9px 8px; }
 }
+
+/* ---- Polish pass (Dec 2026) ---- */
+.btn { transition: background .15s, transform .15s, box-shadow .15s; }
+.btn:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(26,62,36,.18); }
+.btn-ghost { background: transparent; color: var(--green); box-shadow: inset 0 0 0 2px var(--green); }
+.btn-ghost:hover { background: var(--green); color: #fff; }
+.btn-row { display: flex; gap: 12px; flex-wrap: wrap; }
+.eyebrow {
+  margin: 0 0 10px; font-size: 13px; font-weight: 600; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--green-soft);
+}
+.eyebrow.center { text-align: center; }
+.eyebrow.light { color: rgba(255,255,255,.75); }
+.section-title { margin: 0 0 36px; text-align: center; color: var(--green); font-size: clamp(26px, 3.5vw, 34px); font-weight: 600; }
+.site-header { backdrop-filter: saturate(1.4) blur(8px); }
+
+/* Home hero with photo */
+.hero2 { background: linear-gradient(180deg, #fff 0%, var(--gray) 100%); padding: 64px 0 72px; overflow: hidden; }
+.hero2-grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 56px; align-items: center; }
+.hero2 h1 { margin: 0 0 18px; color: var(--green); font-size: clamp(36px, 5.4vw, 58px); line-height: 1.05; font-weight: 600; letter-spacing: -.01em; }
+.hero2-lead { margin: 0 0 32px; max-width: 30em; color: var(--muted); font-size: 18px; }
+.hero2-photo { margin: 0; position: relative; }
+.hero2-photo::before {
+  content: ""; position: absolute; inset: 22px -22px -22px 22px;
+  border: 2px solid var(--green); border-radius: 14px; opacity: .25;
+}
+.hero2-photo img { position: relative; width: 100%; height: auto; border-radius: 14px; box-shadow: 0 24px 48px rgba(28,33,29,.18); }
+
+/* Credentials strip */
+.creds { background: var(--green); color: #fff; }
+.creds-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.creds-row div { padding: 26px 16px; text-align: center; border-left: 1px solid rgba(255,255,255,.15); }
+.creds-row div:first-child { border-left: 0; }
+.creds-row strong { display: block; font-size: 18px; font-weight: 600; }
+.creds-row span { display: block; font-size: 14px; opacity: .8; }
+
+/* Services */
+.services { padding: 80px 0; }
+.service-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 24px; }
+.service {
+  background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 32px 28px;
+  transition: border-color .15s, box-shadow .15s, transform .15s;
+}
+.service:hover { border-color: var(--green); box-shadow: 0 12px 28px rgba(28,33,29,.08); transform: translateY(-2px); }
+.service h3 { margin: 18px 0 8px; font-size: 20px; font-weight: 600; color: var(--green); }
+.service p { margin: 0; color: var(--muted); font-size: 16px; }
+.icon {
+  display: inline-grid; place-items: center; width: 52px; height: 52px; border-radius: 12px;
+  background: var(--gray); color: var(--green);
+}
+.icon svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.contact-card .icon { margin-bottom: 12px; }
+.contact-card { transition: border-color .15s; }
+.contact-card:hover { border-color: var(--green); }
+.tour-band { padding: 72px 0; }
+.section-gray { padding: 80px 0; }
+.section-gray .eyebrow + h2 { margin-top: 0; }
+
+@media (max-width: 860px) {
+  .hero2-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .hero2-photo { max-width: 380px; margin: 0 auto; width: calc(100% - 22px); }
+  .hero2-text { text-align: center; }
+  .hero2-lead { margin-inline: auto; }
+  .btn-row { justify-content: center; }
+  .creds-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .creds-row div:nth-child(3) { border-left: 0; }
+  .creds-row div:nth-child(n+3) { border-top: 1px solid rgba(255,255,255,.15); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn, .service { transition: none; }
+  .btn:hover, .service:hover { transform: none; }
+}
+
+/* Photos on Home */
+.service { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+.service-img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+.service-body { padding: 0 28px 30px; }
+.service-body .icon { margin-top: -26px; position: relative; background: #fff; box-shadow: 0 4px 12px rgba(28,33,29,.12); }
+.tour-photo {
+  background:
+    linear-gradient(rgba(26,62,36,.78), rgba(26,62,36,.82)),
+    url("../images/photos/course-sunset.jpg") center / cover no-repeat;
+  padding: 96px 0;
+}

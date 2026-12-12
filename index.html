@@ -5,7 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Caleb Kimmel Golf Coaching</title>
-  <meta name="claude:search" content="Home page of a golf coach's personal website. Shows the logo, the headline Golf Coaching in Kansas City, and phone and email contact details. Clean white and deep green design with a sticky top menu and footer.">
+  <meta name="claude:search" content="Home page of a golf coach's personal website. Shows a hero with Caleb's photo and the headline Golf Coaching in Kansas City, a credentials strip, three coaching service cards, a TRK Tour band, and phone and email contact details. Clean white and deep green design with a sticky top menu and footer.">
   <meta name="description" content="Golf coaching in Kansas City with Caleb Kimmel, professional golf coach.">
   <link rel="icon" type="image/png" href="images/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -32,17 +32,68 @@
   </header>
 
   <main>
-    <section class="hero">
-      <div class="wrap">
-        <img class="hero-logo" src="images/logo.png" alt="Caleb Kimmel, Professional Golf Coach" width="771" height="800">
-        <h1>Golf Coaching in Kansas City</h1>
-        <p>Golf lessons for players of every level.</p>
-        <a class="btn" href="#contact">Get in touch</a>
+    <section class="hero2">
+      <div class="wrap hero2-grid">
+        <div class="hero2-text">
+          <p class="eyebrow">Kansas City &middot; GolfTRK Overland Park</p>
+          <h1>Golf Coaching in Kansas City</h1>
+          <p class="hero2-lead">Lessons for players of every level, built on clear feedback, TrackMan data, and practice with a plan.</p>
+          <div class="btn-row">
+            <a class="btn" href="#contact">Book a lesson</a>
+            <a class="btn btn-ghost" href="about.html">Meet Caleb</a>
+          </div>
+        </div>
+        <figure class="hero2-photo">
+          <img src="images/caleb.jpg" alt="Caleb Kimmel, golf coach at GolfTRK" width="800" height="874">
+        </figure>
       </div>
     </section>
 
-    <section class="tour-band" id="trk-tour">
+    <section class="creds" aria-label="Credentials">
+      <div class="wrap creds-row">
+        <div><strong>PGA</strong><span>Associate</span></div>
+        <div><strong>TrackMan</strong><span>Level 2 Certified</span></div>
+        <div><strong>Augusta 2016</strong><span>Drive, Chip &amp; Putt Finalist</span></div>
+        <div><strong>College Golf</strong><span>University of Central Oklahoma</span></div>
+      </div>
+    </section>
+
+    <section class="services">
       <div class="wrap">
+        <p class="eyebrow center">How I can help</p>
+        <h2 class="section-title">Coaching for every golfer</h2>
+        <div class="service-grid">
+          <article class="service">
+            <img class="service-img" src="images/photos/lessons.jpg" alt="Golfer finishing a swing at sunset" width="900" height="600" loading="lazy">
+            <div class="service-body">
+            <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg></span>
+            <h3>Private Lessons</h3>
+            <p>One-on-one coaching for beginners through experienced players. We find what matters most in your game and work on it together.</p>
+            </div>
+          </article>
+          <article class="service">
+            <img class="service-img" src="images/photos/trackman.jpg" alt="Wedge lined up behind a golf ball" width="900" height="600" loading="lazy">
+            <div class="service-body">
+            <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 20h18"/><rect x="5" y="11" width="3" height="9"/><rect x="10.5" y="7" width="3" height="13"/><rect x="16" y="3" width="3" height="17"/></svg></span>
+            <h3>TrackMan Coaching</h3>
+            <p>See exactly what the ball and club are doing. Clear numbers show what to fix and prove when it is getting better.</p>
+            </div>
+          </article>
+          <article class="service">
+            <img class="service-img" src="images/photos/juniors.jpg" alt="Golf green with a red flag" width="900" height="600" loading="lazy">
+            <div class="service-body">
+            <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 21V3"/><path d="M6 4h11l-3 4 3 4H6"/></svg></span>
+            <h3>Junior Golf</h3>
+            <p>The GolfTRK Junior Golf Academy helps young players build strong basics, confidence, and a love for the game.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="tour-band tour-photo" id="trk-tour">
+      <div class="wrap">
+        <p class="eyebrow light">League</p>
         <h2>TRK Tour</h2>
         <p>Winter Series 2026&ndash;27 at GolfTRK. See the season standings, every event, teams, and stroke play.</p>
         <a class="btn btn-light" href="tour.html">See the leaderboard</a>
@@ -51,13 +102,16 @@
 
     <section class="section-gray" id="contact">
       <div class="wrap">
-        <h2>Contact</h2>
+        <p class="eyebrow center">Get started</p>
+        <h2>Book a Lesson</h2>
         <div class="contact-grid">
           <div class="contact-card">
+            <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg></span>
             <h3>Phone</h3>
             <a href="tel:+18168208229">(816) 820-8229</a>
           </div>
           <div class="contact-card">
+            <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
             <h3>Email</h3>
             <a href="mailto:Caleb@golftrk.com">Caleb@golftrk.com</a>
           </div>
