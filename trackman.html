@@ -41,6 +41,15 @@
     .tm-table tbody tr:nth-child(even) td, .tm-table tbody tr:nth-child(even) th { background: #f8f9f7; }
     .tm-table thead th:first-child { position: sticky; left: 0; z-index: 1; }
     .tm-sub { margin: 28px 0 12px; color: var(--green); font-size: 20px; font-weight: 600; }
+    .tm-carry { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr) minmax(0,1.6fr); gap: 20px; margin: 0 0 20px; }
+    .tm-carry > div { border: 1px solid var(--line); border-radius: 10px; padding: 26px 24px; background: #fff; }
+    .tm-carry h3 { margin: 0 0 14px; font-size: 20px; line-height: 1.25; color: var(--green); font-weight: 600; }
+    .tm-carry p { margin: 0 0 10px; font-size: 16px; }
+    .tm-carry .tm-carry-why { background: var(--green); color: #fff; border-color: var(--green); }
+    .tm-carry .tm-carry-why h3 { color: #fff; }
+    .tm-carry .tm-carry-why .tip { border-left: 3px solid #fff; padding-left: 12px; margin: 14px 0 0; font-weight: 600; }
+    @media (max-width: 900px) { .tm-carry { grid-template-columns: minmax(0,1fr) minmax(0,1fr); } .tm-carry-why { grid-column: 1 / -1; } }
+    @media (max-width: 560px) { .tm-carry { grid-template-columns: minmax(0,1fr); } }
     @media (max-width: 760px) { .tm-figure { grid-template-columns: minmax(0, 1fr); } }
   </style>
 </head>
@@ -300,19 +309,26 @@
     <section class="block" id="results">
       <div class="wrap">
         <h2>Results</h2>
-        <p class="lead">What the ball actually did. These are the numbers you'll use on the course.</p>
-        <div class="modules">
-          <article class="module metric">
+        <p class="lead">What the ball actually did. These are the numbers you'll use on the course, and carry matters most.</p>
+        <div class="tm-carry">
+          <div class="metric">
             <h3>Carry</h3>
             <span class="unit">yards</span>
             <p>How far the ball flies in the air before it lands.</p>
-            <p class="tip">Learn your carry number for every club. It's the most useful thing you can take from TrackMan to the course.</p>
-          </article>
-          <article class="module metric">
+          </div>
+          <div class="metric">
             <h3>Total</h3>
             <span class="unit">yards</span>
-            <p>Carry plus roll. Roll changes a lot with firm or soft ground, so use carry for picking clubs.</p>
-          </article>
+            <p>Carry plus roll. How far it rolls depends on what it lands on: firm or soft, uphill or downhill, fairway or rough.</p>
+          </div>
+          <div class="tm-carry-why">
+            <h3>Great players play by carry</h3>
+            <p>Your carry stays about the same from day to day. Your total doesn't, because the ground changes it every time. A shot that rolls 20 yards on a firm summer fairway might stop dead on a wet spring one.</p>
+            <p>So good players start with their carry number. Then they look at where the ball will land and ask: is it firm or soft, uphill or downhill, fairway or rough? From that, they predict where the ball will end up.</p>
+            <p class="tip">Know your carry for every club. It's the most useful number you can take from TrackMan to the course.</p>
+          </div>
+        </div>
+        <div class="modules">
           <article class="module metric">
             <h3>Max Height</h3>
             <span class="unit">feet / yards</span>
