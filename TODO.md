@@ -10,12 +10,15 @@
 - TRK Tour leaderboard page built from the Google Sheet (money and handicaps left out, per Caleb)
 - Stroke tab added: season gross standings by scoring average
 
+- Home redesign: photo hero, credentials strip, 3 coaching cards with photos, photo TRK Tour band
+
 ## Next
 - Caleb: OK the About page
 - Caleb: review Learn the Game (all text is DRAFT, especially the Rules)
 - Caleb: check GolfTRK and players are OK with the leaderboard being public
 
 ## Later
+- Swap stock photos for Caleb's own photos (teaching, GolfTRK bays, juniors)
 - Make the leaderboard update itself from the Google Sheet once the site is live
 - Add more detail to each segment as Caleb writes it
 - Pictures or short videos for each segment
