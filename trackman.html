@@ -250,13 +250,49 @@
             <span class="unit">degrees</span>
             <p>Which way the ball starts, left or right of the target. It mostly follows the face, with some help from the path.</p>
           </article>
-          <article class="module metric">
+        </div>
+
+        <figure class="tm-figure tm-smash metric">
+          <svg viewBox="0 0 400 300" role="img" aria-labelledby="gearTitle gearDesc">
+            <title id="gearTitle">Gear effect with a driver, seen from above</title>
+            <desc id="gearDesc">A driver head seen from above with the target at the top. A ball hit off the toe starts right and curves back left, a draw. A ball hit off the heel starts left and curves back right, a fade.</desc>
+            <g font-family="Montserrat, sans-serif">
+              <text x="200" y="20" text-anchor="middle" font-size="13" font-weight="600" fill="#1A3E24">TARGET</text>
+              <line x1="200" y1="30" x2="200" y2="200" stroke="#e2e4e0" stroke-width="2" stroke-dasharray="6 6"/>
+              <path d="M262 190 C 300 120, 270 60, 215 36" fill="none" stroke="#1A3E24" stroke-width="4" stroke-linecap="round"/>
+              <path d="M138 190 C 100 120, 130 60, 185 36" fill="none" stroke="#9aa19b" stroke-width="4" stroke-linecap="round"/>
+              <path d="M110 210 Q200 196 290 210 Q300 250 270 268 Q200 284 130 268 Q100 250 110 210 Z" fill="#f3f4f2" stroke="#1c211d" stroke-width="2"/>
+              <circle cx="262" cy="198" r="9" fill="#fff" stroke="#1A3E24" stroke-width="2.5"/>
+              <circle cx="138" cy="198" r="9" fill="#fff" stroke="#5b625c" stroke-width="2.5"/>
+              <text x="300" y="232" font-size="13" font-weight="600" fill="#1A3E24">Toe hit</text>
+              <text x="300" y="250" font-size="12" fill="#5b625c">draw spin</text>
+              <text x="100" y="232" text-anchor="end" font-size="13" font-weight="600" fill="#5b625c">Heel hit</text>
+              <text x="100" y="250" text-anchor="end" font-size="12" fill="#5b625c">fade spin</text>
+              <text x="200" y="296" text-anchor="middle" font-size="12" fill="#5b625c">Driver head from above, right-handed golfer</text>
+            </g>
+          </svg>
+          <div>
             <h3>Spin Axis</h3>
             <span class="unit">degrees</span>
-            <p>The tilt of the ball's spin. Tilted right (+) and the ball curves right. Tilted left (&minus;) and it curves left.</p>
-            <p>It mostly comes from face to path.</p>
-          </article>
-        </div>
+            <p>Think of the ball spinning around an invisible axle. Spin axis is how much that axle is tilted. It's what makes the ball curve.</p>
+            <ul>
+              <li><b>Plus (+):</b> tilted right. The ball curves right (a fade or slice for a right-handed golfer).</li>
+              <li><b>Minus (&minus;):</b> tilted left. The ball curves left (a draw or hook).</li>
+              <li><b>Zero:</b> no curve.</li>
+            </ul>
+            <p>With a center strike, spin axis comes mostly from face to path. But where you hit the face can change it a lot. That's gear effect.</p>
+            <h4>Gear effect</h4>
+            <p>When you miss the center of a driver or wood, the clubhead twists. That twist puts spin on the ball in the opposite direction, like two gears turning against each other.</p>
+            <ul>
+              <li><b>Toe hit:</b> the head twists open, and the ball gets draw spin. The spin axis moves left.</li>
+              <li><b>Heel hit:</b> the head twists closed, and the ball gets fade spin. The spin axis moves right.</li>
+              <li><b>High on the face:</b> less spin and higher launch. <b>Low on the face:</b> more spin and lower launch.</li>
+            </ul>
+            <p>Drivers are built with a curved face so toe shots start a bit right and draw back, and heel shots start a bit left and fade back. Gear effect is much smaller with irons.</p>
+            <p class="tip">Ball curving the "wrong" way for your face to path? Check where you hit the face. Foot spray or face tape makes it easy to see.</p>
+            <figcaption>Learn more in TrackMan's <a href="https://www.trackman.com/blog/golf/40-trackman-parameters" rel="noopener">parameter guide</a>.</figcaption>
+          </div>
+        </figure>
       </div>
     </section>
 
