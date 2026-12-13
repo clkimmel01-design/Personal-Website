@@ -311,3 +311,9 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--green); outline
 @media (max-width: 600px) {
   .header-book { display: none; }
 }
+
+/* Privacy policy and terms */
+.legal .wrap { max-width: 760px; }
+.block.legal > .wrap > h2 { margin: 36px 0 8px; color: var(--green); font-size: 22px; font-weight: 600; }
+.legal ul { padding-left: 22px; }
+.legal li { margin-bottom: 6px; }

@@ -1,0 +1,95 @@
+/* Student portal styles (on top of ../css/style.css) */
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+[hidden] { display: none !important; }
+
+/* Forms */
+.portal-auth label, .dash-box label { display: block; margin: 16px 0 6px; font-weight: 600; font-size: 15px; }
+.portal-auth input[type=email], .portal-auth input[type=password], .portal-auth input[type=text],
+.dash-box input[type=text], .dash-box input[type=password], .student-pick select {
+  width: 100%; font: inherit; font-size: 16px; padding: 12px 14px; min-height: 48px;
+  border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink);
+}
+.portal-auth input:focus, .dash-box input:focus, .student-pick select:focus {
+  outline: 3px solid rgba(26,62,36,.25); border-color: var(--green);
+}
+.check { display: flex !important; align-items: center; gap: 8px; font-weight: 500 !important; }
+.check input { width: 18px; height: 18px; accent-color: var(--green); }
+button.btn { border: 0; font: inherit; font-weight: 600; cursor: pointer; }
+button.btn:disabled { opacity: .6; cursor: wait; transform: none; }
+.link-btn {
+  background: none; border: 0; padding: 8px 0; font: inherit; font-size: 15px; font-weight: 500;
+  color: var(--green); text-decoration: underline; cursor: pointer; min-height: 44px;
+}
+.portal-msg { margin: 14px 0 0; padding: 12px 14px; border-radius: 8px; font-size: 15px; background: var(--gray); }
+.portal-msg.is-error { background: #fbeceb; color: #8a1f17; }
+.portal-msg.is-ok { background: #e8f2ea; color: var(--green); }
+.portal-msg.is-info { background: var(--gray); color: var(--ink); }
+
+/* Sign-in pages */
+.portal-back { font-size: 15px; font-weight: 500; text-decoration: none; padding: 12px 0; }
+.auth-wrap { background: var(--gray); min-height: calc(100vh - 73px); padding: 56px 20px; }
+.auth-card {
+  max-width: 440px; margin: 0 auto; background: #fff; border: 1px solid var(--line);
+  border-radius: 14px; padding: 36px 32px; box-shadow: 0 12px 28px rgba(28,33,29,.06);
+}
+.auth-card h1 { margin: 0 0 8px; color: var(--green); font-size: 30px; font-weight: 600; }
+.auth-btn { width: 100%; margin-top: 22px; text-align: center; }
+.auth-alt { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 16px; margin-top: 10px; }
+.auth-small { font-size: 15px; color: var(--muted); }
+.portal-setup { padding: 8px 0; }
+.wrap.portal-setup { padding: 64px 20px; text-align: center; }
+.wrap.portal-setup h1 { color: var(--green); font-weight: 600; }
+
+/* Dashboard layout */
+.portal-user { display: flex; align-items: center; gap: 14px; font-size: 15px; font-weight: 500; }
+.dash { max-width: 1140px; margin: 0 auto; padding: 32px 20px 64px; display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 40px; }
+.dash-nav { display: flex; flex-direction: column; gap: 4px; position: sticky; top: 96px; align-self: start; }
+.dash-nav a {
+  text-decoration: none; color: var(--ink); font-weight: 500; font-size: 16px;
+  padding: 12px 16px; border-radius: 8px; min-height: 44px;
+}
+.dash-nav a:hover { background: var(--gray); }
+.dash-nav a[aria-current="page"] { background: var(--green); color: #fff; }
+.dash-panel h1 { margin: 0 0 10px; color: var(--green); font-size: clamp(28px, 4vw, 38px); font-weight: 600; line-height: 1.1; }
+.dash-lead { margin: 0 0 28px; color: var(--muted); max-width: 40em; }
+
+.student-pick { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; max-width: 360px; }
+.student-pick label { font-weight: 600; font-size: 15px; flex-shrink: 0; }
+
+.dash-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 18px; }
+.dash-card {
+  display: block; text-decoration: none; color: inherit; background: #fff;
+  border: 1px solid var(--line); border-radius: 14px; padding: 24px 22px;
+  transition: border-color .15s, box-shadow .15s, transform .15s;
+}
+.dash-card:hover { border-color: var(--green); box-shadow: 0 12px 28px rgba(28,33,29,.08); transform: translateY(-2px); }
+.dash-card h2 { margin: 0 0 8px; color: var(--green); font-size: 20px; font-weight: 600; }
+.dash-card p { margin: 0 0 14px; color: var(--muted); font-size: 15px; }
+.soon { display: inline-block; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--green-soft); background: var(--gray); padding: 4px 10px; border-radius: 999px; }
+.dash-book { margin-top: 28px; padding: 24px; background: var(--gray); border-radius: 14px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.dash-book p { margin: 0; font-weight: 600; }
+.dash-empty { background: var(--gray); border-radius: 14px; padding: 28px; max-width: 44em; }
+.dash-empty p { margin: 0; }
+
+.dash-box { border: 1px solid var(--line); border-radius: 14px; padding: 24px; margin-bottom: 20px; max-width: 560px; }
+.dash-box h2 { margin: 0 0 4px; font-size: 19px; font-weight: 600; color: var(--green); }
+.dash-box p { font-size: 15px; }
+.dash-box .btn { margin-top: 16px; }
+.dash-box.danger { border-color: #e7c3c0; }
+.dash-box.danger h2 { color: #8a1f17; }
+.btn-danger { background: #8a1f17; }
+.btn-danger:hover { background: #6f1912; }
+
+@media (max-width: 800px) {
+  .dash { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-top: 12px; }
+  .dash-nav {
+    flex-direction: row; overflow-x: auto; position: sticky; top: 72px; z-index: 5;
+    background: #fff; margin: 0 -20px; padding: 8px 20px; border-bottom: 1px solid var(--line);
+  }
+  .dash-nav a { white-space: nowrap; padding: 10px 14px; flex-shrink: 0; }
+  .portal-user span { display: none; }
+  .auth-card { padding: 28px 22px; }
+  .auth-wrap { padding: 32px 16px; }
+}
+.dash-panel h1 + .dash-box, .dash-panel h1 + .dash-empty { margin-top: 24px; }

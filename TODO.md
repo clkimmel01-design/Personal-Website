@@ -13,11 +13,17 @@
 - Home redesign: photo hero, credentials strip, 3 coaching cards with photos, photo TRK Tour band
 
 ## Next
+- Student portal foundation (PR open): Caleb sets up Supabase + Resend (docs/portal-setup.md), then Claude connects it
+- Caleb: read the Privacy Policy and Terms drafts (privacy.html, terms.html). Confirm the 2-year delete rule. Lawyer review before juniors use it
 - Caleb: OK the About page
 - Caleb: review Learn the Game (all text is DRAFT, especially the Rules)
 - Caleb: check GolfTRK and players are OK with the leaderboard being public
 
 ## Later
+- Portal phase 2: Strokes Gained (pick and cite the benchmark table first)
+- Portal phase 3: Mental scoring (Caleb approves the checklist)
+- Portal phase 4: Learning lessons and quizzes
+- Portal phase 5: Coach screen to invite students, two-step login for coach, add Student login link + Privacy/Terms to site footer
 - Swap stock photos for Caleb's own photos (teaching, GolfTRK bays, juniors)
 - Make the leaderboard update itself from the Google Sheet once the site is live
 - Add more detail to each segment as Caleb writes it

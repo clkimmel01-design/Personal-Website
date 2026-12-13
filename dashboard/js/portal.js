@@ -1,0 +1,97 @@
+// Shared helpers for the student portal pages.
+(function () {
+  "use strict";
+
+  var cfg = window.PORTAL_CONFIG || {};
+  var configured = Boolean(cfg.SUPABASE_URL && cfg.SUPABASE_ANON_KEY && window.supabase);
+
+  var client = configured
+    ? window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY, {
+        auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+      })
+    : null;
+
+  var MIN_PASSWORD = 10;
+
+  function show(el, on) { if (el) el.hidden = !on; }
+
+  // Small status line under a form. Always plain text, never HTML.
+  function say(el, text, kind) {
+    if (!el) return;
+    el.textContent = text || "";
+    el.className = "portal-msg" + (kind ? " is-" + kind : "");
+    el.hidden = !text;
+  }
+
+  function busy(btn, on, label) {
+    if (!btn) return;
+    if (on) { btn.dataset.label = btn.textContent; btn.textContent = label || "Please wait…"; }
+    else if (btn.dataset.label) { btn.textContent = btn.dataset.label; }
+    btn.disabled = on;
+  }
+
+  function pageUrl(name) {
+    return new URL(name, window.location.href).href;
+  }
+
+  // Shown on every portal page until config.js is filled in.
+  function notConfigured() {
+    var box = document.getElementById("portal-setup");
+    var main = document.getElementById("portal-main");
+    show(box, true);
+    show(main, false);
+  }
+
+  function checkPassword(pw, again) {
+    if (!pw || pw.length < MIN_PASSWORD) return "Use at least " + MIN_PASSWORD + " characters.";
+    if (again !== undefined && pw !== again) return "The two passwords don't match.";
+    return "";
+  }
+
+  // Sign out after a stretch with no clicks, keys or scrolling.
+  function idleSignOut() {
+    var mins = Number(cfg.IDLE_SIGN_OUT_MINUTES) || 0;
+    if (!client || mins <= 0) return;
+    var timer;
+    function reset() {
+      clearTimeout(timer);
+      timer = setTimeout(function () {
+        client.auth.signOut().finally(function () {
+          window.location.replace(pageUrl("login.html?timeout=1"));
+        });
+      }, mins * 60 * 1000);
+    }
+    ["click", "keydown", "scroll", "touchstart"].forEach(function (ev) {
+      window.addEventListener(ev, reset, { passive: true });
+    });
+    reset();
+  }
+
+  async function requireSession() {
+    if (!client) return null;
+    var res = await client.auth.getSession();
+    var session = res && res.data && res.data.session;
+    if (!session) {
+      window.location.replace(pageUrl("login.html"));
+      return null;
+    }
+    client.auth.onAuthStateChange(function (event) {
+      if (event === "SIGNED_OUT") window.location.replace(pageUrl("login.html"));
+    });
+    idleSignOut();
+    return session;
+  }
+
+  window.Portal = {
+    client: client,
+    configured: configured,
+    MIN_PASSWORD: MIN_PASSWORD,
+    say: say,
+    busy: busy,
+    show: show,
+    pageUrl: pageUrl,
+    notConfigured: notConfigured,
+    checkPassword: checkPassword,
+    requireSession: requireSession
+  };
+})();
