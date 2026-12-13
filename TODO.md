@@ -11,10 +11,12 @@
 - Stroke tab added: season gross standings by scoring average
 
 - Home redesign: photo hero, credentials strip, 3 coaching cards with photos, photo TRK Tour band
+- Why TrackMan page (train.html) + Home band: sales pitch with sourced coach quotes (DRAFT)
 
 ## Next
-- Student portal foundation (PR open): Caleb sets up Supabase + Resend (docs/portal-setup.md), then Claude connects it
+- Student portal foundation (PR 10): Caleb sets up Supabase + Resend (docs/portal-setup.md), then Claude connects it
 - Caleb: read the Privacy Policy and Terms drafts (privacy.html, terms.html). Confirm the 2-year delete rule. Lawyer review before juniors use it
+- Caleb: read the Why TrackMan page and change any wording to sound like you
 - Caleb: OK the About page
 - Caleb: review Learn the Game (all text is DRAFT, especially the Rules)
 - Caleb: check GolfTRK and players are OK with the leaderboard being public
