@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>TrackMan Numbers Explained | Caleb Kimmel Golf</title>
-  <meta name="claude:search" content="A learning page on a golf coach's website that explains TrackMan launch monitor numbers in plain language for GolfTRK members: speed, launch, spin, club path, face angle, and results, with simple diagrams and a PGA Tour reference table.">
-  <meta name="description" content="What your TrackMan numbers mean, in plain English. A guide for GolfTRK members from TrackMan Level 2 certified coach Caleb Kimmel.">
+  <title>TrackMan Coaching &amp; Numbers Explained | Caleb Kimmel Golf</title>
+  <meta name="claude:search" content="A TrackMan page on a golf coach's website: first why the coach teaches with TrackMan (range vs. TrackMan bay, reasons, real quotes from top coaches), then a plain-English guide to TrackMan numbers for GolfTRK members with diagrams and a PGA Tour reference table.">
+  <meta name="description" content="Why Caleb Kimmel coaches with TrackMan at GolfTRK Overland Park, plus a plain-English guide to every TrackMan number for members.">
   <link rel="icon" type="image/png" href="images/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -51,6 +51,37 @@
     @media (max-width: 900px) { .tm-carry { grid-template-columns: minmax(0,1fr) minmax(0,1fr); } .tm-carry-why { grid-column: 1 / -1; } }
     @media (max-width: 560px) { .tm-carry { grid-template-columns: minmax(0,1fr); } }
     @media (max-width: 760px) { .tm-figure { grid-template-columns: minmax(0, 1fr); } }
+    .btn-row.center { justify-content: center; margin-top: 24px; }
+    .vs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 20px; }
+    .vs-card { border: 1px solid var(--line); border-radius: 10px; padding: 26px 24px; background: #fff; }
+    .vs-card h3 { margin: 0 0 14px; font-size: 20px; font-weight: 600; color: var(--muted); }
+    .vs-card ul { margin: 0; padding-left: 20px; }
+    .vs-card li { margin-bottom: 10px; font-size: 16px; }
+    .vs-good { border: 2px solid var(--green); }
+    .vs-good h3 { color: var(--green); }
+    .quote-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 16px; }
+    .quote { margin: 0; background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--green); border-radius: 10px; padding: 22px 22px 18px; display: flex; flex-direction: column; justify-content: space-between; }
+    .quote blockquote { margin: 0 0 16px; font-size: 18px; line-height: 1.45; color: var(--ink); }
+    .quote figcaption { font-size: 14px; color: var(--muted); }
+    .quote figcaption strong { color: var(--green); font-weight: 600; }
+    .quote figcaption a { display: block; margin-top: 4px; color: var(--muted); }
+    .my-take { margin-top: 28px; background: #fff; border: 2px solid var(--green); border-radius: 10px; padding: 24px; }
+    .my-take h3 { margin: 0 0 8px; color: var(--green); font-size: 20px; font-weight: 600; }
+    .my-take p { margin: 0; }
+    .tm-part { background: var(--green); color: #fff; text-align: center; padding: 48px 0 44px; scroll-margin-top: 80px; }
+    .tm-part .eyebrow { color: rgba(255,255,255,.75); }
+    .tm-part h2 { margin: 0 0 10px; font-size: clamp(28px, 4vw, 40px); line-height: 1.1; font-weight: 600; }
+    .tm-part p { margin: 0 auto; max-width: 36em; color: rgba(255,255,255,.88); }
+    .tm-part .jump a { background: transparent; color: #fff; border-color: rgba(255,255,255,.4); }
+    .tm-part .jump a:hover { border-color: #fff; }
+    .tm-choose { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 14px; max-width: 640px; margin: 28px auto 0; }
+    .tm-choose a { display: block; text-decoration: none; text-align: left; background: #fff; border: 2px solid var(--line); border-radius: 12px; padding: 18px 20px; color: var(--ink); }
+    .tm-choose a:hover { border-color: var(--green); }
+    .tm-choose strong { display: block; color: var(--green); font-size: 19px; font-weight: 600; margin-bottom: 4px; }
+    .tm-choose span { font-size: 15px; color: var(--muted); }
+    .tm-choose a.on { background: var(--green); border-color: var(--green); color: #fff; }
+    .tm-choose a.on strong, .tm-choose a.on span { color: #fff; }
+    #compare, #start { scroll-margin-top: 80px; }
   </style>
 </head>
 <body>
@@ -65,10 +96,8 @@
       <nav class="nav" aria-label="Main">
         <a href="index.html">Home</a>
         <a href="about.html">About</a>
-        <a href="train.html">Why TrackMan</a>
         <a href="trackman.html" aria-current="page">TrackMan</a>
-        <a href="tour.html">TRK Tour</a>
-        <a href="challenge.html">Challenge</a>
+        <a href="tour.html">Leaderboards</a>
         <a href="index.html#contact">Contact</a>
       </nav>
       <a class="btn btn-sm header-book" href="https://app.gymflow.io/golfTRK/golftrk/overlandpark/site/appointments/375" target="_blank" rel="noopener">Book a lesson</a>
@@ -76,12 +105,126 @@
   </header>
 
   <main>
-    <!-- DRAFT: all written content on this page is a draft for Caleb to review -->
+    <!-- DRAFT: all written content on this page is a draft for Caleb to review. Every quote below is real and linked to its source. -->
     <section class="page-head">
       <div class="wrap">
-        <h1>Your TrackMan Numbers, Explained</h1>
-        <p>A plain-English guide for GolfTRK members. What each number means, why it matters, and which ones to look at first.</p>
-        <nav class="jump" aria-label="On this page">
+        <p class="eyebrow center">Train with TrackMan at GolfTRK</p>
+        <h1>Stop Guessing. Start Knowing.</h1>
+        <p>On a range, you see where the ball went. On TrackMan, you see why. Start wherever fits you.</p>
+        <div class="tm-choose">
+          <a class="on" href="#compare"><strong>New to TrackMan?</strong><span>Why I coach with it, and what top coaches say.</span></a>
+          <a href="#numbers"><strong>Read my numbers</strong><span>What each number on the screen means, in plain English.</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- DRAFT -->
+    <section class="block" id="compare">
+      <div class="wrap">
+        <h2>The range vs. the TrackMan bay</h2>
+        <p class="lead">Both have a place. But when you're trying to fix something, information wins.</p>
+        <div class="vs-grid">
+          <article class="vs-card">
+            <h3>Range, no data</h3>
+            <ul>
+              <li>You see the ball, but you guess how far it carried.</li>
+              <li>You see a slice, but not if it came from the clubface or the swing path.</li>
+              <li>Wind, rain, heat, and darkness decide when you can practice.</li>
+              <li>It's hard to tell if this week was better than last week.</li>
+            </ul>
+          </article>
+          <article class="vs-card vs-good">
+            <h3>TrackMan bay at GolfTRK</h3>
+            <ul>
+              <li>Every shot is measured: carry, ball speed, launch, spin, and curve.</li>
+              <li>See why the ball curved: face angle and club path, right on screen.</li>
+              <li>Same conditions every session, in any Kansas City weather.</li>
+              <li>Your numbers are saved, so you can see real progress over time.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- DRAFT -->
+    <section class="block section-gray" id="why">
+      <div class="wrap">
+        <h2>Why it works</h2>
+        <p class="lead">Three simple reasons I teach this way.</p>
+        <ol class="tm-steps">
+          <li><strong>Feedback on every swing</strong><p>Without feedback, you're guessing. With it, every ball teaches you something.</p></li>
+          <li><strong>Fix the cause, not the symptom</strong><p>A slice can come from a few different things. The numbers show which one is yours, so we work on the right fix first.</p></li>
+          <li><strong>Proof you're getting better</strong><p>Feel can fool you. Numbers don't. We track your progress so you know the practice is paying off.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- DRAFT -->
+    <section class="block" id="coaches">
+      <div class="wrap">
+        <h2>What top coaches say</h2>
+        <p class="lead">Real quotes from well-known coaches. Tap a source to read the full article.</p>
+        <div class="quote-grid">
+          <figure class="quote">
+            <blockquote>&ldquo;TrackMan is the greatest teaching tool ever.&rdquo;</blockquote>
+            <figcaption><strong>Sean Foley</strong>, former coach of Tiger Woods<a href="https://www.golfchannel.com/news/trackman-combines-golf-science" target="_blank" rel="noopener">Golf Channel, 2013</a></figcaption>
+          </figure>
+          <figure class="quote">
+            <blockquote>&ldquo;Information is great, and every teacher should be trying to get as much of it as possible.&rdquo;</blockquote>
+            <figcaption><strong>Hank Haney</strong>, former coach of Tiger Woods<a href="https://www.golfdigest.com/story/for-golf-instructors-a-technology-debate-rages-on" target="_blank" rel="noopener">Golf Digest, 2017</a></figcaption>
+          </figure>
+          <figure class="quote">
+            <blockquote>&ldquo;We use technology in all my golf schools, all over the world.&rdquo;</blockquote>
+            <figcaption><strong>Butch Harmon</strong>, former coach of Tiger Woods<a href="https://www.golfmagic.com/tips/best-tips-and-instruction/tiger-woods-ex-coach-takes-aim-modern-golf-instructor-techniques" target="_blank" rel="noopener">GolfMagic, 2026</a></figcaption>
+          </figure>
+          <figure class="quote">
+            <blockquote>&ldquo;If we can measure it, why guess?&rdquo;</blockquote>
+            <figcaption><strong>Hugh Marr</strong>, tour coach<a href="https://www.clippd.com/insights/post/if-we-can-measure-it-why-guess" target="_blank" rel="noopener">Clippd, 2022</a></figcaption>
+          </figure>
+          <figure class="quote">
+            <blockquote>&ldquo;I'm using the information to see the patterns and to find the problems faster.&rdquo;</blockquote>
+            <figcaption><strong>Michael Jacobs</strong>, golf instructor<a href="https://www.golfdigest.com/story/for-golf-instructors-a-technology-debate-rages-on" target="_blank" rel="noopener">Golf Digest, 2017</a></figcaption>
+          </figure>
+          <figure class="quote">
+            <blockquote>&ldquo;It has never been easier to see what players can and cannot do fundamentally.&rdquo;</blockquote>
+            <figcaption><strong>Tom Stickney</strong>, Trackman University Master<a href="https://golfwrx.com/237099/stickney-fix-the-real-cause-of-the-problem-with-a-launch-monitor/" target="_blank" rel="noopener">GolfWRX, 2014</a></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- DRAFT -->
+    <section class="block section-gray" id="honest">
+      <div class="wrap">
+        <h2>The honest part</h2>
+        <p class="lead">Even coaches who love the data say it's a tool, not the teacher.</p>
+        <div class="quote-grid">
+          <figure class="quote">
+            <blockquote>&ldquo;It's not going to tell you what you need to do or what you need to fix.&rdquo;</blockquote>
+            <figcaption><strong>Sean Foley</strong><a href="https://www.golfchannel.com/news/trackman-combines-golf-science" target="_blank" rel="noopener">Golf Channel, 2013</a></figcaption>
+          </figure>
+          <figure class="quote">
+            <blockquote>&ldquo;If all you're looking at is data, and that's the world you live in, you're going to miss something.&rdquo;</blockquote>
+            <figcaption><strong>Claude Harmon III</strong>, tour coach<a href="https://www.golfdigest.com/story/for-golf-instructors-a-technology-debate-rages-on" target="_blank" rel="noopener">Golf Digest, 2017</a></figcaption>
+          </figure>
+          <figure class="quote">
+            <blockquote>&ldquo;Golf instruction does NOT have to be complicated when using technology.&rdquo;</blockquote>
+            <figcaption><strong>Tom Stickney</strong><a href="https://golfwrx.com/577512/stickney-the-dangers-of-technology-on-the-lesson-tee/" target="_blank" rel="noopener">GolfWRX, 2019</a></figcaption>
+          </figure>
+        </div>
+        <div class="my-take">
+          <h3>How I use it</h3>
+          <p>I agree with them. That's why I won't bury you in numbers. I watch your swing and your ball flight, pick the one or two numbers that matter most for you, and turn them into a simple plan. Then we take it to the course, because that's where it counts.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="tm-part" id="numbers">
+      <div class="wrap">
+        <p class="eyebrow center">For GolfTRK members</p>
+        <h2>Your TrackMan Numbers, Explained</h2>
+        <p>What each number means, why it matters, and which ones to look at first.</p>
+        <nav class="jump" aria-label="Numbers guide">
           <a href="#start">Start here</a>
           <a href="#speed">Speed</a>
           <a href="#launch">Launch &amp; spin</a>
@@ -418,10 +561,9 @@
       <nav aria-label="Footer">
         <a href="index.html">Home</a>
         <a href="about.html">About</a>
-        <a href="train.html">Why TrackMan</a>
         <a href="trackman.html">TrackMan</a>
         <a href="tour.html">TRK Tour</a>
-        <a href="challenge.html">Challenge</a>
+        <a href="challenge.html">Progress Challenge</a>
       </nav>
     </div>
   </footer>
