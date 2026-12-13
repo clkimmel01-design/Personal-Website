@@ -139,6 +139,17 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--green); outline
   background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 11px 18px;
 }
 .jump a:hover { border-color: var(--green); }
+
+/* Leaderboards switch (TRK Tour | Progress Challenge) */
+.lb-switch { background: var(--gray); border-bottom: 1px solid var(--line); padding: 12px 0; }
+.lb-switch .wrap { display: flex; justify-content: center; gap: 8px; }
+.lb-switch a {
+  flex: 0 1 230px; text-align: center; text-decoration: none; font-weight: 600; font-size: 15px;
+  color: var(--green); background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 10px 16px;
+}
+.lb-switch a:hover { border-color: var(--green); }
+.lb-switch a[aria-current="page"] { background: var(--green); color: #fff; border-color: var(--green); }
+@media (max-width: 420px) { .lb-switch a { font-size: 14px; padding: 9px 8px; white-space: nowrap; } }
 .block { padding: 64px 0; }
 .block > .wrap > h2 { margin: 0 0 8px; color: var(--green); font-size: clamp(26px, 3.5vw, 34px); font-weight: 600; }
 .block .lead { margin: 0 0 32px; color: var(--muted); max-width: 40em; }
