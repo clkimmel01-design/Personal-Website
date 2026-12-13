@@ -11,8 +11,10 @@
 - Stroke tab added: season gross standings by scoring average
 
 - Home redesign: photo hero, credentials strip, 3 coaching cards with photos, photo TRK Tour band
+- Why TrackMan page (train.html) + Home band: sales pitch with sourced coach quotes (DRAFT)
 
 ## Next
+- Caleb: read the Why TrackMan page and change any wording to sound like you
 - Caleb: OK the About page
 - Caleb: review Learn the Game (all text is DRAFT, especially the Rules)
 - Caleb: check GolfTRK and players are OK with the leaderboard being public
