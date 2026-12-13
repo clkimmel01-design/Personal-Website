@@ -1,3 +1,7 @@
 # Keep setup files out of the public site
 /supabase/*  /404.html  404!
 /docs/*      /404.html  404!
+
+# Why TrackMan was combined into the TrackMan page (Dec 2026)
+/train.html  /trackman.html  301
+/train       /trackman       301
