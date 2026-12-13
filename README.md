@@ -7,6 +7,8 @@ Plain HTML and CSS. Netlify publishes the files in this folder as they are (no b
 ## Photo credits
 Stock photos in `images/photos/` are from Unsplash (free to use under the Unsplash License):
 - lessons.jpg: Mike Cox
-- trackman.jpg: Robert Ruggiero
 - juniors.jpg: Brandon Williams
 - course-sunset.jpg: Bryce Wendler
+
+Own photos:
+- trackman-bay.jpg: TrackMan bay at GolfTRK Overland Park (Caleb)
