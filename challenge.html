@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TRK Progress Challenge | Caleb Kimmel Golf Coaching</title>
+  <meta name="claude:search" content="Page for a year-long practice and score-tracking challenge for GolfTRK members on a golf coach's website. Explains the challenge, then tabs switch between season standings, most improved, the latest round, recent scores, each player's trend chart against their baseline, and the course list. Clean white and deep green tables.">
+  <meta name="description" content="TRK Progress Challenge at GolfTRK Overland Park: post your TrackMan score, set a baseline, and track your improvement on the leaderboard.">
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Shared header: copy to every page -->
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html">
+        <img src="images/logo-mark.png" alt="" width="39" height="43">
+        <span>CALEB KIMMEL</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="train.html">Why TrackMan</a>
+        <a href="trackman.html">TrackMan</a>
+        <a href="tour.html">TRK Tour</a>
+        <a href="challenge.html" aria-current="page">Challenge</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+      <a class="btn btn-sm header-book" href="https://app.gymflow.io/golfTRK/golftrk/overlandpark/site/appointments/375" target="_blank" rel="noopener">Book a lesson</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-head">
+      <div class="wrap">
+        <h1>TRK Progress Challenge</h1>
+        <p>GolfTRK members · 20 TrackMan rounds · stroke play, no handicaps · free. Updated December 13, 2026.</p>
+      </div>
+    </section>
+
+    <!-- Built by tools/build_challenge.py from the TRK PROGRESS CHALLENGE sheet. Don't edit by hand. -->
+    <section class="block challenge-intro">
+      <div class="wrap">
+        <p class="lead">TRK PROGRESS CHALLENGE is a practice and score-tracking challenge for GolfTRK members who want to measure real improvement, not just go through the motions. Play it anytime you&#x27;re in a bay. Submit your score to set your baseline, then come back whenever you&#x27;re ready to beat it. Caleb Kimmel tracks every submission on calebkimmel.com, so you can see your trends over time and where you stand against other members working on their game. Whether you&#x27;re chasing a personal best or the top spot on the leaderboard, every round is a fresh chance to level up.</p>
+        <div class="facts">
+          <div class="fact"><h2>How to play</h2><p>Play the challenge round in your TrackMan bay, then send Caleb your score. 20 rounds unlock one a day starting December 14, 2026, and every round stays open until December 31, 2027. One attempt per round.</p></div>
+          <div class="fact"><h2>Your baseline</h2><p>Your first 3 rounds set your baseline. After that, your Current Form (your latest 3 rounds) is compared to it, so you can see if you&#x27;re really getting better.</p></div>
+          <div class="fact"><h2>Fair scoring</h2><p>Stroke play, no handicaps. Every score is shown against par, so rounds on different courses compare fairly. ▲ means strokes better, ▼ means strokes worse.</p></div>
+          <div class="fact"><h2>TrackMan setup</h2><p>18 holes · Stroke play · 1 attempt per round · Men&#x27;s tee II (6,267 yds) · Women&#x27;s tee III (5,809 yds) · Putting: manual, aimed 8 ft · Wind: breezy · Fairways medium, greens soft, stimp 9</p></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="block tour section-gray">
+      <div class="wrap">
+        <div class="tabs scroll" role="tablist" aria-label="Leaderboards"><button role="tab" id="t-standings" aria-controls="p-standings" aria-selected="true">Standings</button><button role="tab" id="t-improved" aria-controls="p-improved" aria-selected="false">Most Improved</button><button role="tab" id="t-round" aria-controls="p-round" aria-selected="false">Latest Round</button><button role="tab" id="t-recent" aria-controls="p-recent" aria-selected="false">Recent Scores</button><button role="tab" id="t-trends" aria-controls="p-trends" aria-selected="false">Player Trends</button><button role="tab" id="t-courses" aria-controls="p-courses" aria-selected="false">Courses</button></div>
+
+        <section class="panel" role="tabpanel" id="p-standings" aria-labelledby="t-standings">
+          <h2>Season standings</h2>
+          <p class="info">Ranked by average score to par across every round played. Play 3 rounds to get a position.</p>
+          <p class="empty">No scores posted yet. Round 1 opens December 14, 2026.</p>
+        </section>
+        <section class="panel" role="tabpanel" id="p-improved" aria-labelledby="t-improved" hidden>
+          <h2>Most improved</h2>
+          <p class="info">Baseline (first 3 rounds) minus Current Form (latest 3). Shows once a player has 4 rounds.</p>
+          <p class="empty">Players show here once they have 4 rounds.</p>
+        </section>
+        <section class="panel" role="tabpanel" id="p-round" aria-labelledby="t-round" hidden>
+          <h2>Latest round</h2>
+          
+          <p class="empty">No scores posted yet. Round 1 opens December 14, 2026.</p>
+        </section>
+        <section class="panel" role="tabpanel" id="p-recent" aria-labelledby="t-recent" hidden>
+          <h2>Latest scores posted</h2>
+          <p class="info">The newest 25 scorecards. PB = new personal best.</p>
+          <p class="empty">No scores posted yet. Round 1 opens December 14, 2026.</p>
+        </section>
+        <section class="panel" role="tabpanel" id="p-trends" aria-labelledby="t-trends" hidden>
+          <h2>Every player vs their baseline</h2>
+          <p class="info">Each dot is a round, shown as score to par. Higher on the chart = better. The dashed line is the player&#x27;s baseline.</p>
+          <p class="empty">No scores posted yet. Round 1 opens December 14, 2026.</p>
+        </section>
+        <section class="panel" role="tabpanel" id="p-courses" aria-labelledby="t-courses" hidden>
+          <h2>The 20 challenge rounds</h2>
+          <p class="info">One new round unlocks each day. All rounds stay open until December 31, 2027.</p>
+          <div class="scroll"><table class="lb"><thead><tr><th class=n>Rd</th><th>Course</th><th>Opens</th><th class=n>Par</th><th class=n>Players</th></tr></thead><tbody>
+<tr><td class="n">1</td><td>Taymouth Castle</td><td>Dec 14, 2026</td><td class="n">72</td><td class="n"></td></tr>
+<tr><td class="n">2</td><td>Bahia Beach Golf Club</td><td>Dec 15, 2026</td><td class="n">72</td><td class="n"></td></tr>
+<tr><td class="n">3</td><td>Youche Country Club</td><td>Dec 16, 2026</td><td class="n">72</td><td class="n"></td></tr>
+<tr><td class="n">4</td><td>Silverleaf Club</td><td>Dec 17, 2026</td><td class="n">72</td><td class="n"></td></tr>
+<tr><td class="n">5</td><td>Prairie Dunes</td><td>Dec 18, 2026</td><td class="n">72</td><td class="n"></td></tr>
+<tr><td class="n">6</td><td>Whistle Bear Golf Club</td><td>Dec 19, 2026</td><td class="n">72</td><td class="n"></td></tr>
+<tr><td class="n">7</td><td>Kirby Muxloe Golf Club</td><td>Dec 20, 2026</td><td class="n">72</td><td class="n"></td></tr>
+<tr><td class="n">8</td><td>Worcester Country Club</td><td>Dec 21, 2026</td><td class="n">72</td><td class="n"></td></tr>
+<tr><td class="n">9</td><td>The Cardinal at Saint John’s Resort</td><td>Dec 22, 2026</td><td class="n">72</td><td class="n"></td></tr>
+<tr><td class="n">10</td><td>The Club at Chatham Hills</td><td>Dec 23, 2026</td><td class="n">72</td><td class="n"></td></tr>
+<tr><td class="n">11</td><td>Cabot Cliffs</td><td>Dec 24, 2026</td><td class="n">72</td><td class="n"></td></tr>
+<tr><td class="n">12</td><td>Elisefarm Golf Club</td><td>Dec 25, 2026</td><td class="n">72</td><td class="n"></td></tr>
+<tr><td class="n">13</td><td>Deal Golf &amp; Country Club</td><td>Dec 26, 2026</td><td class="n">72</td><td class="n"></td></tr>
+<tr><td class="n">14</td><td>Logan Country Club</td><td>Dec 27, 2026</td><td class="n">72</td><td class="n"></td></tr>
+<tr><td class="n">15</td><td>Bayou Oaks South</td><td>Dec 28, 2026</td><td class="n">72</td><td class="n"></td></tr>
+<tr><td class="n">16</td><td>Marco Simone Golf and Country Club</td><td>Dec 29, 2026</td><td class="n">72</td><td class="n"></td></tr>
+<tr><td class="n">17</td><td>Aphrodite Hills PGA National Golf Course</td><td>Dec 30, 2026</td><td class="n">72</td><td class="n"></td></tr>
+<tr><td class="n">18</td><td>Adare Manor</td><td>Dec 31, 2026</td><td class="n">72</td><td class="n"></td></tr>
+<tr><td class="n">19</td><td>The International</td><td>Jan 1, 2027</td><td class="n">72</td><td class="n"></td></tr>
+<tr><td class="n">20</td><td>Barsebäck Golf &amp; Country Club Ocean</td><td>Jan 2, 2027</td><td class="n">72</td><td class="n"></td></tr>
+</tbody></table></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- Shared footer: copy to every page -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>&copy; 2026 Caleb Kimmel Golf &middot; Kansas City</span>
+      <nav aria-label="Footer">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="train.html">Why TrackMan</a>
+        <a href="trackman.html">TrackMan</a>
+        <a href="tour.html">TRK Tour</a>
+        <a href="challenge.html">Challenge</a>
+      </nav>
+    </div>
+  </footer>
+
+<script>
+{
+  const tabs = [...document.querySelectorAll('[role="tab"]')];
+  const show = (t, focus) => {
+    tabs.forEach(b => {
+      const on = b === t;
+      b.setAttribute("aria-selected", on);
+      b.tabIndex = on ? 0 : -1;
+      document.getElementById(b.getAttribute("aria-controls")).hidden = !on;
+    });
+    if (focus) t.focus();
+    t.scrollIntoView({ block: "nearest", inline: "nearest" });
+  };
+  tabs.forEach((b, i) => {
+    b.tabIndex = i ? -1 : 0;
+    b.addEventListener("click", () => show(b));
+    b.addEventListener("keydown", ev => {
+      const d = ev.key === "ArrowRight" ? 1 : ev.key === "ArrowLeft" ? -1 : 0;
+      if (d) { ev.preventDefault(); show(tabs[(i + d + tabs.length) % tabs.length], true); }
+    });
+  });
+}
+</script>
+</body>
+</html>
