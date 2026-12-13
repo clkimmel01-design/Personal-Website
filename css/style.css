@@ -8,6 +8,8 @@
   --line: #e2e4e0;
   --ink: #1c211d;
   --muted: #5b625c;
+  --font-head: "Oswald", "Arial Narrow", system-ui, sans-serif;
+  --font-body: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 * { box-sizing: border-box; min-width: 0; }
 html { scroll-padding-top: 80px; }
@@ -15,7 +17,7 @@ body {
   margin: 0;
   background: var(--white);
   color: var(--ink);
-  font: 400 17px/1.6 "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font: 400 18px/1.6 var(--font-body);
   overflow-x: clip;
 }
 img { max-width: 100%; display: block; }
@@ -205,7 +207,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--green); outline
 .tour { padding-top: 40px; }
 .tabs { display: flex; gap: 8px; padding-bottom: 6px; margin-bottom: 28px; border-bottom: 1px solid var(--line); }
 .tabs button {
-  flex: none; font: 600 15px/1 "Montserrat", system-ui, sans-serif; cursor: pointer;
+  flex: none; font: 600 15px/1 var(--font-body); cursor: pointer;
   background: #fff; color: var(--ink); border: 1px solid var(--line); border-radius: 999px;
   padding: 0 18px; min-height: 44px;
 }
@@ -353,10 +355,38 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--green); outline
 .trend-card h3 { margin: 0; font-size: 17px; font-weight: 600; color: var(--green); }
 .trend-tag { margin: 2px 0 8px; font-size: 13px; color: var(--muted); }
 .trend-card svg { width: 100%; height: auto; display: block; }
-.trend-card .ax { font: 11px Montserrat, sans-serif; fill: var(--muted); }
+.trend-card .ax { font: 12px var(--font-body); fill: var(--muted); }
 .trend-card .base { stroke: var(--muted); stroke-dasharray: 4 4; stroke-width: 1; }
 .trend-card .line { fill: none; stroke: var(--green); stroke-width: 2; }
 .trend-card .dot { fill: var(--green); }
 .trend-card dl { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 10px 0 0; }
 .trend-card dt { font-size: 11px; color: var(--muted); }
 .trend-card dd { margin: 0; font-size: 15px; font-weight: 500; font-variant-numeric: tabular-nums; }
+
+/* ---- Fonts (Dec 2026): Oswald headings, Source Sans 3 body ---- */
+h1, h2, h3, .brand span, .section-title, .creds-row strong, .contact-card a, .contact-card .value {
+  font-family: var(--font-head); font-weight: 500; letter-spacing: .01em;
+}
+h1, .hero h1, .hero2 h1, .about h1, .page-head h1 { font-weight: 600; letter-spacing: 0; }
+.brand span { font-size: 19px; letter-spacing: .06em; text-transform: uppercase; }
+.contact-card h3 { font-family: var(--font-body); font-weight: 600; }
+
+/* ---- Bold green header (Dec 2026) ---- */
+.site-header {
+  background: var(--green); border-bottom: 0;
+  box-shadow: inset 0 -3px 0 var(--green-soft), 0 2px 12px rgba(0,0,0,.12);
+}
+.site-header .brand { color: #fff; }
+.site-header .brand img { mix-blend-mode: normal; filter: brightness(0) invert(1); }
+.site-header .nav a {
+  color: rgba(255,255,255,.86); font-family: var(--font-head); font-weight: 500;
+  font-size: 16px; letter-spacing: .07em; text-transform: uppercase;
+}
+.site-header .nav a:hover { background: rgba(255,255,255,.1); color: #fff; }
+.site-header .nav a[aria-current="page"] { color: #fff; box-shadow: inset 0 -3px 0 #fff; }
+.site-header .nav a:focus-visible, .site-header .brand:focus-visible, .site-header .btn:focus-visible { outline-color: #fff; }
+.site-header .header-book {
+  background: #fff; color: var(--green); font-family: var(--font-head);
+  font-weight: 500; letter-spacing: .07em; text-transform: uppercase;
+}
+.site-header .header-book:hover { background: #eef2ee; }
