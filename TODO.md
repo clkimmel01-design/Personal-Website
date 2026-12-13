@@ -12,6 +12,7 @@
 
 - Home redesign: photo hero, credentials strip, 3 coaching cards with photos, photo TRK Tour band
 - Why TrackMan page (train.html) + Home band: sales pitch with sourced coach quotes (DRAFT)
+- TRK Progress Challenge page (challenge.html): Caleb's description, standings, most improved, latest round, recent scores, player trend charts vs baseline, course list. Built from his Google Sheet with tools/build_challenge.py
 
 ## Next
 - Student portal foundation (PR 10): Caleb sets up Supabase + Resend (docs/portal-setup.md), then Claude connects it
@@ -20,6 +21,8 @@
 - Caleb: OK the About page
 - Caleb: review Learn the Game (all text is DRAFT, especially the Rules)
 - Caleb: check GolfTRK and players are OK with the leaderboard being public
+
+- Caleb: enter challenge scores in the sheet, then ask Claude to refresh challenge.html
 
 ## Later
 - Portal phase 2: Strokes Gained (pick and cite the benchmark table first)
