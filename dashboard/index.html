@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Student dashboard | Caleb Kimmel Golf</title>
+  <link rel="icon" type="image/png" href="../images/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="css/portal.css">
+</head>
+<body class="portal-app">
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../index.html">
+        <img src="../images/logo-mark.png" alt="" width="39" height="43">
+        <span>CALEB KIMMEL</span>
+      </a>
+      <div class="portal-user" id="portal-user" hidden>
+        <span id="user-name"></span>
+        <button type="button" class="btn btn-sm btn-ghost" id="signout-btn">Sign out</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="portal-setup" class="portal-setup wrap" hidden>
+    <h1>Student portal</h1>
+    <p>The student portal is being set up. Check back soon.</p>
+    <a class="btn" href="../index.html">Back to website</a>
+  </div>
+
+  <div id="portal-main" class="dash" hidden>
+    <nav class="dash-nav" aria-label="Dashboard">
+      <a href="#home" data-tab="home">Home</a>
+      <a href="#strokes" data-tab="strokes">Strokes Gained</a>
+      <a href="#mental" data-tab="mental">Mental Game</a>
+      <a href="#learning" data-tab="learning">Learning</a>
+      <a href="#students" data-tab="students" data-coach hidden>Students</a>
+      <a href="#profile" data-tab="profile">Profile</a>
+    </nav>
+
+    <main class="dash-body">
+      <div class="student-pick" id="student-pick" hidden>
+        <label for="student-select">Viewing</label>
+        <select id="student-select"></select>
+      </div>
+
+      <!-- Home -->
+      <section class="dash-panel" data-panel="home">
+        <p class="eyebrow">Student dashboard</p>
+        <h1 id="hello">Welcome</h1>
+        <p class="dash-lead" id="hello-lead">Your stats, mental game and lessons, all in one place.</p>
+        <div class="dash-cards">
+          <a class="dash-card" href="#strokes">
+            <h2>Strokes Gained</h2>
+            <p>See where you gain and lose shots: off the tee, approach, around the green and putting.</p>
+            <span class="soon">Coming soon</span>
+          </a>
+          <a class="dash-card" href="#mental">
+            <h2>Mental Game</h2>
+            <p>A quick check-in after each round to track routine, focus and how you bounce back.</p>
+            <span class="soon">Coming soon</span>
+          </a>
+          <a class="dash-card" href="#learning">
+            <h2>Learning</h2>
+            <p>Short lessons and quizzes to build your golf knowledge, one unit at a time.</p>
+            <span class="soon">Coming soon</span>
+          </a>
+        </div>
+        <div class="dash-book">
+          <p>Ready for your next lesson?</p>
+          <a class="btn" href="https://app.gymflow.io/golfTRK/golftrk/overlandpark/site/appointments/375" target="_blank" rel="noopener">Book a lesson</a>
+        </div>
+      </section>
+
+      <!-- Strokes Gained -->
+      <section class="dash-panel" data-panel="strokes" hidden>
+        <p class="eyebrow">Stats</p>
+        <h1>Strokes Gained</h1>
+        <div class="dash-empty">
+          <p><strong>Coming soon.</strong> You'll enter your rounds here and see where you gain and lose strokes compared to a benchmark, in four areas: off the tee, approach, around the green and putting.</p>
+        </div>
+      </section>
+
+      <!-- Mental Game -->
+      <section class="dash-panel" data-panel="mental" hidden>
+        <p class="eyebrow">Mental game</p>
+        <h1>Mental Scoring</h1>
+        <div class="dash-empty">
+          <p><strong>Coming soon.</strong> After each round you'll answer a few quick questions. Your mental score and trend will show here.</p>
+        </div>
+      </section>
+
+      <!-- Learning -->
+      <section class="dash-panel" data-panel="learning" hidden>
+        <p class="eyebrow">Learning</p>
+        <h1>Learn the Game</h1>
+        <div class="dash-empty">
+          <p><strong>Coming soon.</strong> Short lessons with a quiz at the end of each unit. Your progress will be saved here.</p>
+        </div>
+      </section>
+
+      <!-- Coach: Students -->
+      <section class="dash-panel" data-panel="students" hidden>
+        <p class="eyebrow">Coach</p>
+        <h1>Students</h1>
+        <p class="dash-lead">Everyone with portal access. To add someone, follow the steps in the setup guide (add an invite, then send it from Supabase).</p>
+        <div class="scroll">
+          <table class="lb" id="students-table">
+            <thead><tr><th>Student</th><th>Birth year</th><th>Accounts</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="empty" id="students-empty" hidden>No students yet.</p>
+      </section>
+
+      <!-- Profile -->
+      <section class="dash-panel" data-panel="profile" hidden>
+        <p class="eyebrow">Account</p>
+        <h1>Profile</h1>
+
+        <div class="dash-box">
+          <h2>Your details</h2>
+          <form id="name-form" novalidate>
+            <label for="full-name">Your name</label>
+            <input id="full-name" type="text" maxlength="80" autocomplete="name">
+            <p class="auth-small">Email: <strong id="profile-email"></strong></p>
+            <button class="btn btn-sm" type="submit">Save</button>
+            <p class="portal-msg" id="name-msg" role="status" aria-live="polite" hidden></p>
+          </form>
+        </div>
+
+        <div class="dash-box">
+          <h2>Change password</h2>
+          <form id="pw-form" novalidate>
+            <label for="new-pw">New password (at least 10 characters)</label>
+            <input id="new-pw" type="password" autocomplete="new-password" minlength="10">
+            <label for="new-pw2">Type it again</label>
+            <input id="new-pw2" type="password" autocomplete="new-password" minlength="10">
+            <button class="btn btn-sm" type="submit">Change password</button>
+            <p class="portal-msg" id="pw-msg" role="status" aria-live="polite" hidden></p>
+          </form>
+        </div>
+
+        <div class="dash-box">
+          <h2>Sign out everywhere</h2>
+          <p>Signs you out on every phone and computer, for example if you used a shared device.</p>
+          <button class="btn btn-sm btn-ghost" type="button" id="signout-all">Sign out everywhere</button>
+        </div>
+
+        <div class="dash-box danger">
+          <h2>Delete my account</h2>
+          <p>This removes your login and your golf data for good. It can't be undone. To confirm, type <strong>DELETE</strong> below.</p>
+          <form id="delete-form" novalidate>
+            <label for="delete-confirm" class="sr-only">Type DELETE to confirm</label>
+            <input id="delete-confirm" type="text" autocomplete="off" spellcheck="false">
+            <button class="btn btn-sm btn-danger" type="submit">Delete my account</button>
+            <p class="portal-msg" id="delete-msg" role="status" aria-live="polite" hidden></p>
+          </form>
+        </div>
+
+        <p class="auth-small"><a href="../privacy.html">Privacy policy</a> &middot; <a href="../terms.html">Terms of use</a></p>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/vendor/supabase-2.120.0.js"></script>
+  <script src="js/portal.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

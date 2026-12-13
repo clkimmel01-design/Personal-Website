@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Student sign in | Caleb Kimmel Golf</title>
+  <link rel="icon" type="image/png" href="../images/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="css/portal.css">
+</head>
+<body class="portal-auth">
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../index.html">
+        <img src="../images/logo-mark.png" alt="" width="39" height="43">
+        <span>CALEB KIMMEL</span>
+      </a>
+      <a class="portal-back" href="../index.html">Back to website</a>
+    </div>
+  </header>
+
+  <main class="auth-wrap">
+    <div class="auth-card">
+      <p class="eyebrow">Student portal</p>
+      <h1>Sign in</h1>
+
+      <div id="portal-setup" class="portal-setup" hidden>
+        <p>The student portal is being set up. Check back soon.</p>
+      </div>
+
+      <div id="portal-main">
+        <p id="login-note" class="portal-msg" hidden></p>
+
+        <form id="login-form" novalidate>
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="username" required>
+
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" required>
+
+          <button class="btn auth-btn" type="submit" id="login-btn">Sign in</button>
+          <p id="login-msg" class="portal-msg" role="status" aria-live="polite" hidden></p>
+        </form>
+
+        <div class="auth-alt">
+          <button type="button" class="link-btn" id="magic-btn">Email me a sign-in link instead</button>
+          <button type="button" class="link-btn" id="forgot-btn">Forgot password?</button>
+        </div>
+
+        <p class="auth-small">Accounts are by invite from Caleb. New student? <a href="../index.html#contact">Get in touch</a>.</p>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/vendor/supabase-2.120.0.js"></script>
+  <script src="js/portal.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>
