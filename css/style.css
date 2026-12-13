@@ -359,3 +359,23 @@ h1, h2, h3, .brand span, .section-title, .creds-row strong, .contact-card a, .co
 h1, .hero h1, .hero2 h1, .about h1, .page-head h1 { font-weight: 600; letter-spacing: 0; }
 .brand span { font-size: 19px; letter-spacing: .06em; text-transform: uppercase; }
 .contact-card h3 { font-family: var(--font-body); font-weight: 600; }
+
+/* ---- Bold green header (Dec 2026) ---- */
+.site-header {
+  background: var(--green); border-bottom: 0;
+  box-shadow: inset 0 -3px 0 var(--green-soft), 0 2px 12px rgba(0,0,0,.12);
+}
+.site-header .brand { color: #fff; }
+.site-header .brand img { mix-blend-mode: normal; filter: brightness(0) invert(1); }
+.site-header .nav a {
+  color: rgba(255,255,255,.86); font-family: var(--font-head); font-weight: 500;
+  font-size: 16px; letter-spacing: .07em; text-transform: uppercase;
+}
+.site-header .nav a:hover { background: rgba(255,255,255,.1); color: #fff; }
+.site-header .nav a[aria-current="page"] { color: #fff; box-shadow: inset 0 -3px 0 #fff; }
+.site-header .nav a:focus-visible, .site-header .brand:focus-visible, .site-header .btn:focus-visible { outline-color: #fff; }
+.site-header .header-book {
+  background: #fff; color: var(--green); font-family: var(--font-head);
+  font-weight: 500; letter-spacing: .07em; text-transform: uppercase;
+}
+.site-header .header-book:hover { background: #eef2ee; }
