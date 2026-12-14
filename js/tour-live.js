@@ -1,47 +1,49 @@
-/* TRK Tour page: load scores live from the published TRK_Tour_Leaderboard sheet.
+/* TRK Tour page: load scores live from Caleb's "Winter TRK TOUR" sheet.
+   Reads the sheet's own "LB ..." tabs, published to the web (only those tabs are
+   published, not the rosters). Google republishes within about 5 minutes of an edit.
+   The TRK_Tour_Leaderboard file is NOT used here: it copies these tabs with
+   IMPORTRANGE, and its published copy doesn't refresh when the source changes.
    Same rules as tools/build_tour.py: never show earnings or handicaps.
-   If the Sheet can't be read, the scores already in tour.html stay on the page. */
+   If the sheet can't be read, the scores already in tour.html stay on the page. */
 (() => {
-  const BASE = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRxtgL_5McEOkxr7ejoSG2fAhbtsdkWfvOu2GvWxhaMb389G0Ig2Z3ISnMBhSkej0bOeGZ6P21Q4GEF/pub";
-  // Sheet tab name -> gid (from the sheet's published page).
-  const GID = { "Season": 1661687633, "Event 1": 903843360, "Event 2": 1053477951, "Event 3": 572252151, "Major": 877615078, "Teams": 77470028 };
+  const BASE = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTD-Ngp-67Uhj2ObZ8EAqX06XS2gIWLTqfS1cpavoHTQW6OUPKcfw2OIMP49hUZll4QWKmun-ozKWT8/pub";
+  // Tab name -> gid (from the sheet's published page).
+  const GID = {
+    "LB Season": 1335160412,
+    "LB Event 1": 1240285893,
+    "LB Event 2": 907714729,
+    "LB Event 3": 1424233320,
+    "LB Major": 724942673,
+    "LB Teams": 1200448185
+  };
   const EVENTS = [["Event 1", "Event 1"], ["Event 2", "Event 2"], ["Event 3", "Event 3"], ["Major", "The Major"]];
   const { tab, esc, table } = window.SheetCSV;
 
-  // One leaderboard tab: title lines, then a header row with POS, then players.
+  // One LB tab: label/value cells on top (Course, Window, Players...), then a
+  // header row starting with Pos (or Rank), then one row per player or team.
   const read = rows => {
-    let sub = "", info = "", h = -1;
-    for (let i = 0; i < rows.length; i++) {
-      const vals = rows[i].filter(v => v !== "");
-      if (!vals.length) continue;
-      if (rows[i].includes("POS")) { h = i; break; }
-      const s = vals[0];
-      if (s.startsWith("TRK TOUR")) continue;
-      if (!sub) sub = s; else info = s;
-    }
-    if (h < 0) throw new Error("no POS header");
-    const hdr = rows[h], data = [];
+    const h = rows.findIndex(r => /^(pos|rank)$/i.test(r[0]));
+    if (h < 0) throw new Error("no Pos header");
+    const meta = {};
+    for (const r of rows.slice(0, h))
+      r.forEach((v, i) => { if (v && r[i + 1] && !(v in meta)) meta[v] = r[i + 1]; });
+    const hdr = rows[h].slice(0, 10).map(v => (/^rank$/i.test(v) ? "POS" : v.toUpperCase()));
+    const all = [];
     for (const r of rows.slice(h + 1)) {
-      if (!r.some(v => v !== "")) continue;
-      if ((r[0] || "").startsWith("Official")) break;
-      const d = Object.fromEntries(hdr.map((k, i) => [k, r[i] ?? ""]));
-      if (d.POS === "") continue;            // yet to play
-      data.push(d);
+      if (!r.slice(0, 10).some(v => v !== "")) continue;
+      all.push(Object.fromEntries(hdr.map((k, i) => [k, r[i] ?? ""])));
     }
-    return { sub, info, rows: data };
+    const waiting = all.filter(d => d.CUT === "Yet to play").length;
+    return { meta, waiting, rows: all.filter(d => d.POS !== "") };
   };
 
-  const titleCase = s => s.toLowerCase().replace(/(^|[^\p{L}])(\p{L})/gu, (_, a, b) => a + b.toUpperCase());
-  // Keep the window and player count only (no purse / money).
-  const cleanInfo = s => s.split("·").map(p => p.trim())
-    .filter(p => /^(Window|Players|Yet to play)/.test(p)).join("  ·  ");
   const isNum = v => v !== "" && !isNaN(Number(v));
   const fmt = n => String(Math.round(n * 10) / 10);
   const mc = r => (r.CUT === "MC" ? "mc" : "");
 
   const build = sheets => {
     const tabs = [];
-    const season = read(sheets["Season"]);
+    const season = read(sheets["LB Season"]);
     tabs.push(["season", "Season", "Player of the Year race",
       "Points: every player in an event's field earns points (1st place earns the most). The Major counts double. Ties split points.",
       table([["POS", "Pos"], ["PLAYER", "Player"], ["FACILITY", "Facility"], ["EVENTS", "Events"], ["POINTS", "Points"], ["BEST", "Best"]],
@@ -49,9 +51,11 @@
 
     const gross = {};
     for (const [key, label] of EVENTS) {
-      const ev = read(sheets[key]);
+      const ev = read(sheets[`LB ${key}`]);
       for (const r of ev.rows) if (isNum(r.GROSS)) (gross[r.PLAYER] ||= {})[key] = Number(r.GROSS);
-      const course = titleCase(ev.sub.split("·").pop().trim());
+      const course = ev.meta.Course || "";
+      const info = [ev.meta.Window && `Window: ${ev.meta.Window}`, ev.meta.Players && `Players: ${ev.meta.Players}`,
+        `Yet to play: ${ev.waiting}`].filter(Boolean).join("  ·  ");
       let body;
       if (!ev.rows.length) body = '<p class="empty">No scores posted yet.</p>';
       else {
@@ -59,10 +63,10 @@
           ev.rows, ["GROSS", "NET", "POINTS"], mc);
         if (ev.rows.some(r => r.CUT === "MC")) body += '<p class="key">Faded rows missed the cut.</p>';
       }
-      tabs.push([key.toLowerCase().replace(/ /g, ""), label, course, cleanInfo(ev.info), body]);
+      tabs.push([key.toLowerCase().replace(/ /g, ""), label, course, info, body]);
     }
 
-    const teams = read(sheets["Teams"]);
+    const teams = read(sheets["LB Teams"]);
     tabs.push(["teams", "Teams", "Two-player best ball (net)", "Lowest total across all four rounds wins. Ties split.",
       table([["POS", "Pos"], ["TEAM", "Team"], ["EVENT 1", "E1"], ["EVENT 2", "E2"], ["EVENT 3", "E3"], ["MAJOR", "Major"], ["TOTAL", "Total"]],
         teams.rows, ["EVENT 1", "EVENT 2", "EVENT 3", "MAJOR", "TOTAL"])]);
