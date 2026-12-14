@@ -49,7 +49,7 @@
       </div>
     </section>
 
-    <!-- Built by tools/build_tour.py from the TRK_Tour_Leaderboard sheet. Don't edit the tables by hand. -->
+    <!-- Built by tools/build_tour.py from the TRK_Tour_Leaderboard sheet (backup copy). js/tour-live.js replaces these tables with live scores from the published sheet. Don't edit the tables by hand. -->
     <div class="block tour section-gray">
       <div class="wrap">
         <div class="tabs scroll" role="tablist" aria-label="Leaderboards"><button role="tab" id="t-season" aria-controls="p-season" aria-selected="true">Season</button><button role="tab" id="t-event1" aria-controls="p-event1" aria-selected="false">Event 1</button><button role="tab" id="t-event2" aria-controls="p-event2" aria-selected="false">Event 2</button><button role="tab" id="t-event3" aria-controls="p-event3" aria-selected="false">Event 3</button><button role="tab" id="t-major" aria-controls="p-major" aria-selected="false">The Major</button><button role="tab" id="t-teams" aria-controls="p-teams" aria-selected="false">Teams</button><button role="tab" id="t-stroke" aria-controls="p-stroke" aria-selected="false">Stroke</button></div>
@@ -334,6 +334,8 @@
     </div>
   </footer>
 
+<script src="js/sheet-csv.js"></script>
+<script src="js/tour-live.js"></script>
 <script>
 {
   const tabs = [...document.querySelectorAll('[role="tab"]')];
