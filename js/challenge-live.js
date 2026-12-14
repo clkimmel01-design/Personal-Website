@@ -61,7 +61,7 @@
       const [csv, infoCsv] = await Promise.all([get("LB Round"), get("LB Info")]);
       const info = Object.fromEntries(infoCsv.slice(1).map(r => [r[0], r[1] ?? ""]));
       const rows = rowsOf(csv);
-      const title = info.Round ? `Round ${info.Round}: ${info.Course || ""}` : "Latest round";
+      const title = info.Round ? `Round ${String(info.Round).replace(/^R/i, "")}: ${info.Course || ""}` : "Latest round";
       const sub = [info.Par && `Par ${info.Par}`, info["Players this round"] && info["Players this round"] !== "0" && `${info["Players this round"]} players`]
         .filter(Boolean).join(" · ");
       setPanel("round", rows.length ? table(
