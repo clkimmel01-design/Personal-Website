@@ -81,6 +81,14 @@
     .tm-choose span { font-size: 15px; color: var(--muted); }
     .tm-choose a.on { background: var(--green); border-color: var(--green); color: #fff; }
     .tm-choose a.on strong, .tm-choose a.on span { color: #fff; }
+    /* On the green top band: solid white card + outlined white card */
+    .challenge-hero .tm-choose a { background: transparent; border-color: rgba(255,255,255,.55); }
+    .challenge-hero .tm-choose a:hover { border-color: #fff; background: rgba(255,255,255,.08); }
+    .challenge-hero .tm-choose strong { color: #fff; }
+    .challenge-hero .tm-choose span { color: rgba(255,255,255,.8); }
+    .challenge-hero .tm-choose a.on { background: #fff; border-color: #fff; }
+    .challenge-hero .tm-choose a.on strong { color: var(--green); }
+    .challenge-hero .tm-choose a.on span { color: var(--muted); }
     #compare, #start { scroll-margin-top: 80px; }
   </style>
 </head>
@@ -106,11 +114,11 @@
 
   <main>
     <!-- DRAFT: all written content on this page is a draft for Caleb to review. Every quote below is real and linked to its source. -->
-    <section class="page-head">
+    <section class="challenge-hero">
       <div class="wrap">
-        <p class="eyebrow center">Train with TrackMan at GolfTRK</p>
+        <p class="eyebrow light">Train with TrackMan at GolfTRK</p>
         <h1>Stop Guessing. Start Knowing.</h1>
-        <p>On a range, you see where the ball went. On TrackMan, you see why. Start wherever fits you.</p>
+        <p class="hero-line">On a range, you see where the ball went. On TrackMan, you see why. Start wherever fits you.</p>
         <div class="tm-choose">
           <a class="on" href="#compare"><strong>New to TrackMan?</strong><span>Why I coach with it, and what top coaches say.</span></a>
           <a href="#numbers"><strong>Read my numbers</strong><span>What each number on the screen means, in plain English.</span></a>
