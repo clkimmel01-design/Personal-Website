@@ -49,7 +49,7 @@
       </div>
     </section>
 
-    <!-- Built by tools/build_challenge.py from the TRK PROGRESS CHALLENGE sheet. Don't edit by hand. -->
+    <!-- Built by tools/build_challenge.py from the TRK PROGRESS CHALLENGE sheet (backup copy). js/challenge-live.js replaces the leaderboard tabs with live scores from the published sheet. Don't edit by hand. -->
     <section class="block challenge-intro">
       <div class="wrap">
         <p class="lead">TRK PROGRESS CHALLENGE is a practice and score-tracking challenge for GolfTRK members who want to measure real improvement, not just go through the motions. Play it anytime you&#x27;re in a bay. Submit your score to set your baseline, then come back whenever you&#x27;re ready to beat it. Caleb Kimmel tracks every submission on calebkimmel.com, so you can see your trends over time and where you stand against other members working on their game. Whether you&#x27;re chasing a personal best or the top spot on the leaderboard, every round is a fresh chance to level up.</p>
@@ -135,6 +135,8 @@
     </div>
   </footer>
 
+<script src="js/sheet-csv.js"></script>
+<script src="js/challenge-live.js"></script>
 <script>
 {
   const tabs = [...document.querySelectorAll('[role="tab"]')];
