@@ -53,9 +53,94 @@
     return pts;
   }
 
+
+  // Rounds a hard-cornered outline (Chaikin smoothing).
+  function smooth(pts, passes) {
+    for (var k = 0; k < (passes || 3); k++) {
+      var out = [];
+      for (var i = 0; i < pts.length; i++) {
+        var a = pts[i], b = pts[(i + 1) % pts.length];
+        out.push([a[0] * 0.75 + b[0] * 0.25, a[1] * 0.75 + b[1] * 0.25]);
+        out.push([a[0] * 0.25 + b[0] * 0.75, a[1] * 0.25 + b[1] * 0.75]);
+      }
+      pts = out;
+    }
+    return pts;
+  }
+  // A winding creek: a band across the hole, centred on y, wiggling as it goes.
+  function creek(y, half, amp, x0, x1, phase) {
+    var top = [], bot = [], n = 40;
+    for (var i = 0; i <= n; i++) {
+      var x = x0 + (x1 - x0) * i / n;
+      var c = y + amp * Math.sin(x / 7 + (phase || 0));
+      var w = half * (0.85 + 0.15 * Math.cos(x / 4));
+      top.push([x, c + w]); bot.push([x, c - w]);
+    }
+    return top.concat(bot.reverse());
+  }
+  // A green that narrows to a point at the front (for the V bunkers).
+  function shield(cx, cy, rx, ry) {
+    return blob(cx, cy, rx, ry, 0).map(function (p) {
+      if (p[1] >= cy) return p;
+      var f = Math.max(0.12, 1 - Math.pow((cy - p[1]) / ry, 1.6));
+      return [cx + (p[0] - cx) * f, p[1]];
+    });
+  }
+
   // edge: pin is near an edge. side: which edge (front, back, left, right).
   // hazard: the trouble right next to that pin.
   var GREENS = [
+    {
+      id: 'l-green', name: 'The Corner',
+      // Upside-down L: a stem on the left, the green turns right at the back.
+      shape: smooth([[-15, 0], [-3, 0], [-3, 19], [15, 19], [15, 32], [-15, 32]], 3),
+      center: [-8, 22],
+      hazards: [
+        { type: 'bunker', name: 'the corner bunker', shape: blob(4.5, 12.5, 6, 3.6, 35) },
+        { type: 'water', name: 'the creek', shape: creek(37, 2, 1.2, -32, 32, 0) }
+      ],
+      pins: [
+        { label: 'front left', x: -9, y: 5, edge: true, side: 'front' },
+        { label: 'corner', x: -1, y: 23, edge: true, side: 'front', hazard: 'the corner bunker' },
+        { label: 'back right', x: 10, y: 28, edge: true, side: 'back', hazard: 'the creek' },
+        { label: 'middle left', x: -9, y: 20, edge: false }
+      ]
+    },
+    {
+      id: 'creek-shallow', name: 'Creek Shallow',
+      // Wide and shallow, angled so the right side sits farther away.
+      // Creek in front, a bunker front middle, two bunkers behind.
+      shape: blob(0, 9, 20, 6, 14),
+      center: [0, 9],
+      hazards: [
+        { type: 'water', name: 'the creek', shape: creek(-7, 2.2, 1.4, -32, 32, 1) },
+        { type: 'bunker', name: 'the front bunker', shape: blob(0, -1.2, 5.5, 2, 6) },
+        { type: 'bunker', name: 'the back left bunker', shape: blob(-13, 15.5, 5, 2.2, 14) },
+        { type: 'bunker', name: 'the back right bunker', shape: blob(12, 19.8, 5, 2.2, 14) }
+      ],
+      pins: [
+        { label: 'back right', x: 13, y: 13, edge: true, side: 'back', hazard: 'the back right bunker' },
+        { label: 'middle', x: 0, y: 9, edge: true, side: 'front', hazard: 'the front bunker' },
+        { label: 'front left', x: -12, y: 6, edge: true, side: 'front', hazard: 'the creek' }
+      ]
+    },
+    {
+      id: 'v-bunkers', name: 'The V',
+      // Two bunkers wrap the front of the green in a V.
+      shape: shield(0, 17, 14, 16),
+      center: [0, 19],
+      hazards: [
+        { type: 'bunker', name: 'the front left bunker', shape: blob(-9, 3.6, 7, 2.3, -40) },
+        { type: 'bunker', name: 'the front right bunker', shape: blob(9, 3.6, 7, 2.3, 40) }
+      ],
+      pins: [
+        { label: 'front', x: 0, y: 6, edge: true, side: 'front', hazard: 'the front bunkers' },
+        { label: 'middle', x: 0, y: 19, edge: false },
+        { label: 'back', x: 0, y: 28, edge: true, side: 'back' },
+        { label: 'front left', x: -6, y: 12, edge: true, side: 'left', hazard: 'the front left bunker' },
+        { label: 'front right', x: 6, y: 12, edge: true, side: 'right', hazard: 'the front right bunker' }
+      ]
+    },
     {
       id: 'water-short', name: 'Water Short',
       shape: blob(0, 18, 9, 18, 30),

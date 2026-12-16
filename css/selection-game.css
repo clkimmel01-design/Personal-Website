@@ -84,7 +84,7 @@
 .sg-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
 .sg-left, .sg-right { display: grid; gap: 16px; }
 .sg-view { padding: 10px; position: relative; }
-.sg-view svg { display: block; width: 100%; height: auto; max-height: 68vh; border-radius: 8px; }
+.sg-view svg { overflow: hidden; display: block; width: 100%; height: auto; max-height: 68vh; border-radius: 8px; }
 .sg-green-name {
   position: absolute; top: 18px; right: 18px; z-index: 1;
   background: rgba(10,30,15,.75); padding: 4px 10px; border-radius: 6px;

@@ -285,7 +285,7 @@
     el('polygon', { points: ps[0] + ',' + (ps[1] - 7) + ' ' + (ps[0] + 3.6) + ',' + (ps[1] - 6) + ' ' + ps[0] + ',' + (ps[1] - 5), fill: '#f5c542' }, svg);
 
     // Wind badge
-    var wg = el('g', { transform: 'translate(-26.5,-' + (TOP - 5.5) + ')' }, svg);
+    var wg = el('g', { transform: 'translate(-25.5,30)' }, svg);
     el('circle', { r: 4.2, fill: 'rgba(10,30,15,.72)', stroke: 'rgba(255,255,255,.4)', 'stroke-width': 0.3 }, wg);
     if (h.wind.dir === 'calm') {
       el('text', { y: 0.9, 'text-anchor': 'middle', class: 'sg-svg-wind' }, wg).textContent = 'CALM';
