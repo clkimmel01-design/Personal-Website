@@ -108,14 +108,62 @@
       <section class="dash-panel" data-panel="students" hidden>
         <p class="eyebrow">Coach</p>
         <h1>Students</h1>
-        <p class="dash-lead">Everyone with portal access. To add someone, follow the steps in the setup guide (add an invite, then send it from Supabase).</p>
+
+        <div class="dash-box add-student">
+          <h2>Add a student</h2>
+          <p>They get an email with a link to set their password. Links last 24 hours.</p>
+          <form id="invite-form" novalidate>
+            <label for="inv-student">Student</label>
+            <select id="inv-student">
+              <option value="">New student</option>
+            </select>
+
+            <div id="inv-new-fields">
+              <div class="two-col">
+                <div>
+                  <label for="inv-first">Student first name</label>
+                  <input id="inv-first" type="text" maxlength="60" autocomplete="off">
+                </div>
+                <div>
+                  <label for="inv-last">Last name</label>
+                  <input id="inv-last" type="text" maxlength="60" autocomplete="off">
+                </div>
+              </div>
+              <label for="inv-phone">Phone (optional)</label>
+              <input id="inv-phone" type="tel" maxlength="30" autocomplete="off">
+            </div>
+
+            <fieldset class="choice">
+              <legend>Who will log in?</legend>
+              <label class="check"><input type="radio" name="inv-relation" value="self" checked> The student (13 or older)</label>
+              <label class="check"><input type="radio" name="inv-relation" value="parent"> A parent (required for kids under 13)</label>
+            </fieldset>
+
+            <label for="inv-email" id="inv-email-label">Student's email</label>
+            <input id="inv-email" type="email" maxlength="254" autocomplete="off">
+
+            <button class="btn btn-sm" type="submit" id="inv-btn">Send invite</button>
+            <p class="portal-msg" id="inv-msg" role="status" aria-live="polite" hidden></p>
+          </form>
+        </div>
+
+        <h2 class="dash-sub">Your students</h2>
         <div class="scroll">
           <table class="lb" id="students-table">
-            <thead><tr><th>Student</th><th>Birth year</th><th>Accounts</th></tr></thead>
+            <thead><tr><th>Student</th><th>Phone</th><th>Logins</th></tr></thead>
             <tbody></tbody>
           </table>
         </div>
         <p class="empty" id="students-empty" hidden>No students yet.</p>
+
+        <h2 class="dash-sub">Waiting to accept</h2>
+        <div class="scroll">
+          <table class="lb" id="pending-table">
+            <thead><tr><th>Email</th><th>For</th><th>Sent</th><th></th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="empty" id="pending-empty" hidden>No invites waiting.</p>
       </section>
 
       <!-- Profile -->

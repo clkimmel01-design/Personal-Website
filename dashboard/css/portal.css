@@ -93,3 +93,16 @@ button.btn:disabled { opacity: .6; cursor: wait; transform: none; }
   .auth-wrap { padding: 32px 16px; }
 }
 .dash-panel h1 + .dash-box, .dash-panel h1 + .dash-empty { margin-top: 24px; }
+
+/* Coach: add student */
+.add-student { max-width: 640px; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+.choice { border: 0; padding: 0; margin: 18px 0 0; }
+.choice legend { font-weight: 600; font-size: 15px; margin-bottom: 4px; padding: 0; }
+.choice .check { margin: 8px 0 0 !important; }
+.dash-box select, .dash-box input[type=email], .dash-box input[type=tel] {
+  width: 100%; font: inherit; font-size: 16px; padding: 12px 14px; min-height: 48px;
+  border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink);
+}
+.dash-sub { margin: 32px 0 12px; color: var(--green); font-size: 20px; font-weight: 600; }
+@media (max-width: 600px) { .two-col { grid-template-columns: 1fr; } }

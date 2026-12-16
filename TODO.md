@@ -16,7 +16,7 @@
 - TRK Progress Challenge page (challenge.html): Caleb's description, standings, most improved, latest round, recent scores, player trend charts vs baseline, course list. Built from his Google Sheet with tools/build_challenge.py
 
 ## Next
-- Student portal foundation (PR 10): Caleb sets up Supabase + Resend (docs/portal-setup.md), then Claude connects it
+- Student portal: Caleb signs up at resend.com so invites reach students (Add student form is ready)
 - Caleb: read the Privacy Policy and Terms drafts (privacy.html, terms.html). Confirm the 2-year delete rule. Lawyer review before juniors use it
 - Caleb: read the TrackMan page (top half is the old Why TrackMan pitch) and change any wording to sound like you
 - Caleb: OK the About page
