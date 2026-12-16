@@ -20,9 +20,11 @@ steps 1 to 5 are done. Claude can walk through each step with you.
 - URL Configuration:
   - Site URL: `https://calebkimmel.com`
   - Redirect URLs: `https://calebkimmel.com/dashboard/*`
-- Email templates: Invite and Reset password links should point to
-  `{{ .SiteURL }}/dashboard/set-password.html` (set the redirect in each template,
-  or Claude will do it with you).
+- Emails > Templates. In each template, replace the link `{{ .ConfirmationURL }}` with:
+  - Invite user: `{{ .SiteURL }}/dashboard/set-password.html?token_hash={{ .TokenHash }}&type=invite`
+  - Reset password: `{{ .SiteURL }}/dashboard/set-password.html?token_hash={{ .TokenHash }}&type=recovery`
+  - Magic link: `{{ .SiteURL }}/dashboard/index.html?token_hash={{ .TokenHash }}&type=magiclink`
+  The page checks the link itself, so email scanners can't use it up.
 
 ## 4. Sign-in emails from your own domain (Resend, free)
 Supabase's built-in email is for testing only (a few emails per hour).

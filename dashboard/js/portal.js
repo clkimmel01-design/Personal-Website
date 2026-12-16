@@ -67,8 +67,22 @@
     reset();
   }
 
+  // Email links (invite, reset, sign-in link) arrive as ?token_hash=...&type=...
+  // The page checks the token itself, so email scanners that open links can't use it up.
+  async function consumeEmailLink() {
+    if (!client) return { used: false };
+    var params = new URLSearchParams(window.location.search);
+    var tokenHash = params.get("token_hash");
+    var type = params.get("type");
+    if (!tokenHash || !type) return { used: false };
+    var res = await client.auth.verifyOtp({ token_hash: tokenHash, type: type });
+    history.replaceState(null, "", window.location.pathname + window.location.hash);
+    return { used: true, error: res.error || null };
+  }
+
   async function requireSession() {
     if (!client) return null;
+    await consumeEmailLink();
     var res = await client.auth.getSession();
     var session = res && res.data && res.data.session;
     if (!session) {
@@ -92,6 +106,7 @@
     pageUrl: pageUrl,
     notConfigured: notConfigured,
     checkPassword: checkPassword,
+    consumeEmailLink: consumeEmailLink,
     requireSession: requireSession
   };
 })();

@@ -8,8 +8,8 @@
 //
 // While these are empty, the portal pages show "being set up" and do nothing.
 window.PORTAL_CONFIG = {
-  SUPABASE_URL: "",
-  SUPABASE_ANON_KEY: "",
+  SUPABASE_URL: "https://gxpmndogxhqlhzbjtcem.supabase.co",
+  SUPABASE_ANON_KEY: "sb_publishable_9MIT4pmC43xRva1qoL9gtQ_jxjZhN-b",
   // Sign the person out after this many minutes with no activity.
   IDLE_SIGN_OUT_MINUTES: 60
 };
