@@ -144,7 +144,24 @@
             <a href="mailto:Caleb@golftrk.com">Caleb@golftrk.com</a>
           </div>
         </div>
-              </div>
+
+        <form class="contact-form" name="contact" method="POST" action="index.html#contact" data-netlify="true" netlify-honeypot="company">
+          <h3>Or send a message</h3>
+          <input type="hidden" name="form-name" value="contact">
+          <p class="hp" aria-hidden="true"><label>Leave this empty <input name="company" tabindex="-1" autocomplete="off"></label></p>
+          <div class="form-row">
+            <label>First name<input name="first_name" autocomplete="given-name" required maxlength="60"></label>
+            <label>Last name<input name="last_name" autocomplete="family-name" required maxlength="60"></label>
+          </div>
+          <div class="form-row">
+            <label>Email<input type="email" name="email" autocomplete="email" required maxlength="254"></label>
+            <label><span>Phone <span class="opt">(optional)</span></span><input type="tel" name="phone" autocomplete="tel" maxlength="30"></label>
+          </div>
+          <label>Message<textarea name="message" rows="4" maxlength="1500" placeholder="What would you like to work on?"></textarea></label>
+          <button class="btn" type="submit">Send message</button>
+          <p class="form-msg" role="status" hidden></p>
+        </form>
+      </div>
     </section>
   </main>
 
@@ -163,5 +180,6 @@
     </div>
   </footer>
 
+  <script src="js/contact-form.js" defer></script>
 </body>
 </html>
