@@ -32,8 +32,10 @@
         '</ol>' +
         '<p class="sg-small">9 holes. Everyone plays the same bag. Scoring: birdie inside 8 feet, par on the green, bogey for a miss, double if short-sided or wet.</p>' +
         '<button class="sg-btn sg-btn-go" id="sg-start" type="button">Tee it up</button>' +
+        '<p class="sg-small sg-start-note" id="sg-start-note"></p>' +
       '</section>';
     document.getElementById('sg-start').addEventListener('click', newRound);
+    startNote();
   }
 
   function osveaRow(active) {
@@ -220,10 +222,63 @@
         state.card.map(function (r) {
           return '<tr><td>' + r.hole + '</td><td>' + esc(r.green) + '</td><td>' + esc(r.pin) + '</td><td><span class="sg-tag sg-res-' + r.result + '">' + E.RESULTS[r.result].name + '</span></td></tr>';
         }).join('') + '</tbody></table></div>' +
+        '<div class="sg-save" id="sg-save" aria-live="polite"></div>' +
         '<button class="sg-btn sg-btn-go" id="sg-again" type="button">Play again</button>' +
       '</section>';
     document.getElementById('sg-again').addEventListener('click', newRound);
+    saveRound();
     window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+  }
+
+  // ---------- Save to the student portal ----------
+  var S = window.SelectionSave;
+  var LOGIN = 'dashboard/login.html', PORTAL = 'dashboard/index.html#game';
+
+  function saveRound() {
+    var box = document.getElementById('sg-save');
+    if (!box) return;
+    if (!S || !S.available) { box.innerHTML = ''; return; }
+    box.innerHTML = '<p class="sg-small">Checking your student portal…</p>';
+    var round = { card: state.card.slice(), score: state.score, obsRight: state.obsRight, obsTotal: state.obsTotal };
+    S.status().then(function (st) {
+      if (!st.signedIn) {
+        box.innerHTML = '<p>Caleb’s students: <a href="' + LOGIN + '">sign in</a> before your next round to save your scores to your portal.</p>';
+      } else if (st.coach) {
+        box.innerHTML = '<p class="sg-small">Signed in as the coach, so this round isn’t saved.</p>';
+      } else if (!st.students.length) {
+        box.innerHTML = '<p class="sg-small">Your account isn’t linked to a student yet, so this round isn’t saved.</p>';
+      } else if (st.students.length === 1) {
+        doSave(box, round, st.students[0]);
+      } else {
+        box.innerHTML = '<p>Save this round for:</p><div class="sg-save-pick">' + st.students.map(function (k, i) {
+          return '<button type="button" class="sg-btn" data-i="' + i + '">' + esc(k.name) + '</button>';
+        }).join('') + '</div>';
+        Array.prototype.forEach.call(box.querySelectorAll('button'), function (b) {
+          b.addEventListener('click', function () { doSave(box, round, st.students[+b.getAttribute('data-i')]); });
+        });
+      }
+    });
+  }
+
+  function doSave(box, round, student) {
+    box.innerHTML = '<p class="sg-small">Saving…</p>';
+    round.studentId = student.id;
+    S.save(round).then(function () {
+      box.innerHTML = '<p class="sg-saved">✓ Saved to ' + esc(student.name) + '’s portal. <a href="' + PORTAL + '">See your rounds</a></p>';
+    }, function () {
+      box.innerHTML = '<p>Couldn’t save this round. <button type="button" class="sg-link" id="sg-retry">Try again</button></p>';
+      document.getElementById('sg-retry').addEventListener('click', function () { doSave(box, round, student); });
+    });
+  }
+
+  function startNote() {
+    if (!S || !S.available) return;
+    S.status().then(function (st) {
+      var el = document.getElementById('sg-start-note');
+      if (!el) return;
+      if (st.signedIn && !st.coach && st.students.length) el.innerHTML = '✓ You’re signed in. Your round will be saved to your student portal.';
+      else if (!st.signedIn) el.innerHTML = 'Caleb’s students: <a href="' + LOGIN + '">sign in</a> to save your rounds to your portal.';
+    });
   }
 
   // ---------- Drawing the hole ----------

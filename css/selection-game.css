@@ -193,3 +193,12 @@
 .sg-dot-red { background: #ff6b5b; }
 .sg-dot-yellow { background: #f5c542; }
 .sg-dot-green { background: #8fdc5a; }
+
+/* Saving to the student portal */
+.sg a { color: var(--sg-gold); }
+.sg-start-note { margin: 18px 0 0; }
+.sg-save { margin: 0 0 20px; }
+.sg-save p { margin: 0 0 10px; }
+.sg-saved { color: var(--sg-lime); font-weight: 700; }
+.sg-save-pick { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.sg-link { font: inherit; background: none; border: 0; padding: 0; color: var(--sg-gold); text-decoration: underline; cursor: pointer; }

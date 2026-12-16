@@ -11,6 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="css/portal.css">
+  <link rel="stylesheet" href="css/game-rounds.css">
 </head>
 <body class="portal-app">
 
@@ -39,6 +40,7 @@
       <a href="#strokes" data-tab="strokes">Strokes Gained</a>
       <a href="#mental" data-tab="mental">Mental Game</a>
       <a href="#learning" data-tab="learning">Learning</a>
+      <a href="#game" data-tab="game">Selection Game</a>
       <a href="#students" data-tab="students" data-coach hidden>Students</a>
       <a href="#profile" data-tab="profile">Profile</a>
     </nav>
@@ -69,6 +71,10 @@
             <h2>Learning</h2>
             <p>Short lessons and quizzes to build your golf knowledge, one unit at a time.</p>
             <span class="soon">Coming soon</span>
+          </a>
+          <a class="dash-card" href="#game">
+            <h2>Selection Game</h2>
+            <p>Your 9-hole rounds from The Selection Game, and how your scores change over time.</p>
           </a>
         </div>
         <div class="dash-book">
@@ -102,6 +108,15 @@
         <div class="dash-empty">
           <p><strong>Coming soon.</strong> Short lessons with a quiz at the end of each unit. Your progress will be saved here.</p>
         </div>
+      </section>
+
+      <!-- Selection Game rounds (js/game-rounds.js) -->
+      <section class="dash-panel" data-panel="game" hidden>
+        <p class="eyebrow">Course management</p>
+        <h1>Selection Game</h1>
+        <p class="dash-lead" id="gr-lead">Your 9-hole rounds from The Selection Game. Play while signed in and each round is saved here.</p>
+        <div id="gr-body"><p class="auth-small">Loading rounds…</p></div>
+        <p><a class="btn" href="../selection-game.html">Play a round</a></p>
       </section>
 
       <!-- Coach: Students -->
@@ -172,5 +187,6 @@
   <script src="js/vendor/supabase-2.120.0.js"></script>
   <script src="js/portal.js"></script>
   <script src="js/dashboard.js"></script>
+  <script src="js/game-rounds.js"></script>
 </body>
 </html>
