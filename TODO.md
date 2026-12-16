@@ -16,6 +16,7 @@
 - TRK Progress Challenge page (challenge.html): Caleb's description, standings, most improved, latest round, recent scores, player trend charts vs baseline, course list. Built from his Google Sheet with tools/build_challenge.py
 
 ## Next
+- The Selection Game (selection-game.html), Phase 1: Caleb plays it and gives feedback. Hidden for now (not in the menu, noindex). Then decide where it goes in the menu
 - Student portal foundation (PR 10): Caleb sets up Supabase + Resend (docs/portal-setup.md), then Claude connects it
 - Caleb: read the Privacy Policy and Terms drafts (privacy.html, terms.html). Confirm the 2-year delete rule. Lawyer review before juniors use it
 - Caleb: read the TrackMan page (top half is the old Why TrackMan pitch) and change any wording to sound like you
@@ -26,6 +27,9 @@
 - Caleb: enter challenge scores in the sheet, then ask Claude to refresh challenge.html
 
 ## Later
+- Selection Game Phase 2: leaderboard with nicknames
+- Selection Game Phase 3: open sign-up logins and progress tracking
+- Selection Game ideas: levels, more greens, stress meter with breathing, Visualize/Execute/Accept modes
 - Portal phase 2: Strokes Gained (pick and cite the benchmark table first)
 - Portal phase 3: Mental scoring (Caleb approves the checklist)
 - Portal phase 4: Learning lessons and quizzes
