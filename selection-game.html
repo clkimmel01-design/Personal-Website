@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Selection Game | Caleb Kimmel Golf Coaching</title>
+  <meta name="description" content="The Selection Game: read the shot, pick the target, club, and aim like a tour player. Built on Caleb Kimmel's OSVEA process.">
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/selection-game.css">
+</head>
+<body>
+
+  <!-- Shared header: copy to every page -->
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html">
+        <img src="images/logo-mark.png" alt="" width="39" height="43">
+        <span>CALEB KIMMEL</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="trackman.html">TrackMan</a>
+        <a href="tour.html">Leaderboards</a>
+        <a href="selection-game.html" aria-current="page">Selection Game</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+      <a class="btn btn-sm header-book" href="https://app.gymflow.io/golfTRK/golftrk/overlandpark/site/appointments/375" target="_blank" rel="noopener">Book a lesson</a>
+    </div>
+  </header>
+
+  <main class="sg">
+    <div class="wrap">
+      <div id="sg-app" class="sg-app" aria-live="polite">
+        <noscript><p class="sg-panel">The Selection Game needs JavaScript turned on.</p></noscript>
+      </div>
+    </div>
+  </main>
+
+  <!-- Shared footer: copy to every page -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>&copy; 2026 Caleb Kimmel Golf &middot; Kansas City</span>
+      <nav aria-label="Footer">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="trackman.html">TrackMan</a>
+        <a href="tour.html">TRK Tour</a>
+        <a href="challenge.html">Progress Challenge</a>
+        <a href="selection-game.html">Selection Game</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="dashboard/js/config.js"></script>
+  <script src="dashboard/js/vendor/supabase-2.120.0.js"></script>
+  <script src="js/selection-game-save.js"></script>
+  <script src="js/selection-game-engine.js"></script>
+  <script src="js/selection-game.js"></script>
+</body>
+</html>

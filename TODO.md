@@ -17,6 +17,7 @@
 
 ## Next
 - Student portal: Caleb signs up at resend.com so invites reach students (Add student form is ready)
+- The Selection Game (selection-game.html): in the main menu. Signed-in students' rounds save to the portal (Selection Game tab). Run supabase/selection-game.sql in Supabase before it goes live
 - Caleb: read the Privacy Policy and Terms drafts (privacy.html, terms.html). Confirm the 2-year delete rule. Lawyer review before juniors use it
 - Caleb: read the TrackMan page (top half is the old Why TrackMan pitch) and change any wording to sound like you
 - Caleb: OK the About page
@@ -26,6 +27,9 @@
 - Caleb: enter challenge scores in the sheet, then ask Claude to refresh challenge.html
 
 ## Later
+- Selection Game Phase 2: leaderboard with nicknames
+- Selection Game: open sign-up for non-students (only invited portal students save rounds today)
+- Selection Game ideas: levels, more greens, stress meter with breathing, Visualize/Execute/Accept modes
 - Portal phase 2: Strokes Gained (pick and cite the benchmark table first)
 - Portal phase 3: Mental scoring (Caleb approves the checklist)
 - Portal phase 4: Learning lessons and quizzes
