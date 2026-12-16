@@ -58,7 +58,7 @@
 
   // ---- Tabs (address bar #hash keeps the place on reload) ----
   document.querySelectorAll("[data-coach]").forEach(function (el) { el.hidden = !isCoach; });
-  var tabs = ["home", "strokes", "mental", "learning", "profile"].concat(isCoach ? ["students"] : []);
+  var tabs = ["home", "strokes", "mental", "learning", "game", "profile"].concat(isCoach ? ["students"] : []);
 
   function openTab() {
     var name = window.location.hash.replace("#", "") || "home";
@@ -74,32 +74,117 @@
   window.addEventListener("hashchange", openTab);
   openTab();
 
-  // ---- Coach: student list ----
+  // ---- Coach: student list + add student ----
   var studentsLoaded = false;
-  async function loadStudents() {
-    if (studentsLoaded) return;
+  var allStudents = [];
+
+  function td(tr, text) { var c = document.createElement("td"); c.textContent = text; tr.appendChild(c); return c; }
+  function fullName(first, last) { return first + (last ? " " + last : ""); }
+
+  async function loadStudents(force) {
+    if (studentsLoaded && !force) return;
     studentsLoaded = true;
     var res = await Promise.all([
-      sb.from("students").select("id, first_name, last_name, birth_year").order("first_name"),
+      sb.from("students").select("id, first_name, last_name, phone").order("first_name"),
       sb.from("student_access").select("student_id, user_id, relation"),
-      sb.from("profiles").select("id, email")
+      sb.from("profiles").select("id, email"),
+      sb.rpc("pending_invites")
     ]);
-    var students = res[0].data || [];
+    allStudents = res[0].data || [];
     var access = res[1].data || [];
+    var pending = res[3].data || [];
     var emails = {};
     (res[2].data || []).forEach(function (p) { emails[p.id] = p.email; });
 
     var tbody = $("students-table").querySelector("tbody");
     tbody.textContent = "";
-    students.forEach(function (s) {
+    allStudents.forEach(function (s) {
       var tr = document.createElement("tr");
       var links = access.filter(function (a) { return a.student_id === s.id; })
-        .map(function (a) { return (emails[a.user_id] || "?") + " (" + a.relation + ")"; });
-      [s.first_name + (s.last_name ? " " + s.last_name : ""), s.birth_year || "", links.join(", ")]
-        .forEach(function (v) { var td = document.createElement("td"); td.textContent = v; tr.appendChild(td); });
+        .map(function (a) { return (emails[a.user_id] || "?") + (a.relation === "parent" ? " (parent)" : ""); });
+      td(tr, fullName(s.first_name, s.last_name));
+      td(tr, s.phone || "");
+      td(tr, links.join(", "));
       tbody.appendChild(tr);
     });
-    P.show($("students-empty"), students.length === 0);
+    P.show($("students-empty"), allStudents.length === 0);
+
+    var pbody = $("pending-table").querySelector("tbody");
+    pbody.textContent = "";
+    pending.forEach(function (inv) {
+      var tr = document.createElement("tr");
+      td(tr, inv.email);
+      td(tr, fullName(inv.student_first_name, inv.student_last_name) + (inv.relation === "parent" ? " (parent login)" : ""));
+      td(tr, new Date(inv.invited_at).toLocaleDateString());
+      var c = td(tr, "");
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "link-btn"; b.textContent = "Resend";
+      b.addEventListener("click", function () {
+        sendInvite({ email: inv.email, relation: inv.relation, first_name: inv.student_first_name,
+          last_name: inv.student_last_name, existing_student_id: inv.existing_student_id }, b);
+      });
+      c.appendChild(b);
+      pbody.appendChild(tr);
+    });
+    P.show($("pending-empty"), pending.length === 0);
+
+    // Student picker in the form
+    var sel = $("inv-student");
+    var keep = sel.value;
+    sel.length = 1;
+    allStudents.forEach(function (s) {
+      var o = document.createElement("option");
+      o.value = s.id; o.textContent = "Add a login to: " + fullName(s.first_name, s.last_name);
+      sel.appendChild(o);
+    });
+    sel.value = keep;
+  }
+
+  async function sendInvite(payload, btn) {
+    var msg = $("inv-msg");
+    P.busy(btn, true, "Sending\u2026");
+    var r = await sb.functions.invoke("invite-student", { body: payload });
+    P.busy(btn, false);
+    var data = r.data || {};
+    if (r.error) {
+      var detail = "";
+      try { detail = (await r.error.context.json()).error; } catch (e) { /* ignore */ }
+      P.say(msg, detail || "Couldn't send the invite. Please try again.", "error");
+      return false;
+    }
+    P.say(msg, data.message || "Invite sent.", "ok");
+    loadStudents(true);
+    return true;
+  }
+
+  if (isCoach) {
+    var form = $("invite-form");
+    function syncForm() {
+      var existing = $("inv-student").value;
+      var parent = form.querySelector("input[name=inv-relation]:checked").value === "parent";
+      P.show($("inv-new-fields"), !existing);
+      $("inv-email-label").textContent = parent ? "Parent's email" : "Student's email";
+    }
+    $("inv-student").addEventListener("change", syncForm);
+    form.querySelectorAll("input[name=inv-relation]").forEach(function (r) { r.addEventListener("change", syncForm); });
+    syncForm();
+
+    form.addEventListener("submit", async function (e) {
+      e.preventDefault();
+      var existing = $("inv-student").value;
+      var payload = {
+        email: $("inv-email").value.trim(),
+        relation: form.querySelector("input[name=inv-relation]:checked").value,
+        first_name: $("inv-first").value.trim(),
+        last_name: $("inv-last").value.trim(),
+        phone: $("inv-phone").value.trim(),
+        existing_student_id: existing || null
+      };
+      if (!existing && !payload.first_name) { P.say($("inv-msg"), "Add the student's first name.", "error"); return; }
+      if (!payload.email) { P.say($("inv-msg"), "Add an email address.", "error"); return; }
+      var ok = await sendInvite(payload, $("inv-btn"));
+      if (ok) { ["inv-first", "inv-last", "inv-phone", "inv-email"].forEach(function (id) { $(id).value = ""; }); $("inv-student").value = ""; syncForm(); }
+    });
   }
 
   // ---- Profile ----

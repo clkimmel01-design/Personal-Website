@@ -1,0 +1,16 @@
+/* Student dashboard: Selection Game rounds */
+.gr-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 14px; margin: 0 0 24px; }
+.gr-stat { background: var(--gray); border-radius: 12px; padding: 14px 16px; }
+.gr-stat span { display: block; font-size: 13px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+.gr-stat b { display: block; font-size: 30px; line-height: 1.2; color: var(--green); font-variant-numeric: tabular-nums; }
+.gr-chart-box { border: 1px solid var(--line); border-radius: 14px; padding: 18px 18px 8px; margin: 0 0 28px; }
+.gr-chart-box h2, .gr-h2 { margin: 0 0 10px; color: var(--green); font-size: 20px; font-weight: 600; }
+.gr-chart { width: 100%; height: auto; display: block; }
+.gr-grid { stroke: var(--line); stroke-width: 1; }
+.gr-zero { stroke: #9aa59c; stroke-dasharray: 4 4; }
+.gr-axis { font-size: 12px; fill: var(--muted); font-family: inherit; }
+.gr-line { fill: none; stroke: var(--green); stroke-width: 2.5; stroke-linejoin: round; }
+.gr-dot { fill: #fff; stroke: var(--green); stroke-width: 2.5; }
+.gr-table { margin-bottom: 24px; }
+.gr-table .n { text-align: right; font-variant-numeric: tabular-nums; }
+.gr-table td:first-child { font-weight: 400; color: var(--ink); }

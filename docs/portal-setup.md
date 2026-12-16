@@ -11,6 +11,10 @@ steps 1 to 5 are done. Claude can walk through each step with you.
 ## 2. Create the tables and privacy rules
 1. In Supabase: SQL Editor > New query.
 2. Paste all of `supabase/schema.sql` and press Run.
+3. Then run `supabase/002_add_students.sql` the same way (done 2026-12-16).
+4. Edge Functions > Deploy a new function > Via editor: name it `invite-student`,
+   paste `supabase/functions/invite-student/index.ts`, Deploy. In its Settings,
+   turn off "Verify JWT with legacy secret" (the function checks the coach itself). Done 2026-12-16.
 
 ## 3. Login settings (Authentication in the left menu)
 - Sign In / Providers > Email: Email on, "Confirm email" on.
@@ -45,13 +49,8 @@ key into `dashboard/js/config.js`. Never use the service_role / secret key.
 3. Turn on two-step login for your account (Profile > Security in Supabase,
    and MFA in the portal once that phase is built).
 
-## Adding a student (until the coach screen can do it)
-1. Table Editor > `invites` > Insert row:
-   - `email`: the login email, lowercase
-   - `relation`: `self` for the student's own login, `parent` for a parent's login
-   - `student_first_name`, `student_last_name`, `student_birth_year`
-   - To add a parent to a student who already exists, fill `existing_student_id`.
-2. Authentication > Users > Invite user > same email.
-
-Kids who may be under 13 (by birth year) can't get a `self` login while
-`portal_settings.allow_under13_own_login` is false. Invite a parent instead.
+## Adding a student
+Dashboard > Students > Add a student. Pick "New student" or an existing
+student (to add a parent or second login), choose who will log in, enter the
+email, and press Send invite. Under 13: invite the parent.
+Until Resend (step 4) is set up, Supabase only emails your own address.
