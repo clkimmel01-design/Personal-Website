@@ -6,6 +6,9 @@
   var hash = new URLSearchParams(window.location.hash.replace(/^#/, ""));
   var linkError = hash.get("error") || new URLSearchParams(window.location.search).get("error");
 
+  var link = await P.consumeEmailLink();
+  if (link.error) linkError = link.error.message || "invalid";
+
   var res = await sb.auth.getSession();
   var session = res.data && res.data.session;
   P.show(document.getElementById("checking"), false);
