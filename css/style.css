@@ -367,19 +367,18 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--green); outline
 .challenge-hero .hero-line { margin: 0 auto; max-width: 30em; font-size: clamp(17px, 2.2vw, 21px); font-weight: 500; color: rgba(255,255,255,.92); }
 
 /* Header: Student login link next to Book a lesson */
-.header-actions { display: flex; align-items: center; gap: 4px; margin-left: auto; }
-.header-login { font-size: 15px; font-weight: 500; color: var(--green); text-decoration: none; padding: 12px 10px; white-space: nowrap; }
-.header-login:hover { text-decoration: underline; }
+.header-actions { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+.header-login { white-space: nowrap; }
 .site-header .nav { margin-left: auto; }
 @media (max-width: 600px) {
   .site-header .nav { margin-left: 0; justify-content: center; }
   .header-actions { margin: 0 auto; }
-  .header-login { padding: 6px 10px; }
+  .header-login { min-height: 40px; padding: 8px 16px; }
 }
 @media (min-width: 601px) and (max-width: 1080px) {
   .site-header .wrap { gap: 8px; }
   .nav a { padding: 12px 8px; font-size: 14px; }
-  .header-login { padding: 12px 6px; font-size: 14px; }
+  .site-header .header-login { padding: 10px 14px; font-size: 14px; }
   .site-header .btn-sm { padding: 10px 14px; font-size: 14px; }
 }
 /* Seven menu items + Student login: keep the header on one row on laptops */
@@ -387,5 +386,4 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--green); outline
   .site-header .wrap { gap: 8px; }
   .site-header .nav { gap: 0; }
   .site-header .nav a { padding: 12px 10px; }
-  .header-login { padding: 12px 8px; }
 }
