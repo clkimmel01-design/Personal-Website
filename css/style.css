@@ -382,7 +382,6 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--green); outline
   .header-login { padding: 12px 6px; font-size: 14px; }
   .site-header .btn-sm { padding: 10px 14px; font-size: 14px; }
 }
-}
 /* Seven menu items + Student login: keep the header on one row on laptops */
 @media (min-width: 1081px) {
   .site-header .wrap { gap: 8px; }
