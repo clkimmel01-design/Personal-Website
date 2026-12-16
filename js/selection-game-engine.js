@@ -375,6 +375,14 @@
     } else {
       qs.push({
         phase: 'Observe', kind: 'light', prompt: 'What kind of pin is this?',
+        hint: {
+          intro: 'Think about the club it takes to reach the pin. Wedges: PW to LW. Short irons: 9 to 7. Long clubs: 6 iron, 5 iron, hybrid.',
+          lines: [
+            ['red', 'Red: the pin is by a bunker or water, you\u2019re in Rough B, or it\u2019s a long club to a pin near an edge.'],
+            ['yellow', 'Yellow: you\u2019re in Rough A, it\u2019s a long club to a middle pin, or a short iron to a pin near an edge.'],
+            ['green', 'Green: from the fairway, a wedge with no trouble by the pin, or a short iron to a middle pin.']
+          ]
+        },
         choices: ['green', 'yellow', 'red'].map(function (l) { return choice(LIGHT_TEXT[l], l === h.light); }),
         explain: lightReason(h)
       });

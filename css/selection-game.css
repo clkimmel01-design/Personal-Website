@@ -178,3 +178,18 @@
   .sg-result { animation: none; }
   .sg-btn, .sg-choice { transition: none; }
 }
+
+/* Coach's hint under a question */
+.sg-hint {
+  margin: -4px 0 16px; padding: 12px 14px; border-radius: 10px;
+  background: rgba(245,197,66,.08); border: 1px dashed rgba(245,197,66,.55);
+  font-size: 14px; color: var(--sg-dim);
+}
+.sg-hint p { margin: 0 0 6px; }
+.sg-hint-title { color: var(--sg-gold); font-weight: 800; text-transform: uppercase; letter-spacing: .1em; font-size: 12px; }
+.sg-hint ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.sg-hint li { display: flex; gap: 8px; align-items: baseline; }
+.sg-dot { flex: none; width: 10px; height: 10px; border-radius: 50%; transform: translateY(1px); }
+.sg-dot-red { background: #ff6b5b; }
+.sg-dot-yellow { background: #f5c542; }
+.sg-dot-green { background: #8fdc5a; }

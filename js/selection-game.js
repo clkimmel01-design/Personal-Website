@@ -125,6 +125,9 @@
       osveaRow(q.phase) +
       '<p class="sg-step">' + q.phase + ' &middot; question ' + (state.qi + 1) + ' of ' + state.qs.length + '</p>' +
       '<h2 class="sg-prompt">' + esc(q.prompt) + '</h2>' +
+      (q.hint ? '<div class="sg-hint"><p class="sg-hint-title">Coach\u2019s hint</p><p>' + esc(q.hint.intro) + '</p><ul>' +
+        q.hint.lines.map(function (l) { return '<li><span class="sg-dot sg-dot-' + l[0] + '" aria-hidden="true"></span>' + esc(l[1]) + '</li>'; }).join('') +
+        '</ul></div>' : '') +
       '<div class="sg-choices">' + q.choices.map(function (c, i) {
         return '<button type="button" class="sg-choice" data-i="' + i + '"><span class="sg-key">' + letters[i] + '</span><span>' + esc(c.label) + '</span></button>';
       }).join('') + '</div>' +
