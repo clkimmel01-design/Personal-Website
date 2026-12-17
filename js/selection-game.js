@@ -244,7 +244,8 @@
       if (!st.signedIn) {
         box.innerHTML = '<p>Caleb’s students: <a href="' + LOGIN + '">sign in</a> before your next round to save your scores to your portal.</p>';
       } else if (st.coach) {
-        box.innerHTML = '<p class="sg-small">Signed in as the coach, so this round isn’t saved.</p>';
+        round.coachUserId = st.userId;
+        doSave(box, round, st.students[0]);
       } else if (!st.students.length) {
         box.innerHTML = '<p class="sg-small">Your account isn’t linked to a student yet, so this round isn’t saved.</p>';
       } else if (st.students.length === 1) {
@@ -264,8 +265,9 @@
     box.innerHTML = '<p class="sg-small">Saving…</p>';
     round.studentId = student.id;
     S.save(round).then(function () {
-      box.innerHTML = '<p class="sg-saved">✓ Saved to ' + esc(student.name) + '’s portal. <a href="' + PORTAL + '">See your rounds</a></p>';
-    }, function () {
+      box.innerHTML = '<p class="sg-saved">✓ Saved to ' + (student.name === 'You' ? 'your' : esc(student.name) + '’s') + ' portal. <a href="' + PORTAL + '">See your rounds</a></p>';
+    }, function (err) {
+      if (window.console) console.error('Selection Game save failed', err);
       box.innerHTML = '<p>Couldn’t save this round. <button type="button" class="sg-link" id="sg-retry">Try again</button></p>';
       document.getElementById('sg-retry').addEventListener('click', function () { doSave(box, round, student); });
     });
@@ -276,7 +278,7 @@
     S.status().then(function (st) {
       var el = document.getElementById('sg-start-note');
       if (!el) return;
-      if (st.signedIn && !st.coach && st.students.length) el.innerHTML = '✓ You’re signed in. Your round will be saved to your student portal.';
+      if (st.signedIn && st.students.length) el.innerHTML = '✓ You’re signed in. Your round will be saved to your student portal.';
       else if (!st.signedIn) el.innerHTML = 'Caleb’s students: <a href="' + LOGIN + '">sign in</a> to save your rounds to your portal.';
     });
   }
