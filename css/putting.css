@@ -1,0 +1,53 @@
+/* Putting Lab (preview) */
+.pl { padding: 40px 0 64px; }
+.pl h1 { margin: 0 0 12px; color: var(--green); font-size: clamp(34px, 6vw, 52px); line-height: 1.05; font-weight: 700; }
+.pl h2 { color: var(--green); font-size: 24px; line-height: 1.2; margin: 0 0 12px; }
+.pl-tag { display: inline-block; margin: 0 0 14px; padding: 3px 10px; border-radius: 4px; background: #fbeec2; color: #5c4500; font-weight: 600; font-size: 14px; }
+.pl-lead { margin: 0 0 24px; max-width: 36em; font-size: 19px; color: var(--muted); }
+.pl-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 0 0 20px; }
+.pl .btn { border: 0; font: inherit; font-weight: 600; cursor: pointer; }
+.pl [hidden] { display: none !important; }
+.pl-link { background: none; border: 0; padding: 12px 8px; font: inherit; font-weight: 600; color: var(--green); text-decoration: underline; cursor: pointer; }
+.pl-error { padding: 14px 16px; border-radius: 6px; background: #fdecea; color: #8a1c12; max-width: 40em; }
+.pl-setup { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: center; margin: 28px 0 20px; padding: 28px; background: var(--gray); border-radius: 10px; }
+.pl-setup figure { margin: 0; }
+.pl-setup svg { width: 100%; height: auto; display: block; }
+.pl-setup ol { margin: 0; padding-left: 22px; }
+.pl-setup li + li { margin-top: 12px; }
+.pl-note { color: var(--muted); font-size: 15px; }
+
+.pl-grid { display: grid; grid-template-columns: minmax(0, 340px) 1fr; gap: 32px; align-items: start; margin-bottom: 36px; }
+.pl-stage { position: relative; background: #111; border-radius: 10px; overflow: hidden; aspect-ratio: 9 / 16; max-height: 62vh; margin: 0 auto; }
+.pl-stage video, .pl-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pl-meta { margin: 8px 0 0; font-size: 14px; color: var(--muted); text-align: center; }
+.pl-step { margin: 0 0 4px; font-weight: 600; color: var(--muted); font-size: 15px; }
+.pl .pl-do { font-size: clamp(26px, 4vw, 36px); margin: 0 0 10px; }
+.pl-tip { margin: 0 0 16px; max-width: 34em; }
+.pl-bar { height: 8px; border-radius: 4px; background: var(--line); overflow: hidden; margin: 0 0 20px; max-width: 420px; }
+.pl-bar i { display: block; height: 100%; width: 0; background: var(--green); }
+
+.pl-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 24px; }
+.pl-opts { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 15px; margin-bottom: 12px; }
+.pl-opts select { font: inherit; padding: 6px; border: 1px solid #a9afa9; border-radius: 6px; background: #fff; color: inherit; }
+.pl-last { display: grid; grid-template-columns: minmax(0, 300px) 1fr; gap: 28px; align-items: center; margin-bottom: 36px; }
+.pl-last svg { width: 100%; height: auto; background: var(--gray); border-radius: 10px; display: block; }
+.pl-say { font-size: 19px; margin: 0 0 16px; }
+.pl-nums { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 18px 20px; margin: 0; }
+.pl-nums dt { font-size: 14px; color: var(--muted); }
+.pl-nums dd { margin: 0; font-size: 25px; font-weight: 700; line-height: 1.25; font-variant-numeric: tabular-nums; }
+.pl-nums small { display: block; font-size: 14px; font-weight: 500; color: var(--muted); }
+.pl-scroll { overflow-x: auto; }
+.pl-table { border-collapse: collapse; width: 100%; min-width: 560px; font-variant-numeric: tabular-nums; font-size: 16px; }
+.pl-table th, .pl-table td { text-align: right; padding: 9px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.pl-table th:first-child, .pl-table td:first-child { text-align: left; }
+.pl-table thead th { font-size: 14px; color: var(--muted); font-weight: 600; }
+.pl-table tfoot td { font-weight: 700; border-bottom: 0; }
+@media (max-width: 760px) {
+  .site-header { position: static; } /* it would cover the camera view */
+  .pl { padding-top: 24px; }
+  .pl-setup, .pl-last { grid-template-columns: 1fr; padding-left: 0; padding-right: 0; }
+  .pl-setup { padding: 20px 16px; gap: 20px; }
+  .pl-grid { grid-template-columns: 1fr; gap: 16px; }
+  .pl-stage { max-height: 48vh; }
+  .pl-last svg { max-width: 260px; margin: 0 auto; }
+}

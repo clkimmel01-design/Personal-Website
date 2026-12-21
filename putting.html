@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Putting Lab (preview) | Caleb Kimmel Golf Coaching</title>
+  <meta name="description" content="Putting Lab: use your phone camera to measure your putter face, path, tempo and start line.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/putting.css">
+</head>
+<body>
+
+  <!-- Shared header: copy to every page -->
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html">
+        <img src="images/logo-mark.png" alt="" width="39" height="43">
+        <span>CALEB KIMMEL</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="trackman.html">TrackMan</a>
+        <a href="tour.html">Leaderboards</a>
+        <a href="selection-game.html">Selection Game</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-sm btn-ghost header-login" href="dashboard/login.html">Student login</a>
+        <a class="btn btn-sm header-book" href="https://app.gymflow.io/golfTRK/golftrk/overlandpark/site/appointments/375" target="_blank" rel="noopener">Book a lesson</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="pl">
+    <div class="wrap">
+      <noscript><p>Putting Lab needs JavaScript turned on.</p></noscript>
+
+      <section id="pl-intro">
+        <p class="pl-tag">Preview: still being tested</p>
+        <h1>Putting Lab</h1>
+        <p class="pl-lead">Put your phone on a tripod behind the ball and see what your putter is doing: face angle, path, tempo and start line.</p>
+        <div class="pl-actions">
+          <button class="btn" id="pl-start" type="button">Start camera</button>
+          <a class="btn btn-ghost" href="downloads/putting-lab-kit.pdf" target="_blank" rel="noopener">Print the kit</a>
+          <button class="pl-link" id="pl-sample" type="button">See sample results</button>
+        </div>
+        <p class="pl-error" id="pl-error" role="alert" hidden></p>
+
+        <div class="pl-setup">
+          <figure>
+            <svg viewBox="0 0 420 236" role="img" aria-label="Side view: phone on a tripod 3 feet high, 3 and a half feet behind the ball, tilted down at it">
+              <path d="M10 200H410" stroke="#1A3E24" stroke-width="3"/>
+              <path d="M82 62 300 196 392 199Z" fill="#1A3E24" opacity=".09"/>
+              <path d="M78 74V130M78 130 50 200M78 130 104 200M78 130V200" stroke="#5b625c" stroke-width="4" stroke-linecap="round" fill="none"/>
+              <rect x="70" y="36" width="13" height="42" rx="3" fill="#1c211d" transform="rotate(32 76 57)"/>
+              <path d="M286 192 268 78" stroke="#5b625c" stroke-width="3"/>
+              <rect x="268" y="189" width="25" height="10" rx="2" fill="#1c211d"/>
+              <circle cx="300" cy="194" r="6" fill="#fff" stroke="#1c211d" stroke-width="1.5"/>
+              <path d="M318 180H390M382 174l9 6-9 6" stroke="#1A3E24" stroke-width="2.5" fill="none"/>
+              <g stroke="#5b625c" stroke-width="1.5"><path d="M26 58V200M20 58H32M20 200H32M78 216H300M78 210V222M300 210V222"/></g>
+              <g font-size="15" font-weight="600" fill="#1c211d" text-anchor="middle"><text x="26" y="48">3 ft</text><text x="189" y="233">3½ ft</text><text x="354" y="170">Target</text></g>
+            </svg>
+          </figure>
+          <ol>
+            <li><strong>Print the kit at 100% size.</strong> Cut out one sticker and tape it flat on top of your putter, arrow side toward the ball.</li>
+            <li><strong>Set the tripod directly behind the ball.</strong> Phone upright, 3 feet high, 3½ feet back, tilted down so the ball sits just below the middle of the screen. Point one tripod leg away from you.</li>
+            <li><strong>Use good light.</strong> Pick a green or dark surface, not white carpet. A bright room gives better numbers.</li>
+          </ol>
+        </div>
+        <p class="pl-note">Your video stays on your phone. Nothing is recorded or sent anywhere.</p>
+      </section>
+
+      <section id="pl-live" hidden>
+        <div class="pl-grid">
+          <div class="pl-cam">
+            <div class="pl-stage" id="pl-stage"><video id="pl-video" playsinline muted></video><canvas id="pl-draw"></canvas></div>
+            <p class="pl-meta" id="pl-meta"></p>
+          </div>
+          <div>
+            <p class="pl-step" id="pl-step"></p>
+            <h2 class="pl-do" id="pl-do" aria-live="polite"></h2>
+            <p class="pl-tip" id="pl-tip"></p>
+            <div class="pl-bar"><i id="pl-bar"></i></div>
+            <div class="pl-actions">
+              <button class="btn" id="pl-next" type="button" hidden></button>
+              <button class="btn btn-ghost" id="pl-redo" type="button">Redo setup</button>
+              <button class="pl-link" id="pl-stop" type="button">Stop camera</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="pl-results" hidden>
+        <div class="pl-head">
+          <h2 id="pl-title">Last putt</h2>
+          <div class="pl-opts">
+            <label>I putt <select id="pl-hand"><option value="R">right-handed</option><option value="L">left-handed</option></select></label>
+            <label><input type="checkbox" id="pl-voice"> Read results aloud</label>
+          </div>
+        </div>
+        <div id="pl-last"></div>
+        <h2>This session</h2>
+        <div id="pl-session"></div>
+        <button class="pl-link" id="pl-clear" type="button">Clear session</button>
+      </section>
+    </div>
+  </main>
+
+  <!-- Shared footer: copy to every page -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>&copy; 2026 Caleb Kimmel Golf &middot; Kansas City</span>
+      <nav aria-label="Footer">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="trackman.html">TrackMan</a>
+        <a href="tour.html">TRK Tour</a>
+        <a href="challenge.html">Progress Challenge</a>
+        <a href="selection-game.html">Selection Game</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="js/vendor/js-aruco2-cv.js"></script>
+  <script src="js/vendor/js-aruco2-aruco.js"></script>
+  <script src="js/putting-engine.js"></script>
+  <script src="js/putting.js"></script>
+</body>
+</html>
