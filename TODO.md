@@ -26,8 +26,8 @@
 
 - Caleb: enter challenge scores in the sheet, then ask Claude to refresh challenge.html
 
-- Putting Lab (putting.html): PREVIEW, hidden from the menu and from Google. Print downloads/putting-lab-kit.pdf (source: docs/putting-lab-kit.html), test on an iPhone and an Android, then compare 20 to 30 putts with TrackMan before students use it
-- Putting Lab after testing: save sessions to the portal, add a Putting tab, drills, and a camera line in the Privacy Policy
+## Upcoming product ideas (parked)
+- Putting Lab (putting.html): phone camera putting measurements. Preview built, not yet tried on a real phone. Start with docs/putting-lab/README.md
 
 ## Later
 - Selection Game Phase 2: leaderboard with nicknames
