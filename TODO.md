@@ -17,7 +17,6 @@
 - 2027 TRK Tour sign-up: section on the TRK Tour page, promo on Home, rules PDFs in rules/
 
 ## Next
-- Caleb: check the 2027 TRK Tour sign-up preview, then OK the go-live
 - After March 14, 2027: take down the 2027 sign-up promo (Home bar and band, tour.html #play)
 - Student portal: Caleb signs up at resend.com so invites reach students (Add student form is ready)
 - The Selection Game (selection-game.html): in the main menu. Signed-in students' rounds save to the portal (Selection Game tab). Run supabase/selection-game.sql in Supabase before it goes live
