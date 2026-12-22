@@ -412,3 +412,39 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--green); outline
   .contact-form { padding: 20px; }
   .contact-form .form-row { grid-template-columns: 1fr; }
 }
+
+/* 2027 TRK Tour sign-up (tour.html #play, Home promo bar and band) */
+.promo-bar { display: block; background: var(--green); color: #fff; text-align: center; text-decoration: none; padding: 12px 20px; font-size: 15px; }
+.promo-bar strong { text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+.promo-bar:hover { background: var(--green-soft); }
+.promo-bar:focus-visible { outline-color: #fff; outline-offset: -5px; }
+.btn-outline-light { background: transparent; color: #fff; box-shadow: inset 0 0 0 2px rgba(255,255,255,.8); }
+.btn-outline-light:hover { background: #fff; color: var(--green); }
+.challenge-hero .btn-row { margin-top: 24px; }
+.play { padding: 72px 0; }
+.play .section-title { margin-bottom: 14px; }
+.play-lead { margin: 0 auto 24px; max-width: 38em; text-align: center; color: var(--muted); }
+.play-cta { margin: 0 0 44px; text-align: center; }
+.play-steps { list-style: none; counter-reset: step; margin: 0 0 32px; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+.play-steps li { counter-increment: step; }
+.play-steps li::before { content: counter(step); display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--green); color: #fff; font-weight: 600; }
+.play-steps h3 { margin: 14px 0 6px; font-size: 20px; font-weight: 600; color: var(--green); }
+.play-steps p { margin: 0; font-size: 16px; color: var(--muted); }
+.play-steps strong { color: var(--ink); font-weight: 600; }
+.play-events { list-style: none; margin: 0 0 32px; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.play-events li { background: var(--gray); padding: 18px 16px; display: grid; gap: 2px; align-content: start; }
+.play-events span { font-size: 14px; color: var(--muted); }
+.play-events strong { font-weight: 600; color: var(--green); }
+.play-events .major { background: var(--green); }
+.play-events .major span, .play-events .major strong { color: #fff; }
+.play-note { margin: 24px auto 0; max-width: 40em; text-align: center; font-size: 15px; color: var(--muted); }
+@media (max-width: 760px) {
+  .play { padding: 56px 0; }
+  .play-steps { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .play-steps li { display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: 16px; }
+  .play-steps li::before { grid-row: 1 / span 2; }
+  .play-steps h3 { margin-top: 4px; }
+  .play-events { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* The sticky header is tall on phones: keep jump links from hiding headings under it */
+@media (max-width: 600px) { #play, #leaderboard { scroll-margin-top: 200px; } }

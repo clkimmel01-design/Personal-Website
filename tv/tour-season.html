@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TRK Tour Season Standings (screen)</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/png" href="../images/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
+  <!-- Full-screen TV view for the TrackMan info screens. No menu, no links,
+       no cookies. Reads the same published "LB Season" tab as tour.html and
+       re-reads it every 5 minutes, so it never needs a deploy. -->
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; overflow: hidden; }
+    body { font-family: Montserrat, Arial, sans-serif; background: #1A3E24; color: #fff;
+           display: flex; flex-direction: column; padding: 3vh 3vw 2.5vh; }
+    header { display: flex; align-items: center; gap: 2vw; margin-bottom: 2.2vh; }
+    header img { height: 9vh; width: auto; background: #fff; border-radius: 1vh; padding: .8vh; }
+    header h1 { font-size: 5.2vh; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; line-height: 1.05; }
+    header p { font-size: 2.3vh; font-weight: 500; opacity: .8; margin-top: .5vh; }
+    header .page { margin-left: auto; font-size: 2.2vh; font-weight: 600; opacity: .8; }
+    main { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 2.5vw; min-height: 0; }
+    table { width: 100%; border-collapse: collapse; table-layout: fixed; background: #fff; color: #1A3E24;
+            border-radius: 1vh; overflow: hidden; align-self: start; }
+    th, td { text-align: left; padding: 0 1vw; height: var(--row, 3.3vh); font-size: calc(var(--row, 3.3vh) * .55);
+             white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    th { background: #0f2716; color: #fff; font-weight: 600; text-transform: uppercase; letter-spacing: .05em;
+         font-size: calc(var(--row, 3.3vh) * .42); }
+    td { font-weight: 500; border-top: 1px solid #e3e8e4; }
+    tbody tr:nth-child(even) td { background: #f2f4f2; }
+    .pos { width: 13%; font-weight: 700; }
+    .fac { width: 27%; color: #55665a; }
+    th.fac { color: #fff; }
+    .n { width: 12%; text-align: right; }
+    .pts { width: 16%; text-align: right; font-weight: 700; }
+    tr.top td { background: #e6efe8 !important; }
+    footer { margin-top: 1.5vh; font-size: 1.9vh; opacity: .75; display: flex; justify-content: space-between; }
+    .msg { grid-column: 1 / -1; align-self: center; text-align: center; font-size: 4vh; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="../images/logo-mark.png" alt="">
+    <div>
+      <h1>TRK Tour · Season Standings</h1>
+      <p>Winter Series · Player of the Year points race</p>
+    </div>
+    <span class="page" id="page"></span>
+  </header>
+  <main id="board"><p class="msg">Loading standings…</p></main>
+  <footer><span>Full results: calebkimmel.com/tour</span><span id="updated"></span></footer>
+  <script src="../js/sheet-csv.js"></script>
+  <script src="../js/tv-tour.js"></script>
+</body>
+</html>

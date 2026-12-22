@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>TRK Tour Leaderboard | GolfTRK Overland Park | Caleb Kimmel</title>
   <meta name="claude:search" content="Leaderboard page for a winter simulator golf league on a golf coach's website. Tabs switch between season points standings, each event's results, and team best ball standings. Clean white and deep green tables.">
-  <meta name="description" content="TRK Tour Winter Series 2026–27 leaderboard at GolfTRK Overland Park: season standings, event results and teams.">
+  <meta name="description" content="TRK Tour Winter Series 2026–27 leaderboard at GolfTRK Overland Park: season standings, event results and teams. Sign up for the 2027 TRK Tour.">
   <link rel="icon" type="image/png" href="images/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -50,11 +50,43 @@
         <h1>TRK Tour Leaderboard</h1>
         <p class="hero-line">Season standings, event results, and teams.</p>
         <p class="hero-sub">Updated December 13, 2026.</p>
+        <div class="btn-row center">
+          <a class="btn btn-light" href="#play">Sign up for 2027</a>
+          <a class="btn btn-outline-light" href="#leaderboard">See the scores</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="play" id="play">
+      <div class="wrap">
+        <p class="eyebrow center">Now open</p>
+        <h2 class="section-title">Play in the 2027 TRK Tour</h2>
+        <p class="play-lead">Four events. Four famous courses. One leaderboard across every GolfTRK location. Play each round on your own schedule, with prizes for both net and gross scores.</p>
+        <p class="play-cta"><a class="btn" href="https://portal.trackmangolf.com/player/tournaments/TXVsdGlSb3VuZFRvdXJuYW1lbnQKZDcyNjg0NGI5LTZkMTktNDEwNS05N2U5LTE5ZGY2OTJiODZkYzpQdWJsaXNoZWQ=/details?source=invite" target="_blank" rel="noopener">Sign up on TrackMan</a></p>
+
+        <ol class="play-steps">
+          <li><h3>Join on TrackMan</h3><p>Tap <a href="https://portal.trackmangolf.com/player/tournaments/TXVsdGlSb3VuZFRvdXJuYW1lbnQKZDcyNjg0NGI5LTZkMTktNDEwNS05N2U5LTE5ZGY2OTJiODZkYzpQdWJsaXNoZWQ=/details?source=invite" target="_blank" rel="noopener">Sign up</a> and sign in to your TrackMan account.</p></li>
+          <li><h3>Send your info</h3><p><a href="mailto:caleb@golftrk.com?subject=2027%20TRK%20Tour%20sign-up&amp;body=Name%3A%0AGolfTRK%20location%3A%0ATrackMan%20account%20email%3A%0ATrackMan%20username%3A%0AGHIN%20number%20(or%20%22none%22)%3A%0AIf%20you%27re%20a%20guest%2C%20your%20host%20member%3A%0A">Email Caleb</a> your TrackMan email, username, and GHIN number. No GHIN? Just say so.</p></li>
+          <li><h3>Get your Tour Card</h3><p>Venmo $100 to <strong>@caleb-kimmel-1</strong>. One card covers all four events.</p></li>
+        </ol>
+
+        <ul class="play-events" aria-label="2027 schedule">
+          <li><span>Event 1</span><strong>Prairie Dunes</strong><span>Jan 18&ndash;31</span></li>
+          <li><span>Event 2</span><strong>Spyglass Hill</strong><span>Feb 1&ndash;14</span></li>
+          <li><span>Event 3</span><strong>Spanish Bay</strong><span>Feb 15&ndash;28</span></li>
+          <li class="major"><span>The Major</span><strong>Moonlight Basin</strong><span>Mar 1&ndash;14 &middot; double points</span></li>
+        </ul>
+
+        <div class="btn-row center">
+          <a class="btn btn-ghost" href="rules/2027-trk-tour-rules.pdf" target="_blank" rel="noopener">Read the Tour rules</a>
+          <a class="btn btn-ghost" href="rules/trk-handicap-rulebook.pdf" target="_blank" rel="noopener">Read the handicap rules</a>
+        </div>
+        <p class="play-note">For GolfTRK members and their guests. Join any time during the season. Questions? Call or text <a href="tel:+18168208229">(816) 820-8229</a>.</p>
       </div>
     </section>
 
     <!-- Built by tools/build_tour.py from the TRK_Tour_Leaderboard sheet (backup copy). js/tour-live.js replaces these tables with live scores from the published sheet. Don't edit the tables by hand. -->
-    <div class="block tour section-gray">
+    <div class="block tour section-gray" id="leaderboard">
       <div class="wrap">
         <div class="tabs scroll" role="tablist" aria-label="Leaderboards"><button role="tab" id="t-season" aria-controls="p-season" aria-selected="true">Season</button><button role="tab" id="t-event1" aria-controls="p-event1" aria-selected="false">Event 1</button><button role="tab" id="t-event2" aria-controls="p-event2" aria-selected="false">Event 2</button><button role="tab" id="t-event3" aria-controls="p-event3" aria-selected="false">Event 3</button><button role="tab" id="t-major" aria-controls="p-major" aria-selected="false">The Major</button><button role="tab" id="t-teams" aria-controls="p-teams" aria-selected="false">Teams</button><button role="tab" id="t-stroke" aria-controls="p-stroke" aria-selected="false">Stroke</button></div>
 
