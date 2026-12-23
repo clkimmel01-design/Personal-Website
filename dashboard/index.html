@@ -37,8 +37,9 @@
   <div id="portal-main" class="dash" hidden>
     <nav class="dash-nav" aria-label="Dashboard">
       <a href="#home" data-tab="home">Home</a>
-      <a href="#strokes" data-tab="strokes">Strokes Gained</a>
-      <a href="#mental" data-tab="mental">Mental Game</a>
+      <!-- Strokes Gained hidden for now (Caleb, 2026-12-23). Un-hide here, in the Home card and in dashboard.js tabs. -->
+      <a href="#strokes" data-tab="strokes" hidden>Strokes Gained</a>
+      <a href="#process" data-tab="process">Process</a>
       <a href="#learning" data-tab="learning">Learning</a>
       <a href="#game" data-tab="game">Selection Game</a>
       <a href="#students" data-tab="students" data-coach hidden>Students</a>
@@ -55,16 +56,16 @@
       <section class="dash-panel" data-panel="home">
         <p class="eyebrow">Student dashboard</p>
         <h1 id="hello">Welcome</h1>
-        <p class="dash-lead" id="hello-lead">Your stats, mental game and lessons, all in one place.</p>
+        <p class="dash-lead" id="hello-lead">Your process, lessons and games, all in one place.</p>
         <div class="dash-cards">
-          <a class="dash-card" href="#strokes">
+          <a class="dash-card" href="#strokes" hidden>
             <h2>Strokes Gained</h2>
             <p>See where you gain and lose shots: off the tee, approach, around the green and putting.</p>
             <span class="soon">Coming soon</span>
           </a>
-          <a class="dash-card" href="#mental">
-            <h2>Mental Game</h2>
-            <p>A quick check-in after each round to track routine, focus and how you bounce back.</p>
+          <a class="dash-card" href="#process">
+            <h2>Process</h2>
+            <p>Observe, Select, Visualize, Execute, Accept. Track how well you follow your process, shot by shot.</p>
             <span class="soon">Coming soon</span>
           </a>
           <a class="dash-card" href="#learning">
@@ -92,12 +93,14 @@
         </div>
       </section>
 
-      <!-- Mental Game -->
-      <section class="dash-panel" data-panel="mental" hidden>
-        <p class="eyebrow">Mental game</p>
-        <h1>Mental Scoring</h1>
+      <!-- Process (replaced Mental Game, 2026-12-23) -->
+      <section class="dash-panel" data-panel="process" hidden>
+        <p class="eyebrow">Your process</p>
+        <h1>Process</h1>
+        <p class="dash-lead">Every good shot follows the same five steps: Observe, Select, Visualize, Execute, Accept.</p>
         <div class="dash-empty">
-          <p><strong>Coming soon.</strong> After each round you'll answer a few quick questions. Your mental score and trend will show here.</p>
+          <p><strong>Coming soon.</strong> A quick check-in after each round to score how well you followed your process. Your process score and trend will show here.</p>
+          <p>Want to learn the five steps now? <a href="#learning">Go to Learning</a>.</p>
         </div>
       </section>
 
