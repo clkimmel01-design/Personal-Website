@@ -34,8 +34,8 @@
 - Selection Game Phase 2: leaderboard with nicknames
 - Selection Game: open sign-up for non-students (only invited portal students save rounds today)
 - Selection Game ideas: levels, more greens, stress meter with breathing, Visualize/Execute/Accept modes
-- Portal phase 2: Strokes Gained (pick and cite the benchmark table first)
-- Portal phase 3: Mental scoring (Caleb approves the checklist)
+- Portal: Strokes Gained is hidden for now (2026-12-23). Bring back later (pick and cite the benchmark table first)
+- Portal: Process tab (replaced Mental, 2026-12-23): after-round OSVEA check-in (Caleb approves the questions)
 - More Learning modules (The Process is the first)
 - Portal phase 5: Coach screen to invite students, two-step login for coach, add Student login link + Privacy/Terms to site footer
 - Swap stock photos for Caleb's own photos (teaching, GolfTRK bays, juniors)

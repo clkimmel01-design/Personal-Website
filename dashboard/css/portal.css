@@ -106,3 +106,4 @@ button.btn:disabled { opacity: .6; cursor: wait; transform: none; }
 }
 .dash-sub { margin: 32px 0 12px; color: var(--green); font-size: 20px; font-weight: 600; }
 @media (max-width: 600px) { .two-col { grid-template-columns: 1fr; } }
+.dash-empty p + p { margin-top: 10px; }
