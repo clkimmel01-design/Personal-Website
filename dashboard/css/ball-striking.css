@@ -1,0 +1,108 @@
+/* Student dashboard: Ball Striking Challenge (also uses game-rounds.css and learning.css) */
+#bs-body h1:focus { outline: none; }
+.bs-gap { margin-top: 28px; }
+.bs-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.bs-pick { margin-bottom: 20px; }
+.bs-resume { background: var(--gray); border-radius: 14px; padding: 20px 24px; max-width: 44em; }
+.bs-resume p { margin: 0 0 14px; }
+.bs-rules { margin: 28px 0 0; max-width: 44em; border-top: 1px solid var(--line); }
+.bs-rules summary, .bs-card summary { cursor: pointer; font-weight: 600; color: var(--green); padding: 12px 0; min-height: 44px; }
+.bs-rules li { margin-bottom: 8px; }
+.bs-chart-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-bottom: 10px; }
+.bs-chart-head h2 { margin: 0; }
+.bs-chart-head select { font: inherit; font-size: 16px; min-height: 44px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); }
+
+/* Set up */
+.bs-set { border: 0; padding: 0; margin: 0 0 26px; }
+.bs-set legend { padding: 0; margin-bottom: 10px; font-size: 19px; font-weight: 600; color: var(--green); }
+.bs-set p { margin: 0 0 10px; }
+.bs-levels { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr)); gap: 10px; max-width: 44em; }
+.bs-levels small { display: block; font-size: 14px; }
+.bs-clubs { display: flex; flex-wrap: wrap; gap: 8px; max-width: 44em; }
+.bs-clubs .ln-chip { min-width: 58px; }
+.bs-total { font-weight: 600; }
+
+/* Enter shots */
+.bs-play { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 32px; align-items: center; margin: 16px 0 20px; }
+.bs-entry { margin-bottom: 18px; }
+.bs-entry label { display: block; font-weight: 600; font-size: 15px; margin-bottom: 6px; }
+.bs-entry .bs-row { flex-wrap: nowrap; gap: 8px; }
+.bs-entry input { width: 84px; flex-shrink: 0; font: inherit; font-size: 24px; font-weight: 600; text-align: center; min-height: 52px; border: 1px solid #c3c9c2; border-radius: 8px; background: #fff; color: var(--ink); }
+.bs-entry input:focus { outline: 3px solid rgba(26,62,36,.25); border-color: var(--green); }
+.bs-entry .ln-chip { flex: 1; min-height: 52px; }
+.bs-entry .ln-chip:disabled { opacity: .45; cursor: default; }
+.bs-shots { list-style: none; margin: 0 0 20px; padding: 0; display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 6px; }
+.bs-shots button, .bs-shots span { display: block; width: 100%; height: 78px; padding: 6px 2px; font: inherit; font-size: 15px; font-weight: 600; line-height: 1.3; text-align: center; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); font-variant-numeric: tabular-nums; }
+.bs-shots small { display: block; font-size: 12px; font-weight: 500; }
+.bs-shots span { color: var(--muted); border-style: dashed; }
+.bs-shots button { cursor: pointer; }
+.bs-shots .is-good { background: var(--green); border-color: var(--green); color: #fff; }
+.bs-shots .is-miss { border-color: #9aa59c; }
+.bs-shots [aria-current] { outline: 3px solid var(--green-soft); outline-offset: 2px; }
+
+/* Club face */
+.bs-face { display: block; width: 100%; height: auto; background: var(--gray); border-radius: 14px; }
+.bs-groove { stroke: #6f777c; stroke-width: .45; }
+.bs-goal { fill: #fff; fill-opacity: .45; stroke: var(--green); stroke-width: .8; }
+.bs-goal.is-heat { fill: none; stroke: #fff; stroke-width: 1; paint-order: stroke; filter: drop-shadow(0 0 .6px #000); }
+.bs-center { stroke: var(--green); stroke-width: .4; }
+.bs-hit circle { fill: var(--green); stroke: #fff; stroke-width: .4; }
+.bs-miss circle { fill: #fff; stroke: #8a1f17; stroke-width: .8; }
+.bs-face text { font-family: inherit; font-size: 3.6px; font-weight: 600; fill: #8a1f17; }
+.bs-face .bs-hit text { fill: #fff; }
+.bs-face .bs-side { font-size: 4.6px; fill: var(--muted); }
+
+.bs-legend { display: flex; align-items: center; gap: 10px; margin: 10px 0 14px; font-size: 14px; color: var(--muted); }
+.bs-legend svg { width: 110px; height: 10px; border-radius: 5px; }
+
+/* Level ladder */
+.bs-ladder { margin-bottom: 28px; }
+.bs-ladder ol { list-style: none; margin: 0 0 16px; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.bs-ladder li { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; min-height: 92px; }
+.bs-ladder li b, .bs-ladder li small, .bs-ladder li span { display: block; }
+.bs-ladder li small { color: var(--muted); font-size: 14px; }
+.bs-ladder li span { font-size: 14px; font-weight: 600; color: var(--green); }
+.bs-ladder .is-passed { background: #e8f2ea; border-color: #bcd3c1; }
+.bs-ladder .is-here { background: var(--green); border-color: var(--green); color: #fff; }
+.bs-ladder .is-here small, .bs-ladder .is-here span { color: #fff; }
+.bs-ladder p { margin: 10px 0 0; max-width: 44em; }
+.bs-bar { display: block; width: 100%; height: 12px; border-radius: 6px; }
+.bs-same { list-style: none; padding: 0; margin: 0 0 28px; }
+.bs-same li { background: var(--gray); border: 2px solid transparent; border-radius: 10px; padding: 10px 14px; }
+.bs-same li.is-here { border-color: var(--green); }
+.bs-same b { font-size: 22px; color: var(--green); font-variant-numeric: tabular-nums; }
+.bs-same small { color: var(--muted); }
+.bs-result { margin: 0 0 28px; max-width: 44em; }
+.bs-view { margin-bottom: 14px; }
+
+/* One club */
+#bs-one h3 { margin: 18px 0 8px; font-size: 17px; font-weight: 600; color: var(--green); }
+.bs-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 28px; }
+.bs-facts { list-style: none; margin: 10px 0 0; padding: 0; font-size: 15px; }
+.bs-facts li { padding: 5px 0; }
+.bs-facts li:first-child { font-weight: 600; color: var(--green); }
+.bs-sides { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 12px; margin: 0; font-size: 15px; }
+.bs-sides dd { display: flex; align-items: center; gap: 10px; margin: 0; }
+.bs-sides svg { flex: 1; height: 12px; background: var(--gray); border-radius: 3px; }
+.bs-sides span { width: 1.8em; text-align: right; font-variant-numeric: tabular-nums; }
+#bs-body .gr-table small { color: var(--muted); white-space: nowrap; }
+#bs-body .gr-table .link-btn { font-weight: 600; min-width: 44px; text-align: left; }
+#bs-body .gr-table .link-btn[aria-pressed="true"] { text-decoration-thickness: 3px; }
+#bs-date { font: inherit; font-size: 16px; min-height: 48px; padding: 10px 14px; border: 1px solid #c3c9c2; border-radius: 8px; background: #fff; color: var(--ink); }
+
+/* One saved test */
+.bs-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 18px; align-items: start; margin-bottom: 18px; }
+.bs-card { border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+.bs-card h2 { display: flex; justify-content: space-between; margin: 0 0 12px; font-size: 20px; font-weight: 600; color: var(--green); }
+.bs-card p { margin: 10px 0 0; }
+
+@media (max-width: 600px) {
+  .bs-play { grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 10px; }
+  .bs-play .bs-face { max-width: 330px; margin: 0 auto; }
+  .bs-pic { order: 1; }   /* number boxes first, picture under them */
+  .bs-two { grid-template-columns: minmax(0, 1fr); }
+  .bs-ladder ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bs-same { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #bs-chart .gr-axis { font-size: 21px; }
+  .bs-shots { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}

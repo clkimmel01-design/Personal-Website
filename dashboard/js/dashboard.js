@@ -58,15 +58,19 @@
 
   // ---- Tabs (address bar #hash keeps the place on reload) ----
   document.querySelectorAll("[data-coach]").forEach(function (el) { el.hidden = !isCoach; });
-  var tabs = ["home", "strokes", "mental", "learning", "game", "profile"].concat(isCoach ? ["students"] : []);
+  var tabs = ["home", "process", "learning", "game", "ball-striking", "stats", "profile"].concat(isCoach ? ["students"] : []);
 
   function openTab() {
-    var name = window.location.hash.replace("#", "") || "home";
+    var name = window.location.hash.replace("#", "").split("/")[0] || "home";
     if (tabs.indexOf(name) === -1) name = "home";
     document.querySelectorAll(".dash-panel").forEach(function (p) { p.hidden = p.dataset.panel !== name; });
-    document.querySelectorAll(".dash-nav a").forEach(function (a) {
+    document.querySelectorAll(".dash-nav a[data-tab]").forEach(function (a) {
       if (a.dataset.tab === name) a.setAttribute("aria-current", "page");
       else a.removeAttribute("aria-current");
+    });
+    // Mark the open category (on phones, only that category's links show)
+    document.querySelectorAll(".dash-group").forEach(function (g) {
+      g.classList.toggle("is-open", Boolean(g.querySelector('[aria-current="page"]')));
     });
     if (name === "students") loadStudents();
     window.scrollTo(0, 0);
