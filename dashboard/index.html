@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="css/portal.css">
   <link rel="stylesheet" href="css/game-rounds.css">
+  <link rel="stylesheet" href="css/learning.css">
 </head>
 <body class="portal-app">
 
@@ -69,8 +70,7 @@
           </a>
           <a class="dash-card" href="#learning">
             <h2>Learning</h2>
-            <p>Short lessons and quizzes to build your golf knowledge, one unit at a time.</p>
-            <span class="soon">Coming soon</span>
+            <p>The Process: five steps to run on every shot. Short lessons, a quiz and a card for your bag.</p>
           </a>
           <a class="dash-card" href="#game">
             <h2>Selection Game</h2>
@@ -101,13 +101,10 @@
         </div>
       </section>
 
-      <!-- Learning -->
+      <!-- Learning: The Process (js/learning.js, text in js/process-lessons.js) -->
       <section class="dash-panel" data-panel="learning" hidden>
         <p class="eyebrow">Learning</p>
-        <h1>Learn the Game</h1>
-        <div class="dash-empty">
-          <p><strong>Coming soon.</strong> Short lessons with a quiz at the end of each unit. Your progress will be saved here.</p>
-        </div>
+        <div id="ln-body"><p class="auth-small">Loading lessons…</p></div>
       </section>
 
       <!-- Selection Game rounds (js/game-rounds.js) -->
@@ -236,5 +233,7 @@
   <script src="js/portal.js"></script>
   <script src="js/dashboard.js"></script>
   <script src="js/game-rounds.js"></script>
+  <script src="js/process-lessons.js"></script>
+  <script src="js/learning.js"></script>
 </body>
 </html>

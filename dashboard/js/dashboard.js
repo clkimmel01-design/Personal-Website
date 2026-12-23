@@ -61,7 +61,7 @@
   var tabs = ["home", "strokes", "mental", "learning", "game", "profile"].concat(isCoach ? ["students"] : []);
 
   function openTab() {
-    var name = window.location.hash.replace("#", "") || "home";
+    var name = window.location.hash.replace("#", "").split("/")[0] || "home";
     if (tabs.indexOf(name) === -1) name = "home";
     document.querySelectorAll(".dash-panel").forEach(function (p) { p.hidden = p.dataset.panel !== name; });
     document.querySelectorAll(".dash-nav a").forEach(function (a) {
