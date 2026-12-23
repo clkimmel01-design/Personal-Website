@@ -16,6 +16,8 @@
 .ln-list small { color: var(--muted); font-size: 14px; }
 .ln-state { font-size: 14px; font-weight: 600; color: var(--muted); white-space: nowrap; }
 .is-done .ln-state { color: var(--green); }
+.ln-list small { display: block; }
+.ln-when { max-width: 40em; margin: 20px 0 24px; }
 
 /* Lesson */
 .ln-back { display: inline-block; padding: 10px 0; margin-bottom: 6px; font-size: 15px; font-weight: 500; }

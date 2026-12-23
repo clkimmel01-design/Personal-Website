@@ -64,7 +64,7 @@ button.btn:disabled { opacity: .6; cursor: wait; transform: none; }
   transition: border-color .15s, box-shadow .15s, transform .15s;
 }
 .dash-card:hover { border-color: var(--green); box-shadow: 0 12px 28px rgba(28,33,29,.08); transform: translateY(-2px); }
-.dash-card h2 { margin: 0 0 8px; color: var(--green); font-size: 20px; font-weight: 600; }
+.dash-card h2, .dash-card h3 { margin: 0 0 8px; color: var(--green); font-size: 20px; font-weight: 600; }
 .dash-card p { margin: 0 0 14px; color: var(--muted); font-size: 15px; }
 .soon { display: inline-block; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--green-soft); background: var(--gray); padding: 4px 10px; border-radius: 999px; }
 .dash-book { margin-top: 28px; padding: 24px; background: var(--gray); border-radius: 14px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
@@ -107,3 +107,19 @@ button.btn:disabled { opacity: .6; cursor: wait; transform: none; }
 .dash-sub { margin: 32px 0 12px; color: var(--green); font-size: 20px; font-weight: 600; }
 @media (max-width: 600px) { .two-col { grid-template-columns: 1fr; } }
 .dash-empty p + p { margin-top: 10px; }
+
+/* Menu categories: Mental, Tracking */
+.dash-group { display: flex; flex-direction: column; gap: 4px; margin: 10px 0; }
+.dash-nav .dash-cat { font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding: 8px 16px; min-height: 0; }
+.dash-group-links { display: flex; flex-direction: column; gap: 4px; }
+@media (max-width: 800px) {
+  /* Row 1: Home, Mental, Tracking, Profile. Row 2: links in the open category. */
+  .dash-nav { flex-wrap: wrap; gap: 6px 4px; overflow-x: visible; }
+  .dash-nav a, .dash-nav .dash-cat { font-size: 14px; padding: 11px 6px; min-height: 44px; letter-spacing: 0; text-transform: none; color: var(--ink); font-weight: 500; }
+  .dash-nav a[aria-current="page"] { color: #fff; }
+  .dash-group { display: contents; }
+  .dash-group.is-open .dash-cat { color: var(--green); font-weight: 600; box-shadow: inset 0 -3px 0 var(--green); border-radius: 0; }
+  .dash-group-links { display: none; }
+  .dash-group.is-open .dash-group-links { display: flex; flex-direction: row; order: 9; flex-basis: 100%; gap: 2px; overflow-x: auto; border-top: 1px solid var(--line); padding-top: 6px; }
+  .dash-nav .dash-group-links a { font-size: 13.5px; }
+}

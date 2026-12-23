@@ -5,7 +5,7 @@
 // Each question: q = question, a = answers, c = position of the right answer (0 is first), why = explanation.
 window.PROCESS_MODULE = {
   id: "process",
-  title: "The Process",
+  title: "Learning the Process",
   lead: "Five steps you run on every shot, from tee balls to tap-ins. Learn them one at a time, then put them together.",
   passMark: 8,
   lessons: [

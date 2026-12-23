@@ -14,7 +14,7 @@
 - Why TrackMan page (train.html) + Home band: sales pitch with sourced coach quotes (DRAFT)
 - Simpler menu: Why TrackMan merged into the TrackMan page; TRK Tour + Progress Challenge grouped under Leaderboards with a switch at the top
 - TRK Progress Challenge page (challenge.html): Caleb's description, standings, most improved, latest round, recent scores, player trend charts vs baseline, course list. Built from his Google Sheet with tools/build_challenge.py
-- The Process learning module in the student portal (Learning tab): 7 lessons, final quiz, bag card, coach progress table. Text is DRAFT in dashboard/js/process-lessons.js
+- The Process learning module in the student portal (Mental > Learning the Process): 7 lessons, final quiz, bag card, coach progress table. Text is DRAFT in dashboard/js/process-lessons.js
 - 2027 TRK Tour sign-up: section on the TRK Tour page, promo on Home, rules PDFs in rules/
 
 ## Next
@@ -35,7 +35,9 @@
 - Selection Game: open sign-up for non-students (only invited portal students save rounds today)
 - Selection Game ideas: levels, more greens, stress meter with breathing, Visualize/Execute/Accept modes
 - Portal: Strokes Gained is hidden for now (2026-12-23). Bring back later (pick and cite the benchmark table first)
-- Portal: Process tab (replaced Mental, 2026-12-23): after-round OSVEA check-in (Caleb approves the questions)
+- Portal menu (2026-12-23): Mental = Process, Learning the Process, Selection Game. Tracking = Ball Striking Challenge, Stats, more to come
+- Portal: decide what Stats tracks
+- Portal: after-round OSVEA check-in (Caleb approves the questions)
 - More Learning modules (The Process is the first)
 - Portal phase 5: Coach screen to invite students, two-step login for coach, add Student login link + Privacy/Terms to site footer
 - Swap stock photos for Caleb's own photos (teaching, GolfTRK bays, juniors)

@@ -38,11 +38,23 @@
   <div id="portal-main" class="dash" hidden>
     <nav class="dash-nav" aria-label="Dashboard">
       <a href="#home" data-tab="home">Home</a>
-      <!-- Strokes Gained hidden for now (Caleb, 2026-12-23). Un-hide here, in the Home card and in dashboard.js tabs. -->
-      <a href="#strokes" data-tab="strokes" hidden>Strokes Gained</a>
-      <a href="#process" data-tab="process">Process</a>
-      <a href="#learning" data-tab="learning">Learning</a>
-      <a href="#game" data-tab="game">Selection Game</a>
+      <div class="dash-group">
+        <a class="dash-cat" href="#process">Mental</a>
+        <div class="dash-group-links" role="group" aria-label="Mental">
+          <a href="#process" data-tab="process">Process</a>
+          <a href="#learning" data-tab="learning">Learning the Process</a>
+          <a href="#game" data-tab="game">Selection Game</a>
+        </div>
+      </div>
+      <div class="dash-group">
+        <a class="dash-cat" href="#ball-striking">Tracking</a>
+        <div class="dash-group-links" role="group" aria-label="Tracking">
+          <a href="#ball-striking" data-tab="ball-striking">Ball Striking Challenge</a>
+          <a href="#stats" data-tab="stats">Stats</a>
+          <!-- Strokes Gained hidden for now (Caleb, 2026-12-23). Un-hide here and add it to dashboard.js tabs. -->
+          <a href="#strokes" data-tab="strokes" hidden>Strokes Gained</a>
+        </div>
+      </div>
       <a href="#students" data-tab="students" data-coach hidden>Students</a>
       <a href="#profile" data-tab="profile">Profile</a>
     </nav>
@@ -57,25 +69,33 @@
       <section class="dash-panel" data-panel="home">
         <p class="eyebrow">Student dashboard</p>
         <h1 id="hello">Welcome</h1>
-        <p class="dash-lead" id="hello-lead">Your process, lessons and games, all in one place.</p>
+        <p class="dash-lead" id="hello-lead">Your mental game and your progress, all in one place.</p>
+        <h2 class="dash-sub">Mental</h2>
         <div class="dash-cards">
-          <a class="dash-card" href="#strokes" hidden>
-            <h2>Strokes Gained</h2>
-            <p>See where you gain and lose shots: off the tee, approach, around the green and putting.</p>
-            <span class="soon">Coming soon</span>
-          </a>
           <a class="dash-card" href="#process">
-            <h2>Process</h2>
-            <p>Options, Selection, Visualization, Execution, Acceptance. Track how well you follow your process, shot by shot.</p>
-            <span class="soon">Coming soon</span>
+            <h3>Process</h3>
+            <p>The five steps to run on every shot, on one page.</p>
           </a>
           <a class="dash-card" href="#learning">
-            <h2>Learning</h2>
-            <p>The Process: five steps to run on every shot. Short lessons, a quiz and a card for your bag.</p>
+            <h3>Learning the Process</h3>
+            <p>Short lessons on each step, a quiz and a card for your bag.</p>
           </a>
           <a class="dash-card" href="#game">
-            <h2>Selection Game</h2>
-            <p>Your 9-hole rounds from The Selection Game, and how your scores change over time.</p>
+            <h3>Selection Game</h3>
+            <p>Your 9-hole rounds, and how your scores change over time.</p>
+          </a>
+        </div>
+        <h2 class="dash-sub">Tracking</h2>
+        <div class="dash-cards">
+          <a class="dash-card" href="#ball-striking">
+            <h3>Ball Striking Challenge</h3>
+            <p>Test your ball striking, get a score and try to beat it.</p>
+            <span class="soon">Coming soon</span>
+          </a>
+          <a class="dash-card" href="#stats">
+            <h3>Stats</h3>
+            <p>Your numbers in one place, so you know what to practice.</p>
+            <span class="soon">Coming soon</span>
           </a>
         </div>
         <div class="dash-book">
@@ -93,30 +113,51 @@
         </div>
       </section>
 
-      <!-- Process (replaced Mental Game, 2026-12-23) -->
+      <!-- Mental: Process (one-page overview of the five steps) -->
       <section class="dash-panel" data-panel="process" hidden>
-        <p class="eyebrow">Your process</p>
+        <p class="eyebrow">Mental</p>
         <h1>Process</h1>
-        <p class="dash-lead">Every good shot follows the same five steps: Options, Selection, Visualization, Execution, Acceptance.</p>
-        <div class="dash-empty">
-          <p><strong>Coming soon.</strong> A quick check-in after each round to score how well you followed your process. Your process score and trend will show here.</p>
-          <p>Want to learn the five steps now? <a href="#learning">Go to Learning</a>.</p>
-        </div>
+        <p class="dash-lead">You can't control your score, but you can control how you play each shot. Run these five steps, OSVEA, on every one.</p>
+        <ol class="ln-list">
+          <li><a href="#learning/options"><span class="ln-badge" aria-hidden="true">O</span><span><strong>Options</strong><small>Observe the lie, wind, distance and danger. List two or three shots that could work.</small></span><span class="ln-state">Lesson</span></a></li>
+          <li><a href="#learning/selection"><span class="ln-badge" aria-hidden="true">S</span><span><strong>Selection</strong><small>Choose one club, one shot and one target. Then stop debating.</small></span><span class="ln-state">Lesson</span></a></li>
+          <li><a href="#learning/visualization"><span class="ln-badge" aria-hidden="true">V</span><span><strong>Visualization</strong><small>See, feel or hear the shot before you hit it.</small></span><span class="ln-state">Lesson</span></a></li>
+          <li><a href="#learning/execution"><span class="ln-badge" aria-hidden="true">E</span><span><strong>Execution</strong><small>Step in with one simple cue and let the swing go.</small></span><span class="ln-state">Lesson</span></a></li>
+          <li><a href="#learning/acceptance"><span class="ln-badge" aria-hidden="true">A</span><span><strong>Acceptance</strong><small>Take three slow breaths, put the club away and let the shot go.</small></span><span class="ln-state">Lesson</span></a></li>
+        </ol>
+        <p class="ln-when"><strong>Behind the ball:</strong> Options, Selection, Visualization. <strong>Over the ball:</strong> Execution. <strong>After it stops:</strong> Acceptance.</p>
+        <p><a class="btn" href="#learning">Learn the Process</a></p>
       </section>
 
-      <!-- Learning: The Process (js/learning.js, text in js/process-lessons.js) -->
+      <!-- Mental: Learning the Process (js/learning.js, text in js/process-lessons.js) -->
       <section class="dash-panel" data-panel="learning" hidden>
-        <p class="eyebrow">Learning</p>
+        <p class="eyebrow">Mental</p>
         <div id="ln-body"><p class="auth-small">Loading lessons…</p></div>
       </section>
 
-      <!-- Selection Game rounds (js/game-rounds.js) -->
+      <!-- Mental: Selection Game rounds (js/game-rounds.js) -->
       <section class="dash-panel" data-panel="game" hidden>
-        <p class="eyebrow">Course management</p>
+        <p class="eyebrow">Mental</p>
         <h1>Selection Game</h1>
         <p class="dash-lead" id="gr-lead">Your 9-hole rounds from The Selection Game. Play while signed in and each round is saved here.</p>
         <div id="gr-body"><p class="auth-small">Loading rounds…</p></div>
         <p><a class="btn" href="../selection-game.html">Play a round</a></p>
+      </section>
+
+      <!-- Tracking: Ball Striking Challenge -->
+      <section class="dash-panel" data-panel="ball-striking" hidden>
+        <p class="eyebrow">Tracking</p>
+        <h1>Ball Striking Challenge</h1>
+        <div id="bs-body">
+          <div class="dash-empty"><p><strong>Coming soon.</strong> A test for your ball striking. You'll get a score each time, so you can see it improve.</p></div>
+        </div>
+      </section>
+
+      <!-- Tracking: Stats -->
+      <section class="dash-panel" data-panel="stats" hidden>
+        <p class="eyebrow">Tracking</p>
+        <h1>Stats</h1>
+        <div class="dash-empty"><p><strong>Coming soon.</strong> Your numbers will show here, so you and Caleb can see what to practice next.</p></div>
       </section>
 
       <!-- Coach: Students -->
