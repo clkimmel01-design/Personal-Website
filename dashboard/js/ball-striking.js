@@ -43,6 +43,7 @@
   function heightText(y) { return y === 0 ? "0" : Math.abs(y) + " " + (y > 0 ? "U" : "D"); }
   function shotText(shot) { return shot ? offsetText(shot[0]) + ", " + heightText(shot[1]) : "No reading"; }
   function fullName(st) { return st.first_name + (st.last_name ? " " + st.last_name : ""); }
+  function showName() { return isCoach || students.length > 1; }
   function go(path) { window.location.hash = "ball-striking" + (path ? "/" + path : ""); }
   function newId() {
     if (window.crypto.randomUUID) return window.crypto.randomUUID();
@@ -67,7 +68,8 @@
     if (isCoach) return coachPick;
     return (sel && sel.value) || (students[0] ? students[0].id : "");
   }
-  function studentById(id) { return students.find(function (x) { return x.id === id; }); }
+  var PRACTICE = { id: "practice", first_name: "Practice run" };   // coach only: try the test, nothing is saved
+  function studentById(id) { return isCoach && id === PRACTICE.id ? PRACTICE : students.find(function (x) { return x.id === id; }); }
 
   async function load() {
     var no = ++loadNo, sid = currentId();
@@ -137,8 +139,8 @@
 
   function home() {
     var html = head("Ball Striking Challenge", "Hit 10 shots with each club and see how close to the center of the face you strike it.");
-    if (!students.length) {
-      body.innerHTML = html + '<p class="empty">' + (isCoach ? "Add a student first, then you can record a test for them." : "Your account isn’t linked to a student yet. Caleb will set that up.") + "</p>" + rules();
+    if (!students.length && !isCoach) {
+      body.innerHTML = html + '<p class="empty">Your account isn’t linked to a student yet. Caleb will set that up.</p>' + rules();
       return;
     }
     if (isCoach) {
@@ -147,7 +149,7 @@
     }
     if (draft) {
       var st = studentById(draft.studentId);
-      html += '<div class="bs-resume"><p><b>Test in progress' + (students.length > 1 ? " for " + esc(st.first_name) : "") + "</b><br>" + entered(draft) + " of " + draft.clubs.length * SHOTS + ' shots entered</p>' +
+      html += '<div class="bs-resume"><p><b>Test in progress' + (showName() ? ": " + esc(st.first_name) : "") + "</b><br>" + entered(draft) + " of " + draft.clubs.length * SHOTS + ' shots entered</p>' +
         '<div class="bs-row"><a class="btn" href="#ball-striking/play">Keep going</a><button type="button" class="link-btn" data-discard>Discard it</button></div></div>';
     } else {
       html += '<p><a class="btn" href="#ball-striking/new">Start a test</a></p>';
@@ -241,7 +243,7 @@
 
   // ---------- Set up a test ----------
   function setup() {
-    if (draft || !students.length) { go(draft ? "play" : ""); return; }
+    if (draft || !(students.length || isCoach)) { go(draft ? "play" : ""); return; }
     var picked, lv;
     function fromLast(sid) {   // same clubs and level as last time, so a retest compares
       var last = tests.find(function (t) { return t.student_id === sid; });
@@ -250,7 +252,7 @@
     }
     fromLast(currentId());
     body.innerHTML = '<a class="ln-back" href="#ball-striking">Back</a>' + head("Start a test") +
-      (isCoach ? '<div class="student-pick"><label for="bs-who">Student</label><select id="bs-who"><option value="">Choose a student</option>' +
+      (isCoach ? '<div class="student-pick"><label for="bs-who">Student</label><select id="bs-who"><option value="">Choose a student</option><option value="practice">Practice run (not saved)</option>' +
         students.map(function (x) { return '<option value="' + esc(x.id) + '"' + (x.id === coachPick ? " selected" : "") + ">" + esc(fullName(x)) + "</option>"; }).join("") + "</select></div>" : "") +
       '<fieldset class="bs-set"><legend>1. Skill level</legend><div class="bs-levels">' +
       LEVELS.map(function (l) { return '<button type="button" class="ln-chip" data-level="' + l.id + '"><b>' + l.name + "</b><small>" + l.goal + " mm or less</small></button>"; }).join("") + "</div></fieldset>" +
@@ -289,14 +291,14 @@
     var i = editing !== -1 ? editing : n, full = n >= SHOTS && editing === -1;
     var st = studentById(draft.studentId);
     var html = '<a class="ln-back" href="#ball-striking">Save and finish later</a>' +
-      '<p class="ln-step">' + (students.length > 1 ? esc(st.first_name) + ". " : "") + "Club " + (draft.at + 1) + " of " + draft.clubs.length + ". Goal: " + lv.goal + " mm or less (" + lv.name + ")</p>" +
+      '<p class="ln-step">' + (showName() ? esc(st.first_name) + ". " : "") + "Club " + (draft.at + 1) + " of " + draft.clubs.length + ". Goal: " + lv.goal + " mm or less (" + lv.name + ")</p>" +
       '<h1 tabindex="-1">' + esc(c.club) + (full ? ": " + count(c.shots, lv.goal) + " out of 10" : ": shot " + (i + 1) + " of 10") + "</h1>" +
       '<div class="bs-play"><div class="bs-pic">' + face(c.club, c.shots, lv.goal, true) + "</div><div>";
     if (full) {
       var left = draft.clubs.findIndex(function (x) { return x.shots.length < SHOTS; });
       html += '<p>Tap a shot below to fix it.</p><div class="bs-row">' +
         (left !== -1 ? '<button type="button" class="btn" data-goto="' + left + '">Next club: ' + esc(draft.clubs[left].club) + "</button>"
-          : '<button type="button" class="btn" id="bs-save">Save my test</button>') + "</div>";
+          : '<button type="button" class="btn" id="bs-save">' + (draft.studentId === PRACTICE.id ? "See my score" : "Save my test") + "</button>") + "</div>";
     } else {
       html += '<form id="bs-form" novalidate>' + entry("x", "Impact offset (mm)", "T", "Toe", "H", "Heel") + entry("y", "Impact height (mm)", "U", "Up", "D", "Down") +
         '<div class="bs-row"><button type="submit" class="btn">' + (editing !== -1 ? "Update shot" : "Save shot") + "</button>" +
@@ -375,6 +377,14 @@
 
   async function saveTest() {
     var btn = $("#bs-save"), d = draft;
+    if (d.studentId === PRACTICE.id) {
+      var goal = level(d.level).goal;
+      draft = null; keep();
+      detail({ student_id: d.studentId, taken_at: new Date().toISOString(), level: d.level, goal_mm: goal, clubs: d.clubs, shots: d.clubs.length * SHOTS,
+        good: d.clubs.reduce(function (n, c) { return n + count(c.shots, goal); }, 0) });
+      focusTop();
+      return;
+    }
     P.busy(btn, true, "Saving…");
     var error;
     try {
@@ -405,14 +415,14 @@
   function detail(t) {
     var lv = level(t.level), st = studentById(t.student_id);
     body.innerHTML = '<a class="ln-back" href="#ball-striking">Back to all scores</a>' +
-      head(t.good + " good shots out of " + t.shots, (students.length > 1 && st ? fullName(st) + ", " : "") + day(t.taken_at) + ", " + lv.name + " (" + t.goal_mm + " mm or less)") +
+      head(t.good + " good shots out of " + t.shots, (showName() && st ? fullName(st) + ", " : "") + day(t.taken_at) + ", " + lv.name + " (" + t.goal_mm + " mm or less)") +
       '<div class="bs-cards">' + t.clubs.map(function (c) {
         return '<section class="bs-card"><h2>' + esc(c.club) + "<b>" + count(c.shots, t.goal_mm) + "/10</b></h2>" + face(c.club, c.shots, t.goal_mm, false) +
           '<p class="auth-small">' + average(c.shots) + "</p><details><summary>All 10 shots</summary><ol>" +
           c.shots.map(function (x) { return "<li>" + shotText(x) + (isGood(x, t.goal_mm) ? " <b>Good</b>" : "") + "</li>"; }).join("") + "</ol></details></section>";
       }).join("") + "</div>" +
       '<p class="auth-small">The square is the goal area. T = toe, H = heel, U = up, D = down, in mm from the center of the face.</p>' +
-      (isCoach ? '<button type="button" class="link-btn" id="bs-delete">Delete this test</button><p class="portal-msg" id="bs-msg" role="status" hidden></p>' : "");
+      (isCoach && t.id ? '<button type="button" class="link-btn" id="bs-delete">Delete this test</button><p class="portal-msg" id="bs-msg" role="status" hidden></p>' : "");
     on("#bs-delete", async function (b) {
       if (!b.dataset.sure) { b.dataset.sure = "1"; b.textContent = "Tap again to delete for good"; return; }
       b.disabled = true;
