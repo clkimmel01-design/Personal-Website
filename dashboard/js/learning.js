@@ -368,8 +368,7 @@
       '<ol class="ln-list">' + LESSONS.map(function (l) {
         return item("#learning/" + l.id, l.badge, l.title, "About " + l.mins + " minutes", Boolean(progress[l.id]), progress[l.id] ? "Done" : "");
       }).join("") + item("#learning/quiz", "?", "Final quiz", M.final.length + " questions. Get " + M.passMark + " right on your first try to pass.", passed(),
-        progress.quiz ? (passed() ? "Passed " : "Best ") + progress.quiz.score + "/" + progress.quiz.total : "") + "</ol>" +
-      '<p class="ln-credit">' + esc(M.credit) + "</p>";
+        progress.quiz ? (passed() ? "Passed " : "Best ") + progress.quiz.score + "/" + progress.quiz.total : "") + "</ol>";
     body.querySelector(".ln-bar i").style.width = Math.round(doneSteps / steps * 100) + "%";
     if (isCoach) coachTable();
   }

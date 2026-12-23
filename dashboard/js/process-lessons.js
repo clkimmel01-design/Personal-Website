@@ -1,13 +1,12 @@
 // The Process (OSVEA): lesson text and quiz questions.
 // DRAFT wording for Caleb to review. Change any text here; the page that shows it is learning.js.
-// Source: Caleb's "OSVEA Research" document and player handbook. OSVEA was created by Iain Highfield.
+// Source: Caleb's "OSVEA Research" document and player handbook.
 //
 // Each question: q = question, a = answers, c = position of the right answer (0 is first), why = explanation.
 window.PROCESS_MODULE = {
   id: "process",
   title: "The Process",
   lead: "Five steps you run on every shot, from tee balls to tap-ins. Learn them one at a time, then put them together.",
-  credit: "OSVEA was created by performance coach Iain Highfield.",
   passMark: 8,
   lessons: [
     {
