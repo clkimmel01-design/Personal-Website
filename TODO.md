@@ -17,7 +17,10 @@
 - The Process learning module in the student portal (Mental > Learning the Process): 7 lessons, final quiz, bag card, coach progress table. Text is DRAFT in dashboard/js/process-lessons.js
 - 2027 TRK Tour sign-up: section on the TRK Tour page, promo on Home, rules PDFs in rules/
 
+- Ball Striking Challenge in the student portal (Tracking): shot entry, scoring, progress chart, coach view. Caleb's draft rules, in dashboard/js/ball-striking.js
+
 ## Next
+- Run supabase/ball-striking.sql in Supabase before the Ball Striking Challenge goes live
 - After March 14, 2027: take down the 2027 sign-up promo (Home bar and band, tour.html #play)
 - Caleb: read The Process lessons and change any wording. Run supabase/process-learning.sql in Supabase before it goes live
 - Student portal: Caleb signs up at resend.com so invites reach students (Add student form is ready)

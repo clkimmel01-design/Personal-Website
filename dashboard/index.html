@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="css/portal.css">
   <link rel="stylesheet" href="css/game-rounds.css">
   <link rel="stylesheet" href="css/learning.css">
+  <link rel="stylesheet" href="css/ball-striking.css">
 </head>
 <body class="portal-app">
 
@@ -90,7 +91,6 @@
           <a class="dash-card" href="#ball-striking">
             <h3>Ball Striking Challenge</h3>
             <p>Test your ball striking, get a score and try to beat it.</p>
-            <span class="soon">Coming soon</span>
           </a>
           <a class="dash-card" href="#stats">
             <h3>Stats</h3>
@@ -147,10 +147,7 @@
       <!-- Tracking: Ball Striking Challenge -->
       <section class="dash-panel" data-panel="ball-striking" hidden>
         <p class="eyebrow">Tracking</p>
-        <h1>Ball Striking Challenge</h1>
-        <div id="bs-body">
-          <div class="dash-empty"><p><strong>Coming soon.</strong> A test for your ball striking. You'll get a score each time, so you can see it improve.</p></div>
-        </div>
+        <div id="bs-body"><p class="auth-small">Loading scores…</p></div>
       </section>
 
       <!-- Tracking: Stats -->
@@ -279,5 +276,6 @@
   <script src="js/game-rounds.js"></script>
   <script src="js/process-lessons.js"></script>
   <script src="js/learning.js"></script>
+  <script src="js/ball-striking.js"></script>
 </body>
 </html>
