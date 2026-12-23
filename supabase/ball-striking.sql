@@ -13,7 +13,9 @@ create table if not exists public.ball_striking_tests (
   id uuid primary key default gen_random_uuid(),
   student_id uuid not null references public.students (id) on delete cascade,
   entered_by uuid default auth.uid() references auth.users (id) on delete set null,
-  taken_at timestamptz not null default now(),
+  played_on date not null default current_date
+    check (played_on between date '2020-01-01' and date '2100-01-01'),   -- the day the test was hit
+  taken_at timestamptz not null default now(),                           -- when it was saved
   level text not null check (level in ('beginner', 'intermediate', 'skilled', 'pro')),
   -- One entry per club: {"club": "PW", "shots": [[9, -6], null, ...]} with exactly 10 shots.
   -- A shot is [offset, height] in whole mm from the center of the face:
@@ -23,7 +25,7 @@ create table if not exists public.ball_striking_tests (
   good int not null,      -- set by the database
   shots int not null      -- set by the database
 );
-create index if not exists ball_striking_student_idx on public.ball_striking_tests (student_id, taken_at desc);
+create index if not exists ball_striking_student_idx on public.ball_striking_tests (student_id, played_on desc, taken_at desc);
 
 -- Checks every shot and works out the score.
 create or replace function public.score_ball_striking()
@@ -37,6 +39,8 @@ begin
                                 when 'skilled' then 5 when 'pro' then 3 end;
   new.good := 0;
   new.shots := 0;
+  -- One day of slack, because the student's "today" can be ahead of the server's.
+  if new.played_on > current_date + 1 then raise exception 'Date played is in the future'; end if;
   if new.goal_mm is null then raise exception 'Unknown skill level'; end if;
   if jsonb_typeof(new.clubs) is distinct from 'array' then raise exception 'Clubs must be a list'; end if;
   if jsonb_array_length(new.clubs) not between 1 and 14 then raise exception 'Use 1 to 14 clubs'; end if;
@@ -90,4 +94,4 @@ create policy ball_striking_coach_delete on public.ball_striking_tests
 
 revoke all on public.ball_striking_tests from anon, authenticated;
 grant select, delete on public.ball_striking_tests to authenticated;
-grant insert (id, student_id, level, clubs) on public.ball_striking_tests to authenticated;
+grant insert (id, student_id, level, clubs, played_on) on public.ball_striking_tests to authenticated;

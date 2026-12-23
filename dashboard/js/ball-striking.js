@@ -34,11 +34,13 @@
   function $(sel) { return body.querySelector(sel); }
   function all(sel) { return Array.prototype.slice.call(body.querySelectorAll(sel)); }
   function on(sel, fn) { all(sel).forEach(function (n) { n.addEventListener("click", function () { fn(n); }); }); }
-  function day(iso) { return new Date(iso).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" }); }
+  function day(d) { return new Date(d + "T12:00:00").toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" }); }
   function level(id) { return LEVELS.find(function (l) { return l.id === id; }) || LEVELS[0]; }
   function isGood(shot, goal) { return Boolean(shot) && Math.abs(shot[0]) <= goal && Math.abs(shot[1]) <= goal; }
   function count(shots, goal) { return shots.filter(function (x) { return isGood(x, goal); }).length; }
-  function pct(good, total) { return Math.round(good / total * 100); }
+  function today() { var d = new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+  function need(total) { return Math.ceil(total * 2 / 3); }   // good shots needed to move up a level
+  function scoreAt(t, goal) { return t.clubs.reduce(function (n, c) { return n + count(c.shots, goal); }, 0); }
   function offsetText(x) { return x === 0 ? "0" : Math.abs(x) + " " + (x > 0 ? "T" : "H"); }
   function heightText(y) { return y === 0 ? "0" : Math.abs(y) + " " + (y > 0 ? "U" : "D"); }
   function shotText(shot) { return shot ? offsetText(shot[0]) + ", " + heightText(shot[1]) : "No reading"; }
@@ -74,9 +76,9 @@
   async function load() {
     var no = ++loadNo, sid = currentId();
     if (!sid && !isCoach) { tests = []; return true; }
-    var q = sb.from("ball_striking_tests").select("id, student_id, taken_at, level, clubs, goal_mm, good, shots");
+    var q = sb.from("ball_striking_tests").select("id, student_id, played_on, taken_at, level, clubs, goal_mm, good, shots");
     if (sid) q = q.eq("student_id", sid);
-    var r = await q.order("taken_at", { ascending: false }).limit(300);
+    var r = await q.order("played_on", { ascending: false }).order("taken_at", { ascending: false }).limit(300);
     if (no !== loadNo) return false;   // a newer request has started
     failed = Boolean(r.error);
     tests = r.data || [];
@@ -97,25 +99,151 @@
   }
   function entered(d) { return d.clubs.reduce(function (n, c) { return n + c.shots.length; }, 0); }
 
-  // ---------- Club face picture. Toe on the left, heel on the right. The square is the goal. ----------
-  function face(club, shots, goal, big) {
-    var wood = /W$|H$|Driver/.test(club) && !/^[LSGP]W$/.test(club);
-    var shape = wood
-      ? "M-46 2 C-46 -20 -24 -27 0 -27 C26 -27 45 -16 45 0 C45 17 24 26 0 26 C-26 26 -46 20 -46 2 Z"
-      : "M-42 14 C-45 -4 -43 -24 -33 -30 C-28 -33 -22 -31 -17 -29 L38 -9 L38 18 C38 23 34 25 29 25 L-30 25 C-38 25 -41 21 -42 14 Z";
-    var lines = "";
-    if (!wood) for (var g = -10; g <= 18; g += 7) lines += '<line x1="-26" x2="28" y1="' + g + '" y2="' + g + '" class="bs-groove"/>';
-    var dots = shots.map(function (shot, i) {
+  // ---------- Club picture, in mm. Toe on the left, heel on the right. The square is the goal. ----------
+  // mode: "num" = numbered shots, "heat" = heatmap
+  var HEADS = {
+    iron: { box: [-52, -42, 118, 74],
+      head: "M36 19 C20 23 -10 24 -28 21 C-38 19 -44 8 -44 -8 C-44 -24 -38 -33 -29 -33 C-23 -33 -18 -30 -12 -27 L29 -9 C33 -7.5 36 -9 38.5 -13.5 L48 -31.5 L57.5 -26.5 L47.5 -5 C44 5 43 16 36 19 Z",
+      face: "M27 18.6 C12 21 -8 21.5 -23 20 L-23 -29.6 C-19 -30 -15 -28 -12 -26 L27 -8.8 Z", grooves: [-25, 25, -15, 17] },
+    wedge: { box: [-52, -45, 118, 80],
+      head: "M36 18 C22 26 -8 29 -27 24 C-39 20 -45 8 -45 -9 C-45 -27 -38 -37 -28 -37 C-21 -37 -16 -33 -10 -29 L29 -9 C33 -7.5 36 -9 38.5 -13.5 L48 -31.5 L57.5 -26.5 L47.5 -5 C44 5 43 14 36 18 Z",
+      face: "M27 20.8 C12 25 -8 25.8 -23 24 L-23 -35.6 C-18 -35 -14 -31.5 -10 -28.4 L27 -9.4 Z", grooves: [-25, 25, -15, 20] },
+    driver: { box: [-66, -48, 136, 86], wood: [1, 1] },
+    fairway: { box: [-54, -42, 118, 74], wood: [0.78, 0.68] },
+    hybrid: { box: [-52, -42, 118, 74], wood: [0.7, 0.72] }
+  };
+  function headFor(club) {
+    return HEADS[club === "Driver" ? "driver" : /^[LSGP]W$/.test(club) ? "wedge" : /W$/.test(club) ? "fairway" : /H$/.test(club) ? "hybrid" : "iron"];
+  }
+  var WOOD_HEAD = "M-59 3 C-60 -20 -38 -39 -6 -40 C26 -40 52 -26 55 -4 C56 16 36 30 2 31 C-34 31 -58 21 -59 3 Z";
+  var WOOD_FACE = "M-53 2 C-53 -15 -34 -26 -5 -27 C24 -27 47 -18 49 -2 C50 13 32 24 2 25 C-31 25 -53 17 -53 2 Z";
+  var picNo = 0;
+
+  function clubArt(h, id) {
+    var b = h.box, top = b[1] - 2;
+    var g = '<defs><linearGradient id="' + id + 's" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f6f7"/><stop offset=".45" stop-color="#b9bfc3"/><stop offset=".7" stop-color="#dde1e3"/><stop offset="1" stop-color="#8c9498"/></linearGradient>' +
+      '<linearGradient id="' + id + 'f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b3b9bd"/><stop offset="1" stop-color="#989fa4"/></linearGradient>' +
+      '<linearGradient id="' + id + 'b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a5054"/><stop offset=".35" stop-color="#1b1e20"/><stop offset="1" stop-color="#33383b"/></linearGradient>' +
+      '<linearGradient id="' + id + 'h" gradientUnits="userSpaceOnUse" x1="44" y1="-24" x2="53" y2="-19"><stop offset="0" stop-color="#8c9498"/><stop offset=".4" stop-color="#f4f6f7"/><stop offset="1" stop-color="#7d8589"/></linearGradient>';
+    function lines(x1, x2, y1, y2, gap, cls) {
+      var out = "";
+      for (var y = y1; y <= y2; y += gap) out += '<line x1="' + x1 + '" x2="' + x2 + '" y1="' + y + '" y2="' + y + '" class="' + cls + '"/>';
+      return out;
+    }
+    if (h.wood) {
+      var t = 'transform="scale(' + h.wood.join(" ") + ')"', hx = 44 * h.wood[0], hy = -20 * h.wood[1], up = hy - top;
+      return g + '<clipPath id="' + id + 'c"><path d="' + WOOD_FACE + '" ' + t + "/></clipPath></defs>" +
+        '<path d="M' + (hx - 5) + " " + (hy + 6) + " L" + (hx - 4 + up * 0.5) + " " + top + " h9 L" + (hx + 6) + " " + (hy + 10) + ' Z" fill="#1b1e20"/>' +
+        '<path d="' + WOOD_HEAD + '" ' + t + ' fill="url(#' + id + 'b)"/><path d="' + WOOD_FACE + '" ' + t + ' fill="url(#' + id + 'f)" stroke="#e8ebec" stroke-width=".8"/>' +
+        '<g clip-path="url(#' + id + 'c)">' + lines(-60, -17, -24, 24, 4, "bs-groove") + lines(17, 60, -24, 24, 4, "bs-groove") + "</g>";
+    }
+    var gr = h.grooves;
+    return g + '<clipPath id="' + id + 'c"><path d="' + h.head + '"/></clipPath><clipPath id="' + id + 'g"><path d="' + h.face + '"/></clipPath></defs>' +
+      '<path d="M50 -31 L56 -28 L' + (56 + (-28 - top) * 0.53) + " " + top + " h-6.5 Z" + '" fill="url(#' + id + 'h)"/>' +          // shaft
+      '<path d="M48.6 -32.6 L58.2 -27.6 L61.2 -33.6 L52.4 -38.4 Z" fill="#1b1e20"/>' +                                             // ferrule
+      '<path d="' + h.head + '" fill="url(#' + id + 's)" stroke="#6d7478" stroke-width=".6"/>' +
+      '<path d="' + h.face + '" fill="url(#' + id + 'f)"/><g clip-path="url(#' + id + 'g)">' + lines(gr[0], gr[1] + 4, gr[2], gr[3], 3.2, "bs-groove") + "</g>";
+  }
+
+  // Heat: every shot adds a soft 5 mm spot; the hottest color is where the most shots overlap.
+  var HEAT = [[255, 236, 150], [253, 174, 60], [236, 90, 35], [165, 15, 21]];
+  function heatImage(h, shots) {
+    var k = 2, b = h.box, w = b[2] * k, ht = b[3] * k, sum = new Float32Array(w * ht), sd = 5 * k, max = 0;
+    shots.forEach(function (shot) {
+      if (!shot) return;
+      var cx = (-shot[0] - b[0]) * k, cy = (-shot[1] - b[1]) * k, reach = sd * 3;
+      for (var y = Math.max(0, Math.ceil(cy - reach)); y < Math.min(ht, cy + reach); y++) {
+        for (var x = Math.max(0, Math.ceil(cx - reach)); x < Math.min(w, cx + reach); x++) {
+          var v = sum[y * w + x] += Math.exp(-((x - cx) * (x - cx) + (y - cy) * (y - cy)) / (2 * sd * sd));
+          if (v > max) max = v;
+        }
+      }
+    });
+    var c = document.createElement("canvas"); c.width = w; c.height = ht;
+    var ctx = c.getContext("2d"), img = ctx.createImageData(w, ht);
+    for (var i = 0; max && i < sum.length; i++) {
+      var f = sum[i] / max, p = Math.min(2.999, f * 3), lo = HEAT[Math.floor(p)], hi = HEAT[Math.floor(p) + 1], m = p % 1;
+      for (var n = 0; n < 3; n++) img.data[i * 4 + n] = lo[n] + (hi[n] - lo[n]) * m;
+      img.data[i * 4 + 3] = f < 0.06 ? 0 : Math.min(1, (f - 0.06) * 4) * 225;
+    }
+    ctx.putImageData(img, 0, 0);
+    return '<image x="' + b[0] + '" y="' + b[1] + '" width="' + b[2] + '" height="' + b[3] + '" href="' + c.toDataURL() + '"/>';
+  }
+
+  function face(club, shots, goal, mode) {
+    var h = headFor(club), b = h.box, id = "bs" + (++picNo), heat = mode === "heat";
+    var right = b[0] + b[2], bottom = b[1] + b[3];
+    var marks = heat ? '<g clip-path="url(#' + id + 'c)">' + heatImage(h, shots) + "</g>" : shots.map(function (shot, i) {
       if (!shot) return "";
-      var x = Math.max(-49, Math.min(49, -shot[0])), y = Math.max(-33, Math.min(33, -shot[1]));
+      var x = Math.max(b[0] + 4, Math.min(right - 4, -shot[0])), y = Math.max(b[1] + 4, Math.min(bottom - 4, -shot[1]));
       return '<g class="' + (isGood(shot, goal) ? "bs-hit" : "bs-miss") + '"><circle cx="' + x + '" cy="' + y + '" r="2.9"/>' +
-        (big ? '<text x="' + x + '" y="' + (y + 1.3) + '" text-anchor="middle">' + (i + 1) + "</text>" : "") + "</g>";
+        (mode === "num" ? '<text x="' + x + '" y="' + (y + 1.3) + '" text-anchor="middle">' + (i + 1) + "</text>" : "") + "</g>";
     }).join("");
-    return '<svg class="bs-face" viewBox="-54 -38 108 82" role="img" aria-label="' + esc(club) + " face: " + count(shots, goal) + " of " + shots.length + ' shots inside the goal square">' +
-      '<path d="' + shape + '" class="bs-shape"/>' + lines +
-      '<rect x="' + -goal + '" y="' + -goal + '" width="' + goal * 2 + '" height="' + goal * 2 + '" class="bs-goal"/>' +
-      '<path d="M-1.5 0H1.5M0 -1.5V1.5" class="bs-center"/>' + dots +
-      '<text x="-52" y="42" class="bs-side">Toe</text><text x="52" y="42" text-anchor="end" class="bs-side">Heel</text></svg>';
+    return '<svg class="bs-face" viewBox="' + b.join(" ") + '" role="img" aria-label="' + esc(club) + (heat ? " heatmap: " : " face: ") + count(shots, goal) + " of " + shots.length + " shots inside the goal square. " + esc(missText(shots, goal)) + '">' +
+      clubArt(h, id) + (heat ? marks : "") +
+      '<rect x="' + -goal + '" y="' + -goal + '" width="' + goal * 2 + '" height="' + goal * 2 + '" class="bs-goal' + (heat ? " is-heat" : "") + '"/>' +
+      '<path d="M-1.5 0H1.5M0 -1.5V1.5" class="bs-center"/>' + (heat ? "" : marks) +
+      '<text x="' + (b[0] + 2) + '" y="' + (bottom - 2) + '" class="bs-side">Toe</text><text x="' + (right - 2) + '" y="' + (bottom - 2) + '" text-anchor="end" class="bs-side">Heel</text></svg>';
+  }
+  var LEGEND = '<p class="bs-legend"><span>Fewer shots</span><svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="bs-key">' +
+    HEAT.map(function (c, i) { return '<stop offset="' + i / 3 + '" stop-color="rgb(' + c.join(",") + ')"/>'; }).join("") +
+    '</linearGradient></defs><rect width="100" height="10" fill="url(#bs-key)"/></svg><span>More shots</span></p>';
+
+  // ---------- What the shots say ----------
+  // Which side of the goal square the misses fall on. A low toe shot counts for both low and toe.
+  var SIDES = [["Toe", function (x, g) { return x[0] > g; }], ["Heel", function (x, g) { return x[0] < -g; }],
+    ["High", function (x, g) { return x[1] > g; }], ["Low", function (x, g) { return x[1] < -g; }]];
+  function misses(shots, goal) {
+    var read = shots.filter(Boolean);
+    return { total: shots.length - count(shots, goal), none: shots.length - read.length,
+      sides: SIDES.map(function (side) { return { name: side[0], n: read.filter(function (x) { return side[1](x, goal); }).length }; }) };
+  }
+  function topMiss(shots, goal) {
+    var m = misses(shots, goal), max = Math.max.apply(null, m.sides.map(function (x) { return x.n; }));
+    if (!m.total) return { name: "None", n: 0, total: 0 };
+    if (!max) return { name: "No reading", n: m.none, total: m.total };
+    var top = m.sides.filter(function (x) { return x.n === max; }).map(function (x) { return x.name; });
+    return { name: top.length > 2 ? "No pattern" : top.join(" and ").replace(/ and (.)/, function (a, c) { return " and " + c.toLowerCase(); }), n: max, total: m.total, tie: top.length > 1 };
+  }
+  function missText(shots, goal) {
+    var t = topMiss(shots, goal);
+    if (!t.total) return "No misses";
+    if (t.name === "No pattern") return "Misses: no clear pattern";
+    return "Most common miss: " + t.name.toLowerCase() + " (" + t.n + (t.tie ? " each" : "") + " of " + t.total + ")";
+  }
+  function numbers(shots) {
+    var read = shots.filter(Boolean), n = read.length;
+    if (!n) return null;
+    function mean(k) { return read.reduce(function (a, x) { return a + x[k]; }, 0) / n; }
+    var mx = mean(0), my = mean(1);
+    function away(x, y) { return read.reduce(function (a, p) { return a + Math.hypot(p[0] - x, p[1] - y); }, 0) / n; }
+    return { avg: [Math.round(mx) || 0, Math.round(my) || 0], dist: away(0, 0).toFixed(1), spread: away(mx, my).toFixed(1) };
+  }
+  function facts(shots, goal) {
+    var n = numbers(shots);
+    return '<ul class="bs-facts"><li>' + missText(shots, goal) + "</li>" + (n ?
+      "<li>Average strike: <b>" + shotText(n.avg) + "</b></li><li>Average distance from center: <b>" + n.dist + " mm</b></li><li>Spread: <b>" + n.spread + " mm</b></li>" : "<li>No readings</li>") + "</ul>";
+  }
+  var GLOSSARY = '<p class="auth-small">T = toe, H = heel, U = up, D = down, in mm from the center of the face. Spread is how far apart the strikes are from each other: a small spread away from the center means a repeatable strike in the wrong spot.</p>';
+
+  // ---------- Levels: score two thirds of your shots to move up ----------
+  function passed(t) { return t.good >= need(t.shots); }
+  function stage(list) {   // the level to work on now
+    var top = -1;
+    list.forEach(function (t) { if (passed(t)) top = Math.max(top, LEVELS.indexOf(level(t.level))); });
+    var last = list.length ? LEVELS.indexOf(level(list[0].level)) : 0;
+    return { at: Math.min(LEVELS.length - 1, Math.max(top + 1, last)), top: top };
+  }
+  function ladder() {
+    var st = stage(tests), lv = LEVELS[st.at], next = LEVELS[st.at + 1], t = tests[0], good = scoreAt(t, lv.goal), want = need(t.shots);
+    var done = st.top === LEVELS.length - 1;
+    return '<section class="bs-ladder bs-gap"><h2 class="gr-h2">Where you are</h2><ol>' + LEVELS.map(function (l, i) {
+      var pass = i <= st.top, here = i === st.at && !done;
+      return '<li class="' + (here ? "is-here" : pass ? "is-passed" : "") + '"><b>' + l.name + "</b><small>" + l.goal + " mm</small><span>" + (here ? "You are here" : pass ? "Passed" : "") + "</span></li>";
+    }).join("") + "</ol>" + (done ? "<p>You passed Pro. Now see how high you can score.</p>" :
+      '<svg class="bs-bar" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect width="100" height="6" fill="#dfe3de"/><rect width="' + good / t.shots * 100 + '" height="6" fill="#1A3E24"/><rect x="66.2" width=".8" height="6" fill="#c0392b"/></svg>' +
+      "<p>" + (t.level === lv.id ? "Your latest test: " : "Your latest shots, scored at " + lv.name + ": ") + "<b>" + good + " of " + t.shots + "</b> in the strike zone. " +
+      (next ? "Get <b>" + want + " of " + t.shots + "</b> (two thirds) at " + lv.name + " to move up to " + next.name + "." : "Get <b>" + want + " of " + t.shots + "</b> (two thirds) to pass Pro.") + "</p>") + "</section>";
   }
 
   // ---------- Scores (first screen) ----------
@@ -125,13 +253,12 @@
       "<li><b>Skill level.</b> Choose it before the first shot. It sets your impact goal.</li>" +
       "<li><b>Shots.</b> Hit 10 shots with each club. Every shot counts, including mishits.</li>" +
       "<li><b>Record.</b> After each shot, enter impact offset and impact height in millimeters from the center of the face, with a direction for each.</li>" +
-      "<li><b>Score.</b> A shot is good when both offset and height are within your goal. Each club is scored out of 10.</li></ol>" +
+      "<li><b>Score.</b> A shot is good when both offset and height are within your goal. Each club is scored out of 10.</li>" +
+      "<li><b>Move up.</b> Get two thirds of all your shots in the strike zone and you move to the next level.</li></ol>" +
       '<div class="scroll"><table class="lb"><thead><tr><th>Skill level</th><th>Goal for both offset and height</th></tr></thead><tbody>' +
       LEVELS.map(function (l) { return "<tr><td>" + l.name + "</td><td>" + l.goal + " mm or less</td></tr>"; }).join("") +
       "</tbody></table></div></details>";
   }
-
-  function stat(label, value) { return '<div class="gr-stat"><span>' + esc(label) + "</span><b>" + esc(value) + "</b></div>"; }
 
   function head(title, lead) {
     return '<h1 tabindex="-1">' + esc(title) + "</h1>" + (lead ? '<p class="dash-lead">' + esc(lead) + "</p>" : "");
@@ -177,53 +304,73 @@
       '<th class="n">Good shots</th><th>Level</th><th>Clubs</th></tr></thead><tbody>' +
       list.map(function (t) {
         var st = names && studentById(t.student_id);
-        return '<tr><td><a href="#ball-striking/' + esc(t.id) + '">' + day(t.taken_at) + "</a></td>" + (names ? "<td>" + esc(st ? fullName(st) : "") + "</td>" : "") +
+        return '<tr><td><a href="#ball-striking/' + esc(t.id) + '">' + day(t.played_on) + "</a></td>" + (names ? "<td>" + esc(st ? fullName(st) : "") + "</td>" : "") +
           '<td class="n"><b>' + t.good + "/" + t.shots + "</b></td><td>" + level(t.level).name + "</td><td>" +
           t.clubs.map(function (c) { return esc(c.club) + " " + count(c.shots, t.goal_mm); }).join(", ") + "</td></tr>";
       }).join("") + "</tbody></table></div>";
   }
 
-  // Scores only compare at the same level, so progress uses the level of the latest test.
-  var chartClub = "";
-  function points() {
-    var same = tests.filter(function (t) { return t.level === tests[0].level; }).slice().reverse();
-    if (!chartClub) return same.map(function (t) { return { at: t.taken_at, good: t.good, total: t.shots }; });
-    return same.reduce(function (list, t) {
-      var c = t.clubs.find(function (x) { return x.club === chartClub; });
-      if (c) list.push({ at: t.taken_at, good: count(c.shots, t.goal_mm), total: SHOTS });
-      return list;
-    }, []);
-  }
-
+  // Every shot is saved, so old tests can be scored again at the level you're on now. That keeps scores comparable.
+  var chartClub = "", session1 = "";   // club shown ("" = all) and test shown ("" = all tests together)
   function progress() {
-    var latest = tests[0], lv = level(latest.level);
-    var same = tests.filter(function (t) { return t.level === latest.level; });
-    var names = CLUBS.filter(function (n) { return same.some(function (t) { return t.clubs.some(function (c) { return c.club === n; }); }); });
+    var lv = LEVELS[stage(tests).at], names = CLUBS.filter(function (n) { return tests.some(function (t) { return clubIn(t, n); }); });
     if (names.indexOf(chartClub) === -1) chartClub = "";
-    var best = same.reduce(function (b, t) { return Math.max(b, pct(t.good, t.shots)); }, 0);
-
-    var html = '<div class="gr-stats bs-gap bs-stats">' + stat("Latest", latest.good + "/" + latest.shots) + stat("Best, " + lv.name, best + "%") + stat("Tests", tests.length) + "</div>";
-    if (same.length > 1) {
+    session1 = "";
+    var html = ladder();
+    if (tests.length > 1) {
       html += '<div class="gr-chart-box"><div class="bs-chart-head"><h2>Good shots over time</h2><select id="bs-club" aria-label="Club shown in the chart"><option value="">All clubs</option>' +
         names.map(function (n) { return "<option" + (n === chartClub ? " selected" : "") + ">" + esc(n) + "</option>"; }).join("") + '</select></div><div id="bs-chart"></div>' +
-        '<p class="auth-small">Tests at the ' + lv.name + " level (" + lv.goal + " mm). Higher is better.</p></div>";
+        '<p class="auth-small">Every test scored at the ' + lv.name + " goal (" + lv.goal + " mm), so they compare. The dashed line is two thirds.</p></div>";
     }
-    html += '<h2 class="gr-h2">By club, ' + lv.name + ' level</h2><div class="scroll"><table class="lb gr-table"><thead><tr><th>Club</th><th class="n">Latest</th><th class="n">Change</th><th class="n">Best</th></tr></thead><tbody>' +
+    html += '<h2 class="gr-h2">Your clubs</h2><p class="auth-small">All your shots, scored at ' + lv.name + '. Tap a club for its heatmap.</p><div class="scroll"><table class="lb gr-table"><thead><tr><th>Club</th><th class="n">Latest</th><th>Most common miss</th><th class="n">From center</th></tr></thead><tbody>' +
       names.map(function (n) {
-        var scores = [];
-        same.forEach(function (t) { t.clubs.forEach(function (c) { if (c.club === n) scores.push(count(c.shots, t.goal_mm)); }); });
-        var ch = scores.length > 1 ? scores[0] - scores[1] : null;
-        return "<tr><td>" + esc(n) + '</td><td class="n"><b>' + scores[0] + '/10</b></td><td class="n">' + (ch === null ? "–" : ch > 0 ? "+" + ch : ch) +
-          '</td><td class="n">' + Math.max.apply(null, scores) + "/10</td></tr>";
-      }).join("") + '</tbody></table></div><h2 class="gr-h2">All tests</h2>' + table(tests, false);
+        var shots = shotsFor(n, ""), last = clubIn(tests.find(function (t) { return clubIn(t, n); }), n), top = topMiss(shots, lv.goal), num = numbers(shots);
+        return '<tr><td><button type="button" class="link-btn" data-show="' + esc(n) + '">' + esc(n) + '</button></td><td class="n"><b>' + count(last.shots, lv.goal) + "/10</b></td><td>" + top.name + (top.n ? " <small>" + top.n + (top.tie ? " each" : "") + " of " + top.total + "</small>" : "") +
+          '</td><td class="n">' + (num ? num.dist + " mm" : "–") + "</td></tr>";
+      }).join("") + '</tbody></table></div><section id="bs-one" class="gr-chart-box"></section><h2 class="gr-h2">All tests</h2>' + table(tests, false);
     return html;
+  }
+  function clubIn(t, name) { return t.clubs.find(function (c) { return c.club === name; }); }
+  function shotsFor(name, id) {
+    return tests.reduce(function (list, t) { var c = clubIn(t, name); return c && (!id || t.id === id) ? list.concat(c.shots) : list; }, []);
+  }
+
+  // One club: heatmap (all tests or one date), where the misses go, and how that changed by date
+  function clubBox(name) {
+    var box = $("#bs-one"), lv = LEVELS[stage(tests).at], list = tests.filter(function (t) { return clubIn(t, name); });
+    if (session1 && !list.some(function (t) { return t.id === session1; })) session1 = "";
+    var shots = shotsFor(name, session1), m = misses(shots, lv.goal);
+    box.innerHTML = '<div class="bs-chart-head"><h2>' + esc(name) + ' heatmap</h2><select id="bs-when" aria-label="Test shown"><option value="">All tests (' + shotsFor(name, "").length + " shots)</option>" +
+      list.map(function (t) { return '<option value="' + esc(t.id) + '"' + (t.id === session1 ? " selected" : "") + ">" + day(t.played_on) + "</option>"; }).join("") + "</select></div>" +
+      '<div class="bs-two"><div>' + face(name, shots, lv.goal, "heat") + LEGEND + "</div><div>" + facts(shots, lv.goal) +
+      '<h3>Where the misses go</h3><dl class="bs-sides">' + m.sides.concat(m.none ? [{ name: "No reading", n: m.none }] : []).map(function (x) {
+        return "<dt>" + x.name + '</dt><dd><svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect width="' + (m.total ? x.n / m.total * 100 : 0) + '" height="10" fill="#1A3E24"/></svg><span>' + x.n + "</span></dd>";
+      }).join("") + "</dl></div></div>" +
+      (list.length > 1 ? '<h3>By date</h3><div class="scroll"><table class="lb gr-table"><thead><tr><th>Date played</th><th class="n">Good</th><th>Most common miss</th><th class="n">From center</th></tr></thead><tbody>' + list.map(function (t) {
+        var sh = clubIn(t, name).shots, top = topMiss(sh, lv.goal), num = numbers(sh);
+        return "<tr><td>" + day(t.played_on) + '</td><td class="n"><b>' + count(sh, lv.goal) + "/10</b></td><td>" + top.name + (top.n ? " <small>" + top.n + (top.tie ? " each" : "") + " of " + top.total + "</small>" : "") + '</td><td class="n">' + (num ? num.dist + " mm" : "–") + "</td></tr>";
+      }).join("") + "</tbody></table></div>" : "") + GLOSSARY;
+    all("[data-show]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.show === name)); });
+    $("#bs-when").addEventListener("change", function (e) { session1 = e.target.value; clubBox(name); $("#bs-when").focus(); });
   }
 
   function wireProgress() {
-    var box = $("#bs-chart"), pick = $("#bs-club");
+    var box = $("#bs-chart"), pick = $("#bs-club"), first = $("[data-show]");
+    if (!first) return;
+    clubBox(first.dataset.show);
+    on("[data-show]", function (b) { session1 = ""; clubBox(b.dataset.show); $("#bs-one").scrollIntoView({ block: "center" }); });
     if (!box) return;
-    box.innerHTML = chart(points());
-    pick.addEventListener("change", function () { chartClub = pick.value; box.innerHTML = chart(points()); });
+    var goal = LEVELS[stage(tests).at].goal;
+    function draw() {
+      box.innerHTML = chart(tests.slice().reverse().reduce(function (list, t) {
+        var c = chartClub && clubIn(t, chartClub);
+        if (c) list.push({ at: t.played_on, good: count(c.shots, goal), total: SHOTS });
+        else if (!chartClub) list.push({ at: t.played_on, good: scoreAt(t, goal), total: t.shots });
+        return list;
+      }, []));
+    }
+    draw();
+    pick.addEventListener("change", function () { chartClub = pick.value; draw(); });
   }
 
   function chart(list) {
@@ -235,6 +382,8 @@
       var gy = y({ good: v, total: 100 });
       return '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + gy + '" y2="' + gy + '" class="gr-grid"/><text x="' + (L - 8) + '" y="' + (Number(gy) + 4) + '" text-anchor="end" class="gr-axis">' + v + "%</text>";
     }).join("");
+    var two = y({ good: 2, total: 3 });
+    grid += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + two + '" y2="' + two + '" class="gr-grid gr-zero"/>';
     return '<svg class="gr-chart" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Percent of good shots in each test, oldest to newest">' + grid +
       '<polyline class="gr-line" points="' + list.map(function (p, i) { return x(i) + "," + y(p); }).join(" ") + '"/>' +
       list.map(function (p, i) { return '<circle cx="' + x(i) + '" cy="' + y(p) + '" r="4" class="gr-dot"><title>' + day(p.at) + ": " + p.good + " of " + p.total + "</title></circle>"; }).join("") +
@@ -244,11 +393,12 @@
   // ---------- Set up a test ----------
   function setup() {
     if (draft || !(students.length || isCoach)) { go(draft ? "play" : ""); return; }
-    var picked, lv;
-    function fromLast(sid) {   // same clubs and level as last time, so a retest compares
+    var picked, lv, up;
+    function fromLast(sid) {   // same clubs as last time, at the level they're on now
       var last = tests.find(function (t) { return t.student_id === sid; });
       picked = last ? last.clubs.map(function (c) { return c.club; }) : EXAMPLE.slice();
-      lv = last ? last.level : "";
+      up = stage(tests.filter(function (t) { return t.student_id === sid; }));
+      lv = last ? LEVELS[up.at].id : "";
     }
     fromLast(currentId());
     body.innerHTML = '<a class="ln-back" href="#ball-striking">Back</a>' + head("Start a test") +
@@ -258,10 +408,14 @@
       LEVELS.map(function (l) { return '<button type="button" class="ln-chip" data-level="' + l.id + '"><b>' + l.name + "</b><small>" + l.goal + " mm or less</small></button>"; }).join("") + "</div></fieldset>" +
       '<fieldset class="bs-set"><legend>2. Clubs</legend><p class="auth-small">Use the same clubs each time so your scores compare.</p><div class="bs-clubs">' +
       CLUBS.map(function (c) { return '<button type="button" class="ln-chip" data-club="' + c + '">' + c + "</button>"; }).join("") + "</div></fieldset>" +
+      '<fieldset class="bs-set"><legend>3. Date played</legend><input type="date" id="bs-date" aria-label="Date played" min="2020-01-01" max="' + today() + '" value="' + today() + '"></fieldset>' +
       '<p class="bs-total" role="status"></p><button type="button" class="btn" id="bs-begin">Start hitting</button><p class="portal-msg" id="bs-msg" role="status" hidden></p>';
 
     function paint() {
-      all("[data-level]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.level === lv)); });
+      all("[data-level]").forEach(function (b, i) {
+        b.setAttribute("aria-pressed", String(b.dataset.level === lv));
+        b.querySelector("small").textContent = i <= up.top ? "Passed" : LEVELS[i].goal + " mm or less";
+      });
       all("[data-club]").forEach(function (b) { b.setAttribute("aria-pressed", String(picked.indexOf(b.dataset.club) !== -1)); });
       $(".bs-total").textContent = picked.length + (picked.length === 1 ? " club, " : " clubs, ") + picked.length * SHOTS + " shots";
     }
@@ -276,9 +430,10 @@
     if (who) who.addEventListener("change", function () { fromLast(who.value); paint(); });
     on("#bs-begin", function () {
       var sid = who ? who.value : currentId();
-      var msg = !sid ? "Choose a student first." : !lv ? "Choose a skill level first." : !picked.length ? "Choose at least one club." : picked.length > 14 ? "Choose 14 clubs or fewer." : "";
+      var msg = !sid ? "Choose a student first." : !lv ? "Choose a skill level first." : !picked.length ? "Choose at least one club." : picked.length > 14 ? "Choose 14 clubs or fewer." :
+        !$("#bs-date").value || $("#bs-date").value > today() || $("#bs-date").value < "2020-01-01" ? "Choose the date you played, today or earlier." : "";
       if (msg) { P.say($("#bs-msg"), msg, "error"); return; }
-      draft = { id: newId(), studentId: sid, level: lv, at: 0,
+      draft = { id: newId(), studentId: sid, level: lv, playedOn: $("#bs-date").value, at: 0,
         clubs: CLUBS.filter(function (c) { return picked.indexOf(c) !== -1; }).map(function (c) { return { club: c, shots: [] }; }) };
       editing = -1; keep(); go("play");
     });
@@ -293,7 +448,7 @@
     var html = '<a class="ln-back" href="#ball-striking">Save and finish later</a>' +
       '<p class="ln-step">' + (showName() ? esc(st.first_name) + ". " : "") + "Club " + (draft.at + 1) + " of " + draft.clubs.length + ". Goal: " + lv.goal + " mm or less (" + lv.name + ")</p>" +
       '<h1 tabindex="-1">' + esc(c.club) + (full ? ": " + count(c.shots, lv.goal) + " out of 10" : ": shot " + (i + 1) + " of 10") + "</h1>" +
-      '<div class="bs-play"><div class="bs-pic">' + face(c.club, c.shots, lv.goal, true) + "</div><div>";
+      '<div class="bs-play"><div class="bs-pic">' + face(c.club, c.shots, lv.goal, "num") + "</div><div>";
     if (full) {
       var left = draft.clubs.findIndex(function (x) { return x.shots.length < SHOTS; });
       html += '<p>Tap a shot below to fix it.</p><div class="bs-row">' +
@@ -380,7 +535,7 @@
     if (d.studentId === PRACTICE.id) {
       var goal = level(d.level).goal;
       draft = null; keep();
-      detail({ student_id: d.studentId, taken_at: new Date().toISOString(), level: d.level, goal_mm: goal, clubs: d.clubs, shots: d.clubs.length * SHOTS,
+      detail({ student_id: d.studentId, played_on: d.playedOn || today(), level: d.level, goal_mm: goal, clubs: d.clubs, shots: d.clubs.length * SHOTS,
         good: d.clubs.reduce(function (n, c) { return n + count(c.shots, goal); }, 0) });
       focusTop();
       return;
@@ -388,7 +543,7 @@
     P.busy(btn, true, "Saving…");
     var error;
     try {
-      error = (await sb.from("ball_striking_tests").insert({ id: d.id, student_id: d.studentId, level: d.level,
+      error = (await sb.from("ball_striking_tests").insert({ id: d.id, student_id: d.studentId, level: d.level, played_on: d.playedOn || today(),
         clubs: d.clubs.map(function (c) { return { club: c.club, shots: c.shots }; }) })).error;
     } catch (e) { error = e; }
     // 23505 = this test id is already saved (an earlier try got through but the reply was lost)
@@ -405,24 +560,29 @@
   }
 
   // ---------- One saved test ----------
-  function average(shots) {
-    var read = shots.filter(Boolean);
-    if (!read.length) return "No readings";
-    function mean(k) { return Math.round(read.reduce(function (a, x) { return a + x[k]; }, 0) / read.length) || 0; }
-    return "Average strike: " + shotText([mean(0), mean(1)]);
+  var view = "heat";
+  function result(t) {   // passed or not, and the same shots scored at every level
+    var lv = level(t.level), next = LEVELS[LEVELS.indexOf(lv) + 1], want = need(t.shots), ok = passed(t);
+    return '<p class="portal-msg ' + (ok ? "is-ok" : "is-info") + ' bs-result">' + (ok ? "<b>" + (next ? "You passed " + lv.name + ". Next level: " + next.name + " (" + next.goal + " mm)." : "You passed Pro, the top level.") + "</b>"
+      : "<b>" + (want - t.good) + " more good " + (want - t.good === 1 ? "shot" : "shots") + "</b> to " + (next ? "move up to " + next.name : "pass Pro") + ". You need " + want + " of " + t.shots + ".") + "</p>" +
+      '<h2 class="gr-h2">The same shots at every level</h2><ol class="bs-levels bs-same">' + LEVELS.map(function (l) {
+        return '<li class="' + (l === lv ? "is-here" : "") + '"><small>' + l.name + ", " + l.goal + " mm</small><b>" + scoreAt(t, l.goal) + "/" + t.shots + "</b></li>";
+      }).join("") + "</ol>";
   }
 
   function detail(t) {
     var lv = level(t.level), st = studentById(t.student_id);
     body.innerHTML = '<a class="ln-back" href="#ball-striking">Back to all scores</a>' +
-      head(t.good + " good shots out of " + t.shots, (showName() && st ? fullName(st) + ", " : "") + day(t.taken_at) + ", " + lv.name + " (" + t.goal_mm + " mm or less)") +
-      '<div class="bs-cards">' + t.clubs.map(function (c) {
-        return '<section class="bs-card"><h2>' + esc(c.club) + "<b>" + count(c.shots, t.goal_mm) + "/10</b></h2>" + face(c.club, c.shots, t.goal_mm, false) +
-          '<p class="auth-small">' + average(c.shots) + "</p><details><summary>All 10 shots</summary><ol>" +
+      head(t.good + " good shots out of " + t.shots, (showName() && st ? fullName(st) + ", " : "") + day(t.played_on) + ", " + lv.name + " (" + t.goal_mm + " mm or less)") +
+      result(t) + '<div class="bs-row bs-view" role="group" aria-label="Picture"><button type="button" class="ln-chip" data-view="heat" aria-pressed="' + (view === "heat") + '">Heatmap</button><button type="button" class="ln-chip" data-view="num" aria-pressed="' + (view === "num") + '">Each shot</button></div>' +
+      (view === "heat" ? LEGEND : "") + '<div class="bs-cards">' + t.clubs.map(function (c) {
+        return '<section class="bs-card"><h2>' + esc(c.club) + "<b>" + count(c.shots, t.goal_mm) + "/10</b></h2>" + face(c.club, c.shots, t.goal_mm, view) +
+          facts(c.shots, t.goal_mm) + "<details><summary>All 10 shots</summary><ol>" +
           c.shots.map(function (x) { return "<li>" + shotText(x) + (isGood(x, t.goal_mm) ? " <b>Good</b>" : "") + "</li>"; }).join("") + "</ol></details></section>";
       }).join("") + "</div>" +
-      '<p class="auth-small">The square is the goal area. T = toe, H = heel, U = up, D = down, in mm from the center of the face.</p>' +
+      '<p class="auth-small">The square is your strike zone.</p>' + GLOSSARY +
       (isCoach && t.id ? '<button type="button" class="link-btn" id="bs-delete">Delete this test</button><p class="portal-msg" id="bs-msg" role="status" hidden></p>' : "");
+    on("[data-view]", function (b) { view = b.dataset.view; detail(t); $('[data-view="' + view + '"]').focus({ preventScroll: true }); });
     on("#bs-delete", async function (b) {
       if (!b.dataset.sure) { b.dataset.sure = "1"; b.textContent = "Tap again to delete for good"; return; }
       b.disabled = true;
