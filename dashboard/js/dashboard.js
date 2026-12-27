@@ -58,7 +58,7 @@
 
   // ---- Tabs (address bar #hash keeps the place on reload) ----
   document.querySelectorAll("[data-coach]").forEach(function (el) { el.hidden = !isCoach; });
-  var tabs = ["home", "process", "learning", "game", "ball-striking", "stats", "profile"].concat(isCoach ? ["students"] : []);
+  var tabs = ["home", "practice", "process", "learning", "game", "ball-striking", "stats", "profile"].concat(isCoach ? ["students"] : []);
 
   function openTab() {
     var name = window.location.hash.replace("#", "").split("/")[0] || "home";

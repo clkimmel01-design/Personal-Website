@@ -1,0 +1,383 @@
+// Student dashboard: Practice. Builds one session at a time and saves the test score.
+// Addresses: #practice (history), /profile (about your golf), /new (build), /session (the session in progress).
+// Students and parents use it for the chosen student. The coach picks a student, or tries it without saving.
+// Drills, tests and level settings are in practice-engine.js.
+(async function () {
+  "use strict";
+  var P = window.Portal, E = window.PracticeEngine;
+  if (!P || !P.configured || !E) return;
+  var sb = P.client;
+  var body = document.getElementById("pr-body");
+  if (!body) return;
+
+  var s = await sb.auth.getSession();
+  var session = s && s.data && s.data.session;
+  if (!session) return;
+
+  // ---------- Small helpers ----------
+  function esc(t) {
+    return String(t === undefined || t === null ? "" : t).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function $(sel) { return body.querySelector(sel); }
+  function all(sel) { return Array.prototype.slice.call(body.querySelectorAll(sel)); }
+  function on(sel, fn) { all(sel).forEach(function (n) { n.addEventListener("click", function () { fn(n); }); }); }
+  function day(d) { return new Date(d + "T12:00:00").toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" }); }
+  function today() { var d = new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+  function fullName(st) { return st.first_name + (st.last_name ? " " + st.last_name : ""); }
+  function named(list, id) { var x = list.find(function (y) { return y.id === id; }); return x ? x.name : ""; }
+  function partName(row) { var p = E.partOf(row.goal, row.part); return p ? p.name : ""; }
+  function goalName(row) { return named(E.GOALS, row.goal); }
+  function go(path) {
+    var to = "#practice" + (path ? "/" + path : "");
+    if (window.location.hash === to) route(true); else window.location.hash = to;
+  }
+  function newId() {
+    if (window.crypto.randomUUID) return window.crypto.randomUUID();
+    var b = window.crypto.getRandomValues(new Uint8Array(16));
+    b[6] = b[6] & 15 | 64; b[8] = b[8] & 63 | 128;
+    var h = Array.prototype.map.call(b, function (n) { return ("0" + n.toString(16)).slice(-2); }).join("");
+    return h.replace(/^(.{8})(.{4})(.{4})(.{4})(.{12})$/, "$1-$2-$3-$4-$5");
+  }
+
+  // ---------- Data ----------
+  var res = await Promise.all([
+    sb.from("profiles").select("role").eq("id", session.user.id).maybeSingle(),
+    sb.from("students").select("id, first_name, last_name").order("first_name")
+  ]);
+  var isCoach = Boolean(res[0].data && res[0].data.role === "coach");
+  var students = res[1].data || [];
+  var sel = document.getElementById("student-select");
+  var TRY = { id: "try", first_name: "Try it out" };   // coach only: nothing is saved
+  var coachPick = TRY.id;
+  var tryProfile = null;
+  var profile = null, rows = [], failed = false, loadNo = 0, flash = "";
+
+  function currentId() {
+    if (isCoach) return coachPick;
+    return (sel && sel.value) || (students[0] ? students[0].id : "");
+  }
+  function studentById(id) { return isCoach && id === TRY.id ? TRY : students.find(function (x) { return x.id === id; }); }
+  function showName() { return isCoach || students.length > 1; }
+
+  async function load() {
+    var no = ++loadNo, sid = currentId();
+    failed = false;
+    if (!sid || sid === TRY.id) { profile = sid ? tryProfile : null; rows = []; return true; }
+    var r;
+    try {
+      r = await Promise.all([
+        sb.from("practice_profiles").select("level, typical_score, long_term_goal").eq("student_id", sid).maybeSingle(),
+        sb.from("practice_sessions").select("id, created_at, practiced_on, goal, part, minutes, place, used_trackman, level, session, test_key, test_result, test_score, feel, note")
+          .eq("student_id", sid).order("practiced_on", { ascending: false }).order("created_at", { ascending: false }).limit(300)
+      ]);
+    } catch (e) { r = [{ error: e }, { error: e }]; }
+    if (no !== loadNo) return false;   // a newer request has started
+    failed = Boolean(r[0].error || r[1].error);
+    profile = r[0].data || null;
+    rows = r[1].data || [];
+    return true;
+  }
+
+  // ---------- The session in progress. Kept on this device, so a reload, a lost signal or
+  // being signed out while you practice can't lose it. ----------
+  var KEY = "pr-draft-" + session.user.id;
+  var draft = null;
+  try { draft = JSON.parse(window.localStorage.getItem(KEY)); } catch (e) { draft = null; }
+  if (draft && !(draft.input && Array.isArray(draft.blocks) && draft.test && studentById(draft.studentId))) draft = null;
+
+  function keep() {
+    try {
+      if (draft) window.localStorage.setItem(KEY, JSON.stringify(draft));
+      else window.localStorage.removeItem(KEY);
+    } catch (e) { /* private browsing: the session still works until the page is closed */ }
+  }
+  function start(input, built) {
+    draft = { id: newId(), studentId: currentId(), input: input, blocks: built.blocks, test: built.test, raw: {}, skipped: false, feel: 0, note: "" };
+    keep(); go("session");
+  }
+
+  // ---------- Shared pieces ----------
+  function head(title, lead) {
+    return '<h1 tabindex="-1">' + esc(title) + "</h1>" + (lead ? '<p class="dash-lead">' + esc(lead) + "</p>" : "");
+  }
+  function chips(name, list, now) {
+    return '<div class="pr-chips" role="group" aria-label="' + esc(name) + '">' + list.map(function (x) {
+      return '<button type="button" class="ln-chip" data-pick="' + esc(name) + '" data-value="' + esc(x.id) + '" aria-pressed="' + (String(x.id) === String(now)) + '"' + (x.off ? " disabled" : "") + "><b>" + esc(x.name) + "</b>" +
+        (x.about ? "<small>" + esc(x.about) + "</small>" : "") + "</button>";
+    }).join("") + "</div>";
+  }
+  function step(n, title, inner) { return '<fieldset class="bs-set"><legend>' + (n ? n + ". " : "") + esc(title) + "</legend>" + inner + "</fieldset>"; }
+  function picker() {
+    if (!isCoach) return "";
+    return '<div class="student-pick"><label for="pr-student">Viewing</label><select id="pr-student"><option value="try">Try it out (not saved)</option>' +
+      students.map(function (x) { return '<option value="' + esc(x.id) + '"' + (x.id === coachPick ? " selected" : "") + ">" + esc(fullName(x)) + "</option>"; }).join("") + "</select></div>";
+  }
+  function wirePicker() {
+    var pick = $("#pr-student");
+    if (pick) pick.addEventListener("change", async function () {
+      coachPick = pick.value; flash = "";
+      if (await load()) { route(); var again = $("#pr-student"); if (again) again.focus(); }
+    });
+  }
+  function book() {
+    var link = document.querySelector('.dash-book a[href*="gymflow"]');   // same booking link as the Home tab
+    return link ? '<div class="dash-book"><p>Want help with any of this?</p><a class="btn" href="' + esc(link.href) + '" target="_blank" rel="noopener">Book a lesson</a></div>' : "";
+  }
+
+  // ---------- About your golf (first visit, and later from "Edit") ----------
+  var SCORES = ["I don't keep score yet", "Under 80", "80 to 89", "90 to 99", "100 to 109", "110 or more", "I only play 9 holes"];
+
+  function profileForm() {
+    var first = !(profile && profile.level), p = profile || {}, lv = p.level || "";
+    var scores = p.typical_score && SCORES.indexOf(p.typical_score) === -1 ? SCORES.concat(p.typical_score) : SCORES;
+    body.innerHTML = (first ? picker() : '<a class="ln-back" href="#practice">Back</a>') +
+      head(first ? "Let's set up your practice" : "About your golf", first ? "Three quick questions. Then you can build your first session." : "") +
+      '<form id="pr-profile" novalidate>' +
+      step(1, "What's your level?", chips("level", [
+        { id: "beginner", name: "Beginner", about: "New, or still learning the basics" },
+        { id: "intermediate", name: "Intermediate", about: "You play and want lower scores" },
+        { id: "advanced", name: "Advanced", about: "You play often and score well" }], lv)) +
+      step(2, "What do you usually shoot for 18 holes?", '<select id="pr-score" class="pr-input" aria-label="Usual score"><option value="">Choose one (optional)</option>' +
+        scores.map(function (x) { return "<option" + (x === p.typical_score ? " selected" : "") + ">" + esc(x) + "</option>"; }).join("") + "</select>") +
+      step(3, "What's your big goal in golf?", '<textarea id="pr-goal" class="pr-input" rows="3" maxlength="300" aria-label="Big goal" placeholder="Optional. For example: break 90 this summer.">' + esc(p.long_term_goal) + "</textarea>") +
+      '<button type="submit" class="btn" id="pr-save-profile">' + (first ? "Save and build a session" : "Save") + '</button><p class="portal-msg" id="pr-msg" role="status" aria-live="polite" hidden></p></form>';
+    wirePicker();
+    on('[data-pick="level"]', function (b) {
+      lv = b.dataset.value;
+      P.say($("#pr-msg"), "");
+      all('[data-pick="level"]').forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+    });
+    $("#pr-profile").addEventListener("submit", async function (e) {
+      e.preventDefault();
+      if (!lv) { P.say($("#pr-msg"), "Choose your level first.", "error"); return; }
+      var next = { level: lv, typical_score: $("#pr-score").value || null, long_term_goal: $("#pr-goal").value.trim().slice(0, 300) || null };
+      var sid = currentId();
+      if (sid === TRY.id) tryProfile = next;
+      else {
+        var btn = $("#pr-save-profile"), error;
+        P.busy(btn, true, "Saving…");
+        try { error = (await sb.from("practice_profiles").upsert(Object.assign({ student_id: sid }, next), { onConflict: "student_id" })).error; }
+        catch (x) { error = x; }
+        P.busy(btn, false);
+        if (error) { P.say($("#pr-msg"), "Couldn’t save. Check your connection and try again.", "error"); return; }
+        if (sid !== currentId()) return;   // another student was picked while saving
+      }
+      profile = next;
+      go(first && !draft ? "new" : "");
+    });
+  }
+
+  // ---------- Practice home: build button and history ----------
+  function home() {
+    var html = picker() + head("Practice", "Build one session at a time. Each one ends with a short test, so you can see yourself improve.");
+    if (flash) { html += '<p class="portal-msg is-ok pr-flash" role="status">' + esc(flash) + "</p>"; flash = ""; }
+    if (draft) {
+      var st = studentById(draft.studentId);
+      html += '<div class="bs-resume"><p><b>Session in progress' + (showName() ? ": " + esc(st.first_name) : "") + "</b><br>" + esc(partName(draft.input)) + ", " + draft.input.minutes + " minutes</p>" +
+        '<div class="bs-row"><a class="btn" href="#practice/session">Keep going</a><button type="button" class="link-btn" data-discard>Discard it</button></div></div>';
+    } else {
+      html += '<p><a class="btn" href="#practice/new">Build a session</a></p>';
+    }
+    html += '<h2 class="dash-sub">Your sessions</h2>';
+    if (!rows.length) {
+      html += '<div class="dash-empty"><p>' + (currentId() === TRY.id ? "Sessions you try out here aren’t saved. Pick a student above to see theirs." : "<strong>No sessions yet.</strong> Your first one will show up here after you save it.") + "</p></div>";
+    } else {
+      html += '<ul class="pr-history">' + rows.map(function (r) {
+        var t = savedTest(r);
+        return '<li><div class="pr-when"><span>' + day(r.practiced_on) + "</span><span>" + r.minutes + " min</span></div><div class=\"pr-what\"><b>" + esc(partName(r)) + "</b><small>" + esc(goalName(r)) + '</small></div><div class="pr-score">' +
+          (r.test_score === null || !t ? "<b>No score</b><small>Test skipped</small>" : "<b>" + esc(E.scoreText(t, r.test_score)) + "</b><small>" + esc(t.label) + "</small>") + "</div>" +
+          (r.note ? '<p class="pr-note">“' + esc(r.note) + "”</p>" : "") +
+          (draft ? "" : '<button type="button" class="link-btn" data-repeat="' + esc(r.id) + '" aria-label="Repeat this session: ' + esc(partName(r)) + ", " + day(r.practiced_on) + '">Repeat this session</button>') + "</li>";
+      }).join("") + "</ul>" + (draft ? '<p class="auth-small">Finish or discard the session in progress to repeat an old one.</p>' : "");
+    }
+    html += '<p class="pr-about">Your level: <b>' + named(E.LEVELS, profile.level) + '</b>. <a href="#practice/profile">Edit your golf details</a></p>';
+    body.innerHTML = html + book();
+    wirePicker();
+    on("[data-discard]", function (b) {
+      if (!b.dataset.sure) { b.dataset.sure = "1"; b.textContent = "Tap again to discard"; return; }
+      draft = null; keep(); home(); focusTop();
+    });
+    on("[data-repeat]", function (b) { repeat(rows.find(function (r) { return r.id === b.dataset.repeat; })); });
+  }
+
+  function savedTest(row) { return row.test_key ? E.testByKey(row.test_key, row.level) : null; }
+
+  // Same drills and same test as before, with a fresh result.
+  function repeat(row) {
+    var input = { goal: row.goal, part: row.part, minutes: row.minutes, place: row.place, trackman: row.used_trackman, level: row.level };
+    var test = savedTest(row), old = row.session && Array.isArray(row.session.blocks) ? row.session.blocks : [];
+    var blocks = old.filter(function (b) { return b && TYPES[b.type]; }).map(function (b) {
+      var isTest = b.type === "test" && test;   // the test's wording always matches the level settings in use now
+      return { type: b.type, minutes: Number(b.minutes) || 0, drillId: String(b.drillId), title: isTest ? test.label : String(b.title), howTo: isTest ? test.howTo : String(b.howTo) };
+    });
+    var whole = test && ["test", "note"].every(function (type) { return blocks.some(function (b) { return b.type === type; }); });
+    var built = whole ? { blocks: blocks, test: test } : E.buildSession(input);
+    if (built.error) { go("new"); return; }
+    start(input, built);
+  }
+
+  // ---------- Build a session ----------
+  var choice = null;
+  function build() {
+    if (draft) { go("session"); return; }
+    if (!choice) {
+      var last = rows[0];   // same time and place as last time saves a few taps
+      choice = { goal: "", part: "", minutes: last ? last.minutes : "", place: last ? last.place : "", trackman: last ? last.used_trackman : null };
+    }
+    var c = choice, goal = E.goalOf(c.goal);
+    var places = c.part ? E.placesFor(c.goal, c.part) : E.PLACES.map(function (p) { return p.id; });
+    if (c.place && places.indexOf(c.place) === -1) { c.place = ""; }
+    var bay = c.place === "trackman", tm = bay ? true : c.trackman;
+
+    body.innerHTML = '<a class="ln-back" href="#practice">Back</a>' + head("Build a session") +
+      step(1, "What do you want to get better at?", chips("goal", E.GOALS.map(function (g) {
+        return { id: g.id, name: g.name, about: g.parts.map(function (p) { return p.name; }).join(", ") };
+      }), c.goal)) +
+      (goal ? step(2, "Which part?", chips("part", goal.parts, c.part)) : step(2, "Which part?", '<p class="auth-small">Choose a goal first.</p>')) +
+      step(3, "How long do you have?", chips("minutes", E.MINUTES.map(function (m) { return { id: m, name: m + " min" }; }), c.minutes)) +
+      step(4, "Where will you practice?", chips("place", E.PLACES.map(function (p) { return { id: p.id, name: p.name, off: places.indexOf(p.id) === -1 }; }), c.place) +
+        (places.length < E.PLACES.length ? '<p class="auth-small pr-hint">Grayed-out places don’t work for ' + esc(E.partOf(c.goal, c.part).name.toLowerCase()) + ".</p>" : "")) +
+      step(5, "Do you have TrackMan or a launch monitor?", chips("trackman", [{ id: "yes", name: "Yes" }, { id: "no", name: "No", off: bay }], tm === null ? "" : tm ? "yes" : "no") +
+        '<p class="auth-small pr-hint">' + (bay ? "A TrackMan bay has one." : "It’s a device that shows how far and how fast you hit it.") + "</p>") +
+      '<div class="portal-msg is-info" id="pr-swap" role="status" hidden><p>' + esc("Distance practice needs TrackMan or a launch monitor, so you can see your numbers. Try Ball striking instead.") + '</p><button type="button" class="btn btn-sm" id="pr-to-striking">Switch to Ball striking</button></div>' +
+      '<button type="button" class="btn" id="pr-build">Build my session</button><p class="portal-msg" id="pr-msg" role="status" aria-live="polite" hidden></p>';
+
+    P.show($("#pr-swap"), c.goal === "distance" && tm === false);
+    P.show($("#pr-build"), !(c.goal === "distance" && tm === false));
+    on("[data-pick]", function (b) {
+      var name = b.dataset.pick, v = b.dataset.value, y = window.scrollY;
+      if (name === "goal" && v !== c.goal) c.part = "";
+      c[name] = name === "minutes" ? Number(v) : name === "trackman" ? v === "yes" : v;
+      build();
+      window.scrollTo(0, y);
+      var again = $('[data-pick="' + name + '"][data-value="' + v + '"]');
+      if (again) again.focus({ preventScroll: true });
+    });
+    on("#pr-to-striking", function () { c.goal = "ball_striking"; c.part = ""; build(); focusTop(); });
+    on("#pr-build", function () {
+      var input = { goal: c.goal, part: c.part, minutes: c.minutes, place: c.place, trackman: tm === true, level: profile.level };
+      var msg = E.problem(Object.assign({}, input, { trackman: true })) || (tm === null ? "Choose yes or no for TrackMan." : "") || E.problem(input);
+      if (msg) { P.say($("#pr-msg"), msg, "error"); return; }
+      input.turn = rows.filter(function (r) { return r.goal === c.goal && r.part === c.part; }).length;
+      choice = null;
+      start(input, E.buildSession(input));
+    });
+  }
+
+  // ---------- The session: workout cards, the test, then feel and a note ----------
+  var TYPES = { warmup: "Warm-up", technique: "Technique", practice: "Practice game", test: "Test", note: "Note" };
+  var FEELS = [{ id: 1, name: "1", about: "Tough" }, { id: 2, name: "2", about: "Shaky" }, { id: 3, name: "3", about: "Okay" }, { id: 4, name: "4", about: "Good" }, { id: 5, name: "5", about: "Great" }];
+
+  function goalLine(t) {
+    if (t.goal === null || t.goal === undefined) return "";
+    return "<p class=\"pr-goal\">Goal for your level: <b>" + (t.higherIsBetter ? "at least " : "at most ") + esc(E.scoreText(t, t.goal)) + "</b></p>";
+  }
+  function fieldRow(f, value) {
+    var id = "pr-f-" + esc(f.id), input;
+    if (f.kind === "topar") {
+      input = '<select id="' + id + '" data-field="' + esc(f.id) + '"><option value="">Choose</option>';
+      for (var n = f.min; n <= f.max; n++) input += '<option value="' + n + '"' + (String(n) === String(value) ? " selected" : "") + ">" + (n === 0 ? "Even par" : n > 0 ? n + " over par" : -n + " under par") + "</option>";
+      input += "</select>";
+    } else {
+      input = '<input id="' + id + '" data-field="' + esc(f.id) + '" type="text" inputmode="' + (f.kind === "decimal" ? "decimal" : "numeric") + '" maxlength="6" autocomplete="off" value="' + esc(value) + '">';
+    }
+    return '<div class="pr-field"><label for="' + id + '">' + esc(f.label) + "</label>" + input + "</div>";
+  }
+
+  function show() {
+    if (!draft) { go(""); return; }
+    var d = draft, t = d.test, st = studentById(d.studentId);
+    var last = d.studentId === currentId() ? rows.find(function (r) { return r.test_key === t.key && r.test_score !== null; }) : null;
+    body.innerHTML = '<a class="ln-back" href="#practice">Finish later</a>' +
+      '<p class="ln-step">' + (showName() ? esc(st.first_name) + ". " : "") + esc(goalName(d.input)) + ", " + esc(named(E.PLACES, d.input.place)) + "</p>" +
+      head(partName(d.input) + ", " + d.input.minutes + " minutes") +
+      '<form id="pr-session" novalidate><ol class="pr-cards">' + d.blocks.map(function (b) {
+        var html = '<li class="pr-card is-' + esc(b.type) + '"><div class="pr-top"><span>' + TYPES[b.type] + "</span><b>" + esc(b.minutes) + " min</b></div><h2>" + esc(b.title) + "</h2><p>" + esc(b.howTo) + "</p>";
+        if (b.type === "test") {
+          html += goalLine(t) + (last ? '<p class="pr-goal">Last time: <b>' + esc(E.scoreText(t, last.test_score)) + "</b>, " + day(last.practiced_on) + "</p>" : "") +
+            (t.key === "course_game" ? '<p><a href="../selection-game.html" target="_blank" rel="noopener">Open The Selection Game</a></p>' : "") +
+            '<div id="pr-fields">' + t.fields.map(function (f) { return fieldRow(f, d.raw[f.id]); }).join("") + "</div>" +
+            '<label class="check"><input type="checkbox" id="pr-skip"' + (d.skipped ? " checked" : "") + "> I skipped the test today</label>";
+        }
+        if (b.type === "note") {
+          html += '<p class="pr-label" id="pr-feel-label">How did it feel?</p><div class="pr-feel">' + chips("feel", FEELS, d.feel) + "</div>" +
+            '<label class="pr-label" for="pr-note">One-line note (optional)</label><input id="pr-note" class="pr-input" type="text" maxlength="300" autocomplete="off" value="' + esc(d.note) + '">';
+        }
+        return html + "</li>";
+      }).join("") + '</ol><button type="submit" class="btn" id="pr-save">' + (d.studentId === TRY.id ? "Finish (not saved)" : "Save my session") + '</button><p class="portal-msg" id="pr-msg" role="status" aria-live="polite" hidden></p></form>';
+
+    function skipped() { P.show($("#pr-fields"), !d.skipped); }
+    skipped();
+    all("[data-field]").forEach(function (n) { n.addEventListener("input", function () { d.raw[n.dataset.field] = n.value; n.removeAttribute("aria-invalid"); keep(); }); });
+    $("#pr-skip").addEventListener("change", function (e) { d.skipped = e.target.checked; skipped(); keep(); });
+    $("#pr-note").addEventListener("input", function (e) { d.note = e.target.value; keep(); });
+    on('[data-pick="feel"]', function (b) {
+      d.feel = Number(b.dataset.value); keep();
+      all('[data-pick="feel"]').forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+    });
+    $("#pr-session").addEventListener("submit", function (e) { e.preventDefault(); save(d); });
+  }
+
+  async function save(d) {
+    var msg = $("#pr-msg"), read = d.skipped ? { result: null, score: null } : E.readResult(d.test, d.raw);
+    if (read.error) {
+      P.say(msg, read.error + " No test today? Tick “I skipped the test today”.", "error");
+      var n = $('[data-field="' + read.field + '"]');
+      n.setAttribute("aria-invalid", "true"); n.focus();
+      return;
+    }
+    if (!d.feel) { P.say(msg, "Tap how it felt, from 1 to 5.", "error"); return; }
+    var done = d.skipped ? "Session " : "You scored " + E.scoreText(d.test, read.score) + ". Session ";
+    if (d.studentId === TRY.id) {
+      draft = null; keep(); flash = done + "finished. This was a try-out, so nothing was saved."; go("");
+      return;
+    }
+    var btn = $("#pr-save"), error;
+    P.busy(btn, true, "Saving…");
+    try {
+      error = (await sb.from("practice_sessions").insert({
+        id: d.id, student_id: d.studentId, practiced_on: today(), goal: d.input.goal, part: d.input.part, minutes: d.input.minutes,
+        place: d.input.place, used_trackman: E.usesTrackman(d.input), level: d.input.level, session: { blocks: d.blocks, test: d.test },
+        test_key: d.test.key, test_result: read.result, test_score: read.score, feel: d.feel, note: d.note.trim().slice(0, 300) || null
+      })).error;
+    } catch (e) { error = e; }
+    // 23505 = this session is already saved (an earlier try got through but the reply was lost)
+    if (error && error.code !== "23505") {
+      P.busy(btn, false);
+      P.say(msg, "Couldn’t save yet. Your session is safe on this device. Check your connection and tap Save again.", "error");
+      return;
+    }
+    draft = null; keep();
+    if (isCoach) coachPick = d.studentId;
+    else if (sel && sel.value !== d.studentId) { sel.value = d.studentId; sel.dispatchEvent(new Event("change")); }
+    await load();
+    flash = done + "saved.";
+    go("");
+  }
+
+  // ---------- Address bar ----------
+  function focusTop() {
+    window.scrollTo(0, 0);
+    var h = $("h1");
+    if (h) h.focus({ preventScroll: true });
+  }
+  function route(moved) {
+    var parts = window.location.hash.replace("#", "").split("/");
+    if (parts[0] !== "practice") return;
+    if (!currentId()) body.innerHTML = head("Practice") + '<p class="empty">Your account isn’t linked to a student yet. Caleb will set that up.</p>';
+    else if (parts[1] === "session" && draft) show();   // works even if the lists couldn't load
+    else if (failed) { body.innerHTML = picker() + head("Practice") + '<p class="portal-msg is-error">Couldn’t load your practice. Try reloading the page.</p>'; wirePicker(); }
+    else if (!(profile && profile.level) || parts[1] === "profile") profileForm();
+    else if (parts[1] === "new") build();
+    else if (parts[1] === "session") go("");
+    else home();
+    if (moved) focusTop();
+  }
+
+  await load();
+  window.addEventListener("hashchange", function () { route(true); });
+  if (sel) sel.addEventListener("change", async function () { choice = null; flash = ""; if (await load()) route(); });
+  route();
+})();

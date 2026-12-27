@@ -1,0 +1,57 @@
+/* Student dashboard: Practice (also uses learning.css and ball-striking.css) */
+#pr-body h1:focus { outline: none; }
+#pr-body h1 + .bs-set, #pr-body h1 + form { margin-top: 20px; }
+.pr-chips { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); gap: 10px; max-width: 44em; }
+.pr-chips .ln-chip { min-height: 52px; text-align: left; }
+.pr-chips b { font-weight: 600; }
+.pr-chips small { display: block; font-size: 14px; line-height: 1.35; color: var(--muted); }
+.pr-chips [aria-pressed="true"] small { color: #fff; }
+.pr-chips .ln-chip:disabled { opacity: .45; cursor: default; border-style: dashed; }
+.bs-set .pr-hint { margin: 10px 0 0; }
+.pr-input { width: 100%; max-width: 40em; font: inherit; font-size: 16px; padding: 12px 14px; min-height: 48px; border: 1px solid #c3c9c2; border-radius: 8px; background: #fff; color: var(--ink); }
+.pr-input:focus, .pr-field input:focus, .pr-field select:focus { outline: 3px solid rgba(26,62,36,.25); border-color: var(--green); }
+#pr-swap { max-width: 44em; }
+#pr-swap p { margin: 0 0 12px; }
+.pr-flash { margin: 0 0 24px; font-weight: 600; max-width: 44em; }
+
+/* The session */
+.pr-cards { list-style: none; margin: 0 0 24px; padding: 0; display: grid; gap: 14px; max-width: 44em; }
+.pr-card { border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; }
+.pr-card.is-test { border: 2px solid var(--green); }
+.pr-top { display: flex; justify-content: space-between; gap: 12px; font-size: 15px; font-weight: 600; color: var(--muted); }
+.pr-top b { color: var(--green); font-weight: 600; font-variant-numeric: tabular-nums; }
+.pr-card h2 { margin: 4px 0 6px; font-size: 20px; font-weight: 600; line-height: 1.25; color: var(--green); }
+.pr-card p { margin: 0 0 12px; }
+.pr-card > p:last-child { margin-bottom: 0; }
+.pr-card .pr-goal { margin-bottom: 6px; font-size: 15px; }
+.pr-field { display: flex; align-items: center; justify-content: space-between; gap: 14px; background: var(--gray); border-radius: 10px; padding: 10px 14px; margin: 10px 0 0; }
+.pr-field label { font-weight: 600; font-size: 15px; line-height: 1.35; }
+.pr-field input, .pr-field select { flex-shrink: 0; width: 92px; min-height: 52px; font: inherit; font-size: 22px; font-weight: 600; text-align: center; border: 1px solid #c3c9c2; border-radius: 8px; background: #fff; color: var(--ink); }
+.pr-field select { width: 150px; font-size: 16px; }
+.pr-field [aria-invalid] { border-color: #8a1f17; }
+.pr-card .pr-input { max-width: none; }
+.pr-card .check { min-height: 44px; margin-top: 8px; font-size: 15px; }
+.pr-card .pr-label { display: block; margin: 14px 0 8px; font-weight: 600; font-size: 15px; }
+.pr-feel .pr-chips { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.pr-feel .ln-chip { padding: 8px 2px; text-align: center; }
+
+/* History */
+.pr-history { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.pr-history li { display: grid; grid-template-columns: 8em minmax(0, 1fr) minmax(0, 1.2fr) auto; align-items: center; gap: 4px 20px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.pr-history small, .pr-when span + span { display: block; font-size: 14px; color: var(--muted); }
+.pr-when { font-size: 15px; font-variant-numeric: tabular-nums; }
+.pr-when span { display: block; }
+.pr-history b { font-weight: 600; }
+.pr-score b { color: var(--green); }
+.pr-note { grid-column: 2 / -1; order: 9; margin: 0; font-size: 15px; color: var(--muted); overflow-wrap: anywhere; }
+.pr-about { margin: 24px 0 0; font-size: 15px; }
+
+@media (max-width: 600px) {
+  .pr-chips { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pr-history li { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .pr-when { grid-column: 1 / -1; color: var(--muted); }
+  .pr-when span, .pr-when span + span { display: inline; margin-right: 10px; font-size: 14px; }
+  .pr-note { grid-column: 1 / -1; order: 0; }
+  .pr-history .link-btn { justify-self: start; }
+  #pr-build, #pr-save, #pr-save-profile { width: 100%; }
+}
