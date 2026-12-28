@@ -65,10 +65,12 @@
         .eq("student_id", sid).order("played_at", { ascending: false }).limit(300)),
       get(sb.from("learning_progress").select("lesson").eq("student_id", sid).eq("module", M.id)),
       get(sb.from("lesson_plans").select("id, title, lesson_on").eq("student_id", sid)
-        .order("lesson_on", { ascending: false }).order("created_at", { ascending: false }).limit(1))
+        .order("lesson_on", { ascending: false }).order("created_at", { ascending: false }).limit(1)),
+      get(sb.from("speed_sessions").select("practiced_on, saved_at, mph").eq("student_id", sid).eq("kind", "speed")
+        .order("practiced_on", { ascending: false }).order("saved_at", { ascending: false }).limit(300))
     ]);
     if (no !== loadNo) return;   // a newer request has started
-    show(sid, { profile: r[0], sessions: r[1], striking: r[2], rounds: r[3], lessons: r[4], plans: r[5] });
+    show(sid, { profile: r[0], sessions: r[1], striking: r[2], rounds: r[3], lessons: r[4], plans: r[5], speeds: r[6] });
   }
 
   // ---------- Caleb's note ----------
@@ -170,9 +172,11 @@
         hits.filter(function (h) { return h.level === now.level && h.shots === now.shots; }).map(function (h) { return h.good; }),
         false, Math.ceil(now.shots * 2 / 3), String);   // two thirds moves you up a level, as in ball-striking.js
     }
+    var speeds = d.speeds.data || [];
+    if (speeds.length) html += scoreRow("Driver speed", "fastest swing, mph", speeds.map(function (x) { return Number(x.mph); }), false, null, String);
     if (rounds.length) html += scoreRow("Selection Game", "9 holes, to par", rounds.map(function (r) { return r.score_to_par; }), true, null, toPar);
 
-    var failed = d.sessions.failed || d.striking.failed || d.rounds.failed;
+    var failed = d.sessions.failed || d.striking.failed || d.rounds.failed || d.speeds.failed;
     if (!html) {
       return '<section class="sc-scores"><h2>Your scores</h2><p>' + (failed ? "We can’t load your scores right now. Try reloading the page."
         : 'Nothing yet. Save a practice, take the <a href="#ball-striking">Ball Striking Challenge</a> or play the <a href="../selection-game.html">Selection Game</a>, and your score shows up here.') + "</p></section>";

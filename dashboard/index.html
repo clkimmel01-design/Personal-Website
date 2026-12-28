@@ -17,6 +17,7 @@
   <link rel="stylesheet" href="css/practice.css">
   <link rel="stylesheet" href="css/scorecard.css">
   <link rel="stylesheet" href="css/plans.css">
+  <link rel="stylesheet" href="css/speed.css">
 </head>
 <body class="portal-app">
 
@@ -56,6 +57,7 @@
         <a class="dash-cat" href="#ball-striking">Tracking</a>
         <div class="dash-group-links" role="group" aria-label="Tracking">
           <a href="#ball-striking" data-tab="ball-striking">Ball Striking Challenge</a>
+          <a href="#speed" data-tab="speed">Driver Speed</a>
           <a href="#stats" data-tab="stats">Stats</a>
           <!-- Strokes Gained hidden for now (Caleb, 2026-12-23). Un-hide here and add it to dashboard.js tabs. -->
           <a href="#strokes" data-tab="strokes" hidden>Strokes Gained</a>
@@ -125,6 +127,11 @@
       <!-- Tracking: Ball Striking Challenge -->
       <section class="dash-panel" data-panel="ball-striking" hidden>
         <div id="bs-body"><p class="auth-small">Loading scores…</p></div>
+      </section>
+
+      <!-- Tracking: Driver Speed (js/speed.js) -->
+      <section class="dash-panel" data-panel="speed" hidden>
+        <div id="sp-body"><p class="auth-small">Loading speeds…</p></div>
       </section>
 
       <!-- Tracking: Stats -->
@@ -266,5 +273,6 @@
   <script src="js/practice.js"></script>
   <script src="js/home.js"></script>
   <script src="js/plans.js"></script>
+  <script src="js/speed.js"></script>
 </body>
 </html>

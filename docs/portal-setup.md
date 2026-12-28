@@ -74,6 +74,15 @@ Until it is run, the Plans page says it couldn't load. Nothing else is affected.
 To write a plan: Dashboard > Plans, choose the golfer, press Write a plan.
 Only you, that student and a linked parent can read it.
 
+## Add Driver Speed
+Do this once, before the Driver Speed page goes live. It needs step 2 done first.
+1. In Supabase, open SQL Editor and click New query.
+2. Open `supabase/speed-sessions.sql`, copy all of it, and paste it in.
+3. Press Run. It should say "Success. No rows returned".
+
+It only adds one table and its privacy rules. Running it twice is safe.
+Until it is run, the Driver Speed page says it couldn't load. Nothing else is affected.
+
 ## Adding a student
 Dashboard > Students > Add a student. Pick "New student" or an existing
 student (to add a parent or second login), choose who will log in, enter the
