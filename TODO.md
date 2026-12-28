@@ -22,7 +22,7 @@
 
 ## Next
 - Practice: run supabase/practice-sessions.sql in Supabase before it goes live (docs/portal-setup.md, "Add the Practice feature")
-- Caleb: set the real numbers in LEVEL_SETTINGS (marked COACH TO SET) and read the drill wording in dashboard/js/practice-engine.js
+- Caleb: set the real numbers in LEVEL_SETTINGS and WEEKLY_PLAN (marked COACH TO SET) and read the drill wording in dashboard/js/practice-engine.js
 - Practice Phase 2, after Caleb reviews Phase 1: progress charts, personal bests, goal mix, coach note, coach table of golfers
 - Run supabase/ball-striking.sql in Supabase before the Ball Striking Challenge goes live
 - After March 14, 2027: take down the 2027 sign-up promo (Home bar and band, tour.html #play)

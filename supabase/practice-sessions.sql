@@ -18,6 +18,15 @@ create table if not exists public.practice_profiles (
   -- Empty only when the coach writes a note before the golfer has filled in the form.
   level text check (level in ('beginner', 'intermediate', 'advanced')),
   typical_score text check (char_length(typical_score) <= 40),
+  -- Hours a week they plan to practice. 6 means "6 or more".
+  weekly_hours int check (weekly_hours between 1 and 6),
+  -- Every place they can practice. Each session then uses one of them.
+  places text[] not null default '{}' check (
+    cardinality(places) <= 5 and places <@ array['trackman', 'range', 'short_game', 'putting_green', 'home']),
+  -- Up to 3 picks from the list on the form (IMPROVE in dashboard/js/practice.js).
+  improve_on text[] not null default '{}' check (
+    cardinality(improve_on) <= 3 and improve_on <@ array['solid', 'farther', 'straighter', 'fairways', 'greens',
+      'chipping', 'bunkers', 'putting', 'decisions', 'pressure']),
   long_term_goal text check (char_length(long_term_goal) <= 300),
   coach_note text check (char_length(coach_note) <= 500),
   updated_at timestamptz not null default now()
@@ -143,8 +152,8 @@ create policy practice_sessions_coach_delete on public.practice_sessions
 -- ---------------------------------------------------------------------------
 revoke all on public.practice_profiles, public.practice_sessions from anon, authenticated;
 grant select, delete on public.practice_profiles, public.practice_sessions to authenticated;
-grant insert (student_id, level, typical_score, long_term_goal, coach_note),
-      update (student_id, level, typical_score, long_term_goal, coach_note)
+grant insert (student_id, level, typical_score, weekly_hours, places, improve_on, long_term_goal, coach_note),
+      update (student_id, level, typical_score, weekly_hours, places, improve_on, long_term_goal, coach_note)
   on public.practice_profiles to authenticated;
 grant insert (id, student_id, practiced_on, goal, part, minutes, place, used_trackman, level,
               session, test_key, test_result, test_score, feel, note),

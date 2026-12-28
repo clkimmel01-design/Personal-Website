@@ -47,6 +47,13 @@
       if (!s.error) ["practice", "test"].forEach(function (t) { same(s.blocks.filter(function (b) { return b.type === t; }).length, 1, t + " " + JSON.stringify(i)); });
     });
   });
+  test("Weekly hours: the sessions add up to the hours chosen", function () {
+    E.WEEKLY_PLAN.forEach(function (w) {
+      same(w.sessions * w.minutes, w.hours * 60, w.name);
+      ok(E.MINUTES.indexOf(w.minutes) !== -1, w.name);
+    });
+    same(E.weekPlan("3").sessions, 3); same(E.weekPlan(""), null);
+  });
   test("30 minutes has no technique block", function () { same(minutesOf(build({ minutes: 30 }), "technique"), 0); });
   test("Scoring never has a technique block", function () {
     everyInput(function (i) { if (i.goal === "scoring") { var s = E.buildSession(i); if (!s.error) same(minutesOf(s, "technique"), 0); } });
@@ -105,6 +112,13 @@
     same(build({ goal: "scoring", part: "course", place: "trackman", minutes: 30 }).test.key, "course_game");
   });
   test("Places that don't fit give a friendly message", function () { ok(/doesn't work there/.test(build({ goal: "short_game", part: "bunkers", place: "home" }).error)); });
+  test("With several places, one is used, and the test stays the same so scores compare", function () {
+    function at(part, goal, places, turn, tm) { return E.pickPlace({ goal: goal, part: part, minutes: 60, level: "beginner", trackman: tm || false, turn: turn }, places); }
+    same([0, 1, 2].map(function (t) { return at("putting", "short_game", ["putting_green", "home"], t); }), ["putting_green", "home", "putting_green"]);
+    same([0, 1].map(function (t) { return at("contact", "ball_striking", ["home", "trackman"], t); }), ["trackman", "trackman"]);
+    same(at("speed", "distance", ["range", "trackman"], 0), "trackman");
+    same(at("speed", "distance", ["range"], 0), ""); same(at("bunkers", "short_game", ["home"], 0), ""); same(at("putting", "short_game", [], 0), "");
+  });
   test("Missing choices are named", function () { ok(E.buildSession({}).error); ok(/how long/.test(build({ minutes: 20 }).error)); });
   test("The same choices give the same session, and the next turn changes the drills", function () {
     same(build({ turn: 1 }), build({ turn: 1 }));

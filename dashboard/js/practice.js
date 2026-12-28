@@ -68,7 +68,7 @@
     var r;
     try {
       r = await Promise.all([
-        sb.from("practice_profiles").select("level, typical_score, long_term_goal").eq("student_id", sid).maybeSingle(),
+        sb.from("practice_profiles").select("level, typical_score, weekly_hours, places, improve_on, long_term_goal").eq("student_id", sid).maybeSingle(),
         sb.from("practice_sessions").select("id, created_at, practiced_on, goal, part, minutes, place, used_trackman, level, session, test_key, test_result, test_score, feel, note")
           .eq("student_id", sid).order("practiced_on", { ascending: false }).order("created_at", { ascending: false }).limit(300)
       ]);
@@ -104,7 +104,7 @@
   }
   function chips(name, list, now) {
     return '<div class="pr-chips" role="group" aria-label="' + esc(name) + '">' + list.map(function (x) {
-      return '<button type="button" class="ln-chip" data-pick="' + esc(name) + '" data-value="' + esc(x.id) + '" aria-pressed="' + (String(x.id) === String(now)) + '"' + (x.off ? " disabled" : "") + "><b>" + esc(x.name) + "</b>" +
+      return '<button type="button" class="ln-chip" data-pick="' + esc(name) + '" data-value="' + esc(x.id) + '" aria-pressed="' + Boolean(x.on || String(x.id) === String(now)) + '"' + (x.off ? " disabled" : "") + "><b>" + esc(x.name) + "</b>" +
         (x.about ? "<small>" + esc(x.about) + "</small>" : "") + "</button>";
     }).join("") + "</div>";
   }
@@ -117,7 +117,7 @@
   function wirePicker() {
     var pick = $("#pr-student");
     if (pick) pick.addEventListener("change", async function () {
-      coachPick = pick.value; flash = "";
+      coachPick = pick.value; flash = ""; choice = null;
       if (await load()) { route(); var again = $("#pr-student"); if (again) again.focus(); }
     });
   }
@@ -129,11 +129,21 @@
   // ---------- About your golf (first visit, and later from "Edit") ----------
   var SCORES = ["I don't keep score yet", "Under 80", "80 to 89", "90 to 99", "100 to 109", "110 or more", "I only play 9 holes"];
 
+  // Ids are saved, so if you add one, add it to supabase/practice-sessions.sql too. Names can change freely.
+  var IMPROVE = [
+    { id: "solid", name: "Hit it more solid" }, { id: "farther", name: "Hit it farther" },
+    { id: "straighter", name: "Fix my slice or hook" }, { id: "fairways", name: "Hit more fairways" },
+    { id: "greens", name: "Hit more greens" }, { id: "chipping", name: "Chip it closer" },
+    { id: "bunkers", name: "Get out of bunkers" }, { id: "putting", name: "Make more putts" },
+    { id: "decisions", name: "Make smarter choices" }, { id: "pressure", name: "Stay calm under pressure" }
+  ];
+  var MOST = 3;
+
   function profileForm() {
-    var first = !(profile && profile.level), p = profile || {}, lv = p.level || "";
+    var first = !(profile && profile.level), p = profile || {}, lv = p.level || "", picks = (p.improve_on || []).slice();
     var scores = p.typical_score && SCORES.indexOf(p.typical_score) === -1 ? SCORES.concat(p.typical_score) : SCORES;
     body.innerHTML = (first ? picker() : '<a class="ln-back" href="#practice">Back</a>') +
-      head(first ? "Let's set up your practice" : "About your golf", first ? "Three quick questions. Then you can build your first session." : "") +
+      head(first ? "Let's set up your practice" : "About your golf", first ? "A few quick questions. Then you can build your first session." : "") +
       '<form id="pr-profile" novalidate>' +
       step(1, "What's your level?", chips("level", [
         { id: "beginner", name: "Beginner", about: "New, or still learning the basics" },
@@ -141,7 +151,8 @@
         { id: "advanced", name: "Advanced", about: "You play often and score well" }], lv)) +
       step(2, "What do you usually shoot for 18 holes?", '<select id="pr-score" class="pr-input" aria-label="Usual score"><option value="">Choose one (optional)</option>' +
         scores.map(function (x) { return "<option" + (x === p.typical_score ? " selected" : "") + ">" + esc(x) + "</option>"; }).join("") + "</select>") +
-      step(3, "What's your big goal in golf?", '<textarea id="pr-goal" class="pr-input" rows="3" maxlength="300" aria-label="Big goal" placeholder="Optional. For example: break 90 this summer.">' + esc(p.long_term_goal) + "</textarea>") +
+      step(3, "What do you want to improve?", '<p class="auth-small">Pick up to ' + MOST + ".</p>" + chips("improve", IMPROVE, "")) +
+      step(4, "Something else, or a big goal?", '<textarea id="pr-goal" class="pr-input" rows="3" maxlength="300" aria-label="Something else, or a big goal" placeholder="Optional. For example: break 90 this summer.">' + esc(p.long_term_goal) + "</textarea>") +
       '<button type="submit" class="btn" id="pr-save-profile">' + (first ? "Save and build a session" : "Save") + '</button><p class="portal-msg" id="pr-msg" role="status" aria-live="polite" hidden></p></form>';
     wirePicker();
     on('[data-pick="level"]', function (b) {
@@ -149,12 +160,25 @@
       P.say($("#pr-msg"), "");
       all('[data-pick="level"]').forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
     });
+    function paintPicks() {
+      all('[data-pick="improve"]').forEach(function (x) {
+        var picked = picks.indexOf(x.dataset.value) !== -1;
+        x.setAttribute("aria-pressed", String(picked));
+        x.disabled = !picked && picks.length >= MOST;
+      });
+    }
+    paintPicks();
+    on('[data-pick="improve"]', function (b) {
+      var i = picks.indexOf(b.dataset.value);
+      if (i === -1) picks.push(b.dataset.value); else picks.splice(i, 1);
+      paintPicks();
+    });
     $("#pr-profile").addEventListener("submit", async function (e) {
       e.preventDefault();
       if (!lv) { P.say($("#pr-msg"), "Choose your level first.", "error"); return; }
-      var next = { level: lv, typical_score: $("#pr-score").value || null, long_term_goal: $("#pr-goal").value.trim().slice(0, 300) || null };
+      var next = { level: lv, typical_score: $("#pr-score").value || null, improve_on: picks, long_term_goal: $("#pr-goal").value.trim().slice(0, 300) || null };
       var sid = currentId();
-      if (sid === TRY.id) tryProfile = next;
+      if (sid === TRY.id) tryProfile = Object.assign({}, tryProfile, next);
       else {
         var btn = $("#pr-save-profile"), error;
         P.busy(btn, true, "Saving…");
@@ -164,7 +188,7 @@
         if (error) { P.say($("#pr-msg"), "Couldn’t save. Check your connection and try again.", "error"); return; }
         if (sid !== currentId()) return;   // another student was picked while saving
       }
-      profile = next;
+      profile = Object.assign({}, profile, next);
       go(first && !draft ? "new" : "");
     });
   }
@@ -180,7 +204,7 @@
     } else {
       html += '<p><a class="btn" href="#practice/new">Build a session</a></p>';
     }
-    html += '<h2 class="dash-sub">Your sessions</h2>';
+    html += thisWeek() + '<h2 class="dash-sub">Your sessions</h2>';
     if (!rows.length) {
       html += '<div class="dash-empty"><p>' + (currentId() === TRY.id ? "Sessions you try out here aren’t saved. Pick a student above to see theirs." : "<strong>No sessions yet.</strong> Your first one will show up here after you save it.") + "</p></div>";
     } else {
@@ -200,6 +224,19 @@
       draft = null; keep(); home(); focusTop();
     });
     on("[data-repeat]", function (b) { repeat(rows.find(function (r) { return r.id === b.dataset.repeat; })); });
+  }
+
+  // Minutes saved since Monday, next to the hours they said they'd practice.
+  function thisWeek() {
+    var w = E.weekPlan(profile.weekly_hours);
+    if (!w || currentId() === TRY.id) return "";
+    var d = new Date(); d.setDate(d.getDate() - (d.getDay() + 6) % 7);
+    var monday = d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
+    var min = rows.filter(function (r) { return r.practiced_on >= monday; }).reduce(function (n, r) { return n + r.minutes; }, 0);
+    var h = Math.floor(min / 60), m = min % 60;
+    var text = (h ? h + (h === 1 ? " hour" : " hours") : "") + (h && m ? " " : "") + (m || !h ? m + " min" : "");
+    return '<div class="pr-week"><p>This week: <b>' + text + "</b> of " + w.hours + (w.hours === 1 ? " hour" : w.hours === 6 ? "+ hours" : " hours") + "</p>" +
+      '<svg viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect width="100" height="6" fill="#dfe3de"/><rect width="' + Math.min(100, min / (w.hours * 60) * 100) + '" height="6" fill="#1A3E24"/></svg></div>';
   }
 
   function savedTest(row) { return row.test_key ? E.testByKey(row.test_key, row.level) : null; }
@@ -223,47 +260,69 @@
   function build() {
     if (draft) { go("session"); return; }
     if (!choice) {
-      var last = rows[0];   // same time and place as last time saves a few taps
-      choice = { goal: "", part: "", minutes: last ? last.minutes : "", place: last ? last.place : "", trackman: last ? last.used_trackman : null };
+      var last = rows[0];   // same hours and places as last time saves a few taps
+      choice = { goal: "", part: "", hours: profile.weekly_hours || "", places: (profile.places || []).slice(), trackman: last ? last.used_trackman : null };
     }
-    var c = choice, goal = E.goalOf(c.goal);
+    var c = choice, goal = E.goalOf(c.goal), week = E.weekPlan(c.hours);
     var places = c.part ? E.placesFor(c.goal, c.part) : E.PLACES.map(function (p) { return p.id; });
-    if (c.place && places.indexOf(c.place) === -1) { c.place = ""; }
-    var bay = c.place === "trackman", tm = bay ? true : c.trackman;
+    var picked = c.places.filter(function (id) { return places.indexOf(id) !== -1; });   // picks that work for this part
+    var bay = picked.indexOf("trackman") !== -1, onlyBay = bay && picked.length === 1, tm = onlyBay ? true : c.trackman;
+    var stuck = c.goal === "distance" && tm === false && !bay;
 
     body.innerHTML = '<a class="ln-back" href="#practice">Back</a>' + head("Build a session") +
       step(1, "What do you want to get better at?", chips("goal", E.GOALS.map(function (g) {
         return { id: g.id, name: g.name, about: g.parts.map(function (p) { return p.name; }).join(", ") };
       }), c.goal)) +
       (goal ? step(2, "Which part?", chips("part", goal.parts, c.part)) : step(2, "Which part?", '<p class="auth-small">Choose a goal first.</p>')) +
-      step(3, "How long do you have?", chips("minutes", E.MINUTES.map(function (m) { return { id: m, name: m + " min" }; }), c.minutes)) +
-      step(4, "Where will you practice?", chips("place", E.PLACES.map(function (p) { return { id: p.id, name: p.name, off: places.indexOf(p.id) === -1 }; }), c.place) +
+      step(3, "How many hours a week will you dedicate to practicing?", chips("hours", E.WEEKLY_PLAN.map(function (w) { return { id: w.hours, name: w.name }; }), c.hours) +
+        (week ? '<p class="auth-small pr-hint">That’s about ' + week.sessions + " sessions a week, " + week.minutes + " minutes each.</p>" : "")) +
+      step(4, "Where can you practice?", '<p class="auth-small">Pick all that work for you.</p>' + chips("place", E.PLACES.map(function (p) {
+        return { id: p.id, name: p.name, off: places.indexOf(p.id) === -1, on: picked.indexOf(p.id) !== -1 };
+      }), "") +
         (places.length < E.PLACES.length ? '<p class="auth-small pr-hint">Grayed-out places don’t work for ' + esc(E.partOf(c.goal, c.part).name.toLowerCase()) + ".</p>" : "")) +
-      step(5, "Do you have TrackMan or a launch monitor?", chips("trackman", [{ id: "yes", name: "Yes" }, { id: "no", name: "No", off: bay }], tm === null ? "" : tm ? "yes" : "no") +
-        '<p class="auth-small pr-hint">' + (bay ? "A TrackMan bay has one." : "It’s a device that shows how far and how fast you hit it.") + "</p>") +
+      step(5, "Do you have TrackMan or a launch monitor?", chips("trackman", [{ id: "yes", name: "Yes" }, { id: "no", name: "No", off: onlyBay }], tm === null ? "" : tm ? "yes" : "no") +
+        '<p class="auth-small pr-hint">' + (onlyBay ? "A TrackMan bay has one." : "It’s a device that shows how far and how fast you hit it.") + "</p>") +
       '<div class="portal-msg is-info" id="pr-swap" role="status" hidden><p>' + esc("Distance practice needs TrackMan or a launch monitor, so you can see your numbers. Try Ball striking instead.") + '</p><button type="button" class="btn btn-sm" id="pr-to-striking">Switch to Ball striking</button></div>' +
       '<button type="button" class="btn" id="pr-build">Build my session</button><p class="portal-msg" id="pr-msg" role="status" aria-live="polite" hidden></p>';
 
-    P.show($("#pr-swap"), c.goal === "distance" && tm === false);
-    P.show($("#pr-build"), !(c.goal === "distance" && tm === false));
+    P.show($("#pr-swap"), stuck);
+    P.show($("#pr-build"), !stuck);
     on("[data-pick]", function (b) {
       var name = b.dataset.pick, v = b.dataset.value, y = window.scrollY;
       if (name === "goal" && v !== c.goal) c.part = "";
-      c[name] = name === "minutes" ? Number(v) : name === "trackman" ? v === "yes" : v;
+      if (name === "place") c.places = c.places.indexOf(v) === -1 ? c.places.concat(v) : c.places.filter(function (x) { return x !== v; });
+      else c[name] = name === "hours" ? Number(v) : name === "trackman" ? v === "yes" : v;
       build();
       window.scrollTo(0, y);
       var again = $('[data-pick="' + name + '"][data-value="' + v + '"]');
       if (again) again.focus({ preventScroll: true });
     });
     on("#pr-to-striking", function () { c.goal = "ball_striking"; c.part = ""; build(); focusTop(); });
-    on("#pr-build", function () {
-      var input = { goal: c.goal, part: c.part, minutes: c.minutes, place: c.place, trackman: tm === true, level: profile.level };
+    on("#pr-build", async function (btn) {
+      if (c.goal && c.part && !week) { P.say($("#pr-msg"), "Choose how many hours a week you'll practice.", "error"); return; }
+      var input = { goal: c.goal, part: c.part, minutes: week && week.minutes, place: picked[0], trackman: tm === true, level: profile.level };
+      input.turn = rows.filter(function (r) { return r.goal === c.goal && r.part === c.part; }).length;
+      input.place = E.pickPlace(input, picked) || picked[0];   // one place for this session
       var msg = E.problem(Object.assign({}, input, { trackman: true })) || (tm === null ? "Choose yes or no for TrackMan." : "") || E.problem(input);
       if (msg) { P.say($("#pr-msg"), msg, "error"); return; }
-      input.turn = rows.filter(function (r) { return r.goal === c.goal && r.part === c.part; }).length;
+      await remember({ weekly_hours: week.hours, places: c.places }, btn);
       choice = null;
       start(input, E.buildSession(input));
     });
+  }
+
+  // Remembers the weekly hours and the places. If it can't save, the session still starts and we ask again next time.
+  async function remember(next, btn) {
+    if (profile.weekly_hours === next.weekly_hours && (profile.places || []).join() === next.places.join()) return;
+    var sid = currentId(), mine = profile;
+    if (sid !== TRY.id) {
+      P.busy(btn, true, "Building…");
+      try { if ((await sb.from("practice_profiles").update(next).eq("student_id", sid)).error) return; }
+      catch (e) { return; }
+      finally { P.busy(btn, false); }
+    }
+    Object.assign(mine, next);
+    if (sid === TRY.id) tryProfile = mine;
   }
 
   // ---------- The session: one game to play, one test to save, then feel and a note ----------
@@ -298,7 +357,7 @@
       return '<li class="pr-card is-' + esc(b.type) + '"><div class="pr-top"><span>' + (++n) + ". " + label + "</span><b>" + esc(minutes) + " min</b></div><h2>" + esc(b.title) + "</h2>" + inner + "</li>";
     }
     body.innerHTML = '<a class="ln-back" href="#practice">Finish later</a>' +
-      '<p class="ln-step">' + (showName() ? esc(st.first_name) + ". " : "") + esc(goalName(d.input)) + ", " + esc(named(E.PLACES, d.input.place)) + "</p>" +
+      '<p class="ln-step">' + (showName() ? esc(st.first_name) + ". " : "") + esc(goalName(d.input)) + ". Where: <b>" + esc(named(E.PLACES, d.input.place)) + "</b></p>" +
       head(partName(d.input) + ", " + d.input.minutes + " minutes") +
       '<form id="pr-session" novalidate>' + (warm ? '<p class="pr-warm"><b>Warm up first, ' + esc(warm.minutes) + " min.</b> " + esc(warm.howTo) + "</p>" : "") +
       '<ol class="pr-cards">' + games.map(function (b, i) {

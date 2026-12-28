@@ -42,6 +42,17 @@
     }
   };
 
+  // How weekly practice hours turn into sessions: how many a week, and how long each one is.
+  // COACH TO SET: this split is a PLACEHOLDER. minutes must be 30, 45, 60 or 90.
+  var WEEKLY_PLAN = [
+    { hours: 1, name: "1 hour", sessions: 2, minutes: 30 },
+    { hours: 2, name: "2 hours", sessions: 2, minutes: 60 },
+    { hours: 3, name: "3 hours", sessions: 3, minutes: 60 },
+    { hours: 4, name: "4 hours", sessions: 4, minutes: 60 },
+    { hours: 5, name: "5 hours", sessions: 5, minutes: 60 },
+    { hours: 6, name: "6 or more", sessions: 4, minutes: 90 }
+  ];
+
   // Minutes per block. For 30 minutes there is no technique block.
   // When a session has no technique block, those minutes go to practice.
   var BLOCK_MINUTES = {
@@ -334,6 +345,7 @@
   // ---------- Helpers ----------
   function byId(list, id) { return list.filter(function (x) { return x.id === id; })[0] || null; }
   function has(list, x) { return list.indexOf(x) !== -1; }
+  function weekPlan(hours) { return WEEKLY_PLAN.filter(function (w) { return w.hours === Number(hours); })[0] || null; }
   function goalOf(id) { return byId(GOALS, id); }
   function partOf(goal, part) { var g = goalOf(goal); return g && byId(g.parts, part); }
   function usesTrackman(input) { return input.place === BAY || input.trackman === true; }   // a TrackMan bay always has one
@@ -399,6 +411,18 @@
     return TESTS[input.part].filter(function (t) {
       return has(t.needs, input.place) && (!t.trackman || usesTrackman(input)) && timesFor(input, technique, t);
     })[0] || null;
+  }
+  // Which of the golfer's places to use for this session, or "" if none works.
+  // It stays with places that give the same (first choice) test, so the scores keep comparing,
+  // and takes turns between those.
+  function pickPlace(input, places) {
+    var fits = places.map(function (place) {
+      var at = Object.assign({}, input, { place: place });
+      return problem(at) ? null : { place: place, rank: TESTS[input.part].indexOf(pickTest(at)) };
+    }).filter(Boolean);
+    var best = Math.min.apply(null, fits.map(function (f) { return f.rank; }));
+    fits = fits.filter(function (f) { return f.rank === best; });
+    return fits.length ? fits[Math.floor(input.turn || 0) % fits.length].place : "";
   }
   function wantsTechnique(input) {
     return input.goal !== "scoring" && BLOCK_MINUTES[input.minutes].technique > 0 && fitting(input.goal, input.part, "technique", input).length > 0;
@@ -467,9 +491,9 @@
   }
 
   var api = {
-    LIBRARY: LIBRARY, TESTS: TESTS, LEVEL_SETTINGS: LEVEL_SETTINGS, BLOCK_MINUTES: BLOCK_MINUTES,
+    LIBRARY: LIBRARY, TESTS: TESTS, LEVEL_SETTINGS: LEVEL_SETTINGS, BLOCK_MINUTES: BLOCK_MINUTES, WEEKLY_PLAN: WEEKLY_PLAN, weekPlan: weekPlan,
     GOALS: GOALS, PLACES: PLACES, LEVELS: LEVELS, MINUTES: MINUTES,
-    goalOf: goalOf, partOf: partOf, usesTrackman: usesTrackman, placesFor: placesFor, problem: problem,
+    goalOf: goalOf, partOf: partOf, usesTrackman: usesTrackman, placesFor: placesFor, pickPlace: pickPlace, problem: problem,
     buildSession: buildSession, testByKey: testByKey, readResult: readResult, scoreText: scoreText
   };
   root.PracticeEngine = api;
