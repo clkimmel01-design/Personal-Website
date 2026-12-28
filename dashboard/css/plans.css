@@ -1,0 +1,47 @@
+/* Student dashboard: Lesson plans (sits on top of scorecard.css). Caleb's own words are in the serif font. */
+#plans-body .dash-lead { margin-bottom: 20px; }
+.pl-new { margin: 0 0 28px; }
+.pl-back { margin: 0 0 8px; }
+.pl-back a { display: inline-block; padding: 10px 0; font-weight: 500; }
+
+.pl-list { list-style: none; margin: 0; padding: 0; max-width: 44em; border-top: 1.5px solid var(--green); }
+.pl-list a { display: flex; align-items: baseline; justify-content: space-between; gap: 4px 24px; padding: 17px 0; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; }
+.pl-list strong { font-size: 19px; font-weight: 600; line-height: 1.25; overflow-wrap: anywhere; }
+.pl-list a:hover strong { text-decoration: underline; }
+.pl-list span { flex: none; color: var(--muted); font-size: 15px; font-variant-numeric: tabular-nums; }
+
+.pl-plan { max-width: 40em; }
+.portal-app .pl-plan h1 { margin: 0; overflow-wrap: anywhere; }
+.pl-when { margin: 8px 0 0; color: var(--muted); }
+.pl-text { margin-top: 20px; padding-top: 22px; border-top: 1.5px solid var(--green); font: 400 20px/1.5 "Source Serif 4", Georgia, serif; overflow-wrap: anywhere; }
+.pl-text > :first-child { margin-top: 0; }
+.pl-text p { margin: 0 0 16px; }
+.portal-app .pl-text h2 { margin: 30px 0 8px; font-family: Archivo, system-ui, sans-serif; color: var(--green); }
+.pl-text ul, .pl-text ol { margin: 0 0 18px; padding-left: 1.3em; }
+.pl-text li { margin: 0 0 8px; padding-left: .2em; }
+.pl-text li::marker { color: var(--green); }
+.pl-tools { margin-top: 28px; }
+
+.pl-form { max-width: 44em; }
+.pl-form label { display: block; margin: 20px 0 6px; font-weight: 600; }
+.pl-form .pr-input { max-width: none; }
+.pl-form input[type=date] { max-width: 220px; }
+.pl-form textarea { line-height: 1.5; resize: vertical; }
+.pl-form .bs-row { margin-top: 18px; }
+.pl-hint { margin: 0 0 8px; color: var(--muted); font-size: 15px; }
+.pl-look { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--line); }
+
+/* Home: link to the newest plan */
+.sc-plan { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 4px 24px; margin: 0 0 36px; padding: 14px 0; border-block: 1px solid var(--line); }
+.sc-plan p { margin: 0; font-size: 17px; overflow-wrap: anywhere; }
+.sc-plan small { display: block; font-size: 15px; color: var(--muted); }
+.sc-plan a { font-weight: 600; padding: 8px 0; }
+
+@media (max-width: 800px) {
+  .pl-text { font-size: 18px; }
+  .pl-list a { display: grid; }
+  .sc-plan { margin-bottom: 26px; }
+}
+@media (max-width: 480px) {
+  .portal-app .dash-nav > a, .portal-app .dash-nav .dash-cat { font-size: 14px; }
+}

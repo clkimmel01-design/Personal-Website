@@ -63,10 +63,12 @@
         .eq("student_id", sid).order("played_on", { ascending: false }).order("taken_at", { ascending: false }).limit(300)),
       get(sb.from("game_rounds").select("played_at, score_to_par, holes_played")
         .eq("student_id", sid).order("played_at", { ascending: false }).limit(300)),
-      get(sb.from("learning_progress").select("lesson").eq("student_id", sid).eq("module", M.id))
+      get(sb.from("learning_progress").select("lesson").eq("student_id", sid).eq("module", M.id)),
+      get(sb.from("lesson_plans").select("id, title, lesson_on").eq("student_id", sid)
+        .order("lesson_on", { ascending: false }).order("created_at", { ascending: false }).limit(1))
     ]);
     if (no !== loadNo) return;   // a newer request has started
-    show(sid, { profile: r[0], sessions: r[1], striking: r[2], rounds: r[3], lessons: r[4] });
+    show(sid, { profile: r[0], sessions: r[1], striking: r[2], rounds: r[3], lessons: r[4], plans: r[5] });
   }
 
   // ---------- Caleb's note ----------
@@ -96,6 +98,12 @@
       if (r.failed) { P.say($("#note-msg"), "Couldn’t save the note. Check your connection and try again.", "error"); return; }
       if (sid === currentId()) await load();
     });
+  }
+
+  // ---------- The newest lesson plan (js/plans.js). Left out when there is none. ----------
+  function planHtml(plans) {
+    var p = (plans.data || [])[0];
+    return p ? '<section class="sc-plan"><p>' + esc(p.title) + "<small>Lesson plan, " + shortDay(p.lesson_on + "T12:00:00") + '</small></p><a href="#plans/' + esc(p.id) + '">Open plan</a></section>' : "";
   }
 
   // ---------- Next practice ----------
@@ -195,7 +203,7 @@
     }).join("") + "</select></div>";
   }
   function show(sid, d) {
-    body.innerHTML = picker() + noteHtml(d.profile) + nextHtml(sid, d.sessions) + scoresHtml(d) + '<div class="sc-two">' + processHtml(d) +
+    body.innerHTML = picker() + noteHtml(d.profile) + nextHtml(sid, d.sessions) + planHtml(d.plans) + scoresHtml(d) + '<div class="sc-two">' + processHtml(d) +
       (isCoach ? "" : '<section class="sc-book"><h2>Next lesson with Caleb</h2><p>Pick a time at GolfTRK Overland Park.</p><p><a class="sc-link" href="' + esc(document.getElementById("book-link").href) + '" target="_blank" rel="noopener">Book a lesson</a></p></section>') + "</div>";
     wireNote(sid);
     var pick = $("#home-student");
