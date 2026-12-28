@@ -1,6 +1,8 @@
 // Student dashboard: Practice. Builds one session at a time and saves the test score.
 // Addresses: #practice (history), /profile (about your golf), /new (build), /next (repeat the last one), /session (the session in progress).
-// Students and parents use it for the chosen student. The coach picks a student, or tries it without saving.
+// Students and parents use it for the chosen student.
+// The coach lands on every golfer's saved sessions, newest first. #practice/see/<id> opens one to read,
+// #practice/golfer/<id> shows one golfer. The coach can also record a session, or try the builder without saving.
 // Drills, tests and level settings are in practice-engine.js.
 (async function () {
   "use strict";
@@ -50,9 +52,11 @@
   var students = res[1].data || [];
   var sel = document.getElementById("student-select");
   var TRY = { id: "try", first_name: "Try it out" };   // coach only: nothing is saved
-  var coachPick = TRY.id;
+  var coachPick = "";                                  // coach only: "" = all golfers
   var tryProfile = null;
-  var profile = null, rows = [], failed = false, loadNo = 0, flash = "";
+  var profile = null, rows = [], speeds = [], failed = false, noSpeeds = false, loadNo = 0, flash = "", lastSeen = "";
+  var COACH_ROWS = 100;      // newest entries on the coach's list of all golfers
+  var COLS = "id, student_id, created_at, practiced_on, goal, part, minutes, place, used_trackman, level, session, test_key, test_result, test_score, habits, note";
 
   function currentId() {
     if (isCoach) return coachPick;
@@ -63,13 +67,14 @@
 
   async function load() {
     var no = ++loadNo, sid = currentId();
-    failed = false;
+    failed = noSpeeds = false; speeds = [];
+    if (isCoach && sid !== TRY.id) return loadCoach(no, sid);
     if (!sid || sid === TRY.id) { profile = sid ? tryProfile : null; rows = []; return true; }
     var r;
     try {
       r = await Promise.all([
         sb.from("practice_profiles").select("level, typical_score, weekly_hours, places, improve_on, long_term_goal").eq("student_id", sid).maybeSingle(),
-        sb.from("practice_sessions").select("id, created_at, practiced_on, goal, part, minutes, place, used_trackman, level, session, test_key, test_result, test_score, habits, note")
+        sb.from("practice_sessions").select(COLS)
           .eq("student_id", sid).order("practiced_on", { ascending: false }).order("created_at", { ascending: false }).limit(300)
       ]);
     } catch (e) { r = [{ error: e }, { error: e }]; }
@@ -77,6 +82,28 @@
     failed = Boolean(r[0].error || r[1].error);
     profile = r[0].data || null;
     rows = r[1].data || [];
+    return true;
+  }
+
+  // The coach's list: saved sessions and driver speeds, for one golfer or for all of them.
+  async function loadCoach(no, sid) {
+    function newest(table, cols, stamp) {
+      var q = sb.from(table).select(cols);
+      if (sid) q = q.eq("student_id", sid);
+      return q.order("practiced_on", { ascending: false }).order(stamp, { ascending: false }).limit(sid ? 300 : COACH_ROWS);
+    }
+    async function get(query) { try { return await query; } catch (e) { return { error: e }; } }
+    var r = await Promise.all([
+      get(newest("practice_sessions", COLS, "created_at")),
+      get(newest("speed_sessions", "student_id, practiced_on, saved_at, kind, mph", "saved_at")),
+      sid ? get(sb.from("practice_profiles").select("level, typical_score, weekly_hours, places, improve_on, long_term_goal").eq("student_id", sid).maybeSingle()) : { data: null }
+    ]);
+    if (no !== loadNo) return false;
+    failed = Boolean(r[0].error || r[2].error || res[1].error);
+    noSpeeds = Boolean(r[1].error);   // the sessions still show when only the speeds can't load
+    rows = r[0].data || [];
+    speeds = r[1].data || [];
+    profile = r[2].data || null;
     return true;
   }
 
@@ -111,13 +138,14 @@
   function step(n, title, inner) { return '<fieldset class="bs-set"><legend>' + (n ? n + ". " : "") + esc(title) + "</legend>" + inner + "</fieldset>"; }
   function picker() {
     if (!isCoach) return "";
-    return '<div class="student-pick"><label for="pr-student">Viewing</label><select id="pr-student"><option value="try">Try it out (not saved)</option>' +
-      students.map(function (x) { return '<option value="' + esc(x.id) + '"' + (x.id === coachPick ? " selected" : "") + ">" + esc(fullName(x)) + "</option>"; }).join("") + "</select></div>";
+    return '<div class="student-pick"><label for="pr-student">Golfer</label><select id="pr-student"><option value="">All golfers</option>' +
+      students.concat({ id: TRY.id, first_name: "Try it out (not saved)" }).map(function (x) { return '<option value="' + esc(x.id) + '"' + (x.id === coachPick ? " selected" : "") + ">" + esc(fullName(x)) + "</option>"; }).join("") + "</select></div>";
   }
   function wirePicker() {
     var pick = $("#pr-student");
     if (pick) pick.addEventListener("change", async function () {
-      coachPick = pick.value; flash = ""; choice = null;
+      coachPick = pick.value; flash = ""; choice = null; lastSeen = "";
+      window.history.replaceState(null, "", "#practice");
       if (await load()) { route(); var again = $("#pr-student"); if (again) again.focus(); }
     });
   }
@@ -193,15 +221,105 @@
     });
   }
 
+  // ---------- The session in progress, at the top of the page ----------
+  function resumeHtml() {
+    var st = studentById(draft.studentId);
+    return '<div class="bs-resume"><p><b>Session in progress' + (showName() ? ": " + esc(st.first_name) : "") + "</b><br>" + esc(partName(draft.input)) + ", " + draft.input.minutes + " minutes</p>" +
+      '<div class="bs-row"><a class="btn" href="#practice/session">Keep going</a><button type="button" class="link-btn" data-discard>Discard it</button></div></div>';
+  }
+  function wireDiscard(redraw) {
+    on("[data-discard]", function (b) {
+      if (!b.dataset.sure) { b.dataset.sure = "1"; b.textContent = "Tap again to discard"; return; }
+      draft = null; keep(); redraw(); focusTop();
+    });
+  }
+
+  // ---------- Coach: the sessions golfers saved. Tap one to read it. ----------
+  function golferName(sid) { var st = studentById(sid); return st ? fullName(st) : "Golfer"; }
+  function coachHome() {
+    var st = coachPick ? studentById(coachPick) : null, max = coachPick ? 300 : COACH_ROWS;
+    var html = picker() + head(st ? st.first_name + "’s practice" : "Practice sessions", rows.length ? "Newest first. Tap a session to see what they did." : "");
+    if (flash) { html += '<p class="portal-msg is-ok pr-flash" role="status">' + esc(flash) + "</p>"; flash = ""; }
+    if (draft) html += resumeHtml();
+    var list = rows.map(function (r) { return { on: r.practiced_on, at: r.created_at, row: r }; })
+      .concat(speeds.map(function (v) { return { on: v.practiced_on, at: v.saved_at, speed: v }; }))
+      .sort(function (a, b) { return a.on !== b.on ? (a.on < b.on ? 1 : -1) : Date.parse(b.at) - Date.parse(a.at); });
+    var more = list.length > max || rows.length === max || speeds.length === max;
+    if (!students.length) html += '<p>Add your first student. Their sessions will show up here.</p><p><a class="btn" href="#students">Add a student</a></p>';
+    else if (!list.length) html += "<p>" + (st ? esc(st.first_name) + " hasn’t saved a session yet." : "No sessions yet. When a golfer saves one, it shows up here.") + "</p>";
+    else {
+      html += '<ul class="cs-list">' + list.slice(0, max).map(function (x) {
+        var r = x.row || x.speed, t = x.row && savedTest(r), what, score, small;
+        if (x.speed) {
+          what = r.kind === "cruise" ? "Cruising speed test" : "Driver speed";
+          score = Number(r.mph).toFixed(1) + " mph"; small = r.kind === "cruise" ? "Average of 5 drives" : "Fastest swing";
+        } else {
+          what = partName(r) || goalName(r);
+          var none = r.test_score === null || !t;
+          score = none ? "No score" : E.scoreText(t, r.test_score); small = none ? "Test skipped" : t.label;
+        }
+        var inner = '<span class="cs-when">' + day(x.on) + '</span><span class="cs-what"><b>' + esc(st ? what : golferName(r.student_id)) + "</b>" + (st ? "" : "<small>" + esc(what) + "</small>") +
+          '</span><span class="cs-score"><b>' + esc(score) + "</b><small>" + esc(small) + "</small></span>";
+        return "<li>" + (x.row ? '<a href="#practice/see/' + esc(r.id) + '">' + inner + "</a>" : "<div>" + inner + "</div>") + "</li>";
+      }).join("") + "</ul>";
+      if (more) html += '<p class="auth-small">These are the newest ' + max + "." + (st ? "" : " Choose a golfer to see older ones.") + "</p>";
+    }
+    if (noSpeeds) html += '<p class="auth-small">Driver speeds couldn’t load.</p>';
+    if (st && !draft) html += '<p class="pr-about"><a href="#practice/new">Record a session with ' + esc(st.first_name) + "</a></p>";
+    body.innerHTML = html;
+    wirePicker(); wireDiscard(coachHome);
+  }
+
+  // One saved session, to read. It shows what was saved that day, even if the drills change later.
+  function see(r) {
+    var t = savedTest(r), kept = r.session || {}, blocks = Array.isArray(kept.blocks) ? kept.blocks.filter(Boolean) : [], result = r.test_result || {};
+    if (t && kept.test && typeof kept.test.goal === "number") t = Object.assign({}, t, { goal: kept.test.goal });
+    var scored = t && r.test_score !== null;
+    var before = scored && rows.find(function (x) {
+      return x.student_id === r.student_id && x.test_key === r.test_key && x.level === r.level && x.test_score !== null &&
+        (x.practiced_on < r.practiced_on || (x.practiced_on === r.practiced_on && Date.parse(x.created_at) < Date.parse(r.created_at)));
+    });
+    var parts = scored && t.fields.length > 1 ? t.fields.filter(function (f) { return typeof result[f.id] === "number"; }) : [];
+    function did(type, label) {
+      return blocks.filter(function (b) { return b.type === type; }).map(function (b) {
+        return "<li><b>" + label + ": " + esc(b.title) + "</b><p>" + esc(b.howTo) + "</p></li>";
+      }).join("");
+    }
+    var games = did("practice", "Game") + did("test", scored ? "Test" : "Test, skipped");
+    body.innerHTML = '<a class="ln-back" href="#practice">Back</a><p class="ln-step">' + esc(golferName(r.student_id)) + ", " + day(r.practiced_on) + "</p>" +
+      head(partName(r) || goalName(r), r.minutes + " minutes. " + named(E.PLACES, r.place) + ".") +
+      '<div class="cs-one"><section><h2>Score</h2>' + (scored
+        ? '<p class="cs-big">' + esc(E.scoreText(t, r.test_score)) + "</p><p>" + esc(t.label) + (typeof t.goal === "number" ? ". Goal: " + (t.higherIsBetter ? "at least " : "at most ") + esc(E.scoreText(t, t.goal)) : "") + ".</p>" +
+          (before ? "<p>Time before: <b>" + esc(E.scoreText(t, before.test_score)) + "</b>, " + day(before.practiced_on) + ".</p>" : "") +
+          (parts.length ? '<dl class="cs-parts">' + parts.map(function (f) { return "<div><dt>" + esc(f.label) + "</dt><dd>" + esc(result[f.id]) + "</dd></div>"; }).join("") + "</dl>" : "")
+        : "<p>No score. They skipped the test.</p>") + "</section>" +
+      (r.note ? "<section><h2>Best shot</h2><p class=\"cs-quote\">“" + esc(r.note) + "”</p></section>" : "") +
+      '<section><h2>Good habits</h2><ul class="cs-habits">' + HABITS.map(function (h) {
+        var yes = (r.habits || []).indexOf(h.id) !== -1;
+        return '<li class="' + (yes ? "is-yes" : "is-no") + '">' + esc(h.name) + '<span class="sr-only">: ' + (yes ? "yes" : "not ticked") + "</span></li>";
+      }).join("") + "</ul></section>" +
+      (games ? '<section><h2>What they did</h2><ul class="cs-did">' + games + "</ul></section>" : "") + "</div>";
+  }
+  async function seeId(id) {
+    var r = rows.find(function (x) { return x.id === id; }), out = null, here = window.location.hash;
+    if (!r && /^[\w-]{1,40}$/.test(id)) {   // an old one, opened from its address
+      try { out = await sb.from("practice_sessions").select(COLS).eq("id", id).maybeSingle(); } catch (e) { out = { error: e }; }
+      if (window.location.hash !== here) return;
+      r = out.data;
+    }
+    lastSeen = id;
+    if (r) see(r);
+    else body.innerHTML = '<a class="ln-back" href="#practice">Back</a>' + (out && out.error
+      ? head("Practice session", "We can’t load this right now. Try reloading the page.") : head("Session not found", "It may have been removed."));
+    focusTop();
+  }
+
   // ---------- Practice home: build button and history ----------
   function home() {
     var html = picker() + head("Practice", "Build one session at a time. Each one ends with a short test, so you can see yourself improve.");
     if (flash) { html += '<p class="portal-msg is-ok pr-flash" role="status">' + esc(flash) + "</p>"; flash = ""; }
-    if (draft) {
-      var st = studentById(draft.studentId);
-      html += '<div class="bs-resume"><p><b>Session in progress' + (showName() ? ": " + esc(st.first_name) : "") + "</b><br>" + esc(partName(draft.input)) + ", " + draft.input.minutes + " minutes</p>" +
-        '<div class="bs-row"><a class="btn" href="#practice/session">Keep going</a><button type="button" class="link-btn" data-discard>Discard it</button></div></div>';
-    } else {
+    if (draft) html += resumeHtml();
+    else {
       html += '<p><a class="btn" href="#practice/new">Build a session</a></p>';
     }
     html += thisWeek() + '<h2 class="dash-sub">Your sessions</h2>';
@@ -219,10 +337,7 @@
     html += '<p class="pr-about">Your level: <b>' + named(E.LEVELS, profile.level) + '</b>. <a href="#practice/profile">Edit your golf details</a></p>';
     body.innerHTML = html + book();
     wirePicker();
-    on("[data-discard]", function (b) {
-      if (!b.dataset.sure) { b.dataset.sure = "1"; b.textContent = "Tap again to discard"; return; }
-      draft = null; keep(); home(); focusTop();
-    });
+    wireDiscard(home);
     on("[data-repeat]", function (b) { repeat(rows.find(function (r) { return r.id === b.dataset.repeat; })); });
   }
 
@@ -467,9 +582,24 @@
   function route(moved) {
     var parts = window.location.hash.replace("#", "").split("/");
     if (parts[0] !== "practice") return;
-    if (!currentId()) body.innerHTML = head("Practice") + '<p class="empty">Your account isn’t linked to a student yet. Caleb will set that up.</p>';
+    if (isCoach && parts[1] === "golfer") {   // from Home and Students
+      window.history.replaceState(null, "", "#practice");
+      coachPick = students.some(function (x) { return x.id === parts[2]; }) ? parts[2] : "";
+      choice = null; lastSeen = "";
+      load().then(function (ok) { if (ok) route(true); });
+      return;
+    }
+    if (!isCoach && !currentId()) body.innerHTML = head("Practice") + '<p class="empty">Your account isn’t linked to a student yet. Caleb will set that up.</p>';
     else if (parts[1] === "session" && draft) show();   // works even if the lists couldn't load
     else if (failed) { body.innerHTML = picker() + head("Practice") + '<p class="portal-msg is-error">Couldn’t load your practice. Try reloading the page.</p>'; wirePicker(); }
+    else if (isCoach && parts[1] === "see") { seeId(parts[2] || ""); return; }
+    else if (isCoach && !coachPick && parts[1]) { go(""); return; }
+    else if (isCoach && coachPick !== TRY.id && !parts[1]) {
+      coachHome();
+      var seen = moved && lastSeen && $('a[href="#practice/see/' + lastSeen + '"]');   // back to the same place in the list
+      lastSeen = "";
+      if (seen) { seen.focus({ preventScroll: true }); seen.scrollIntoView({ block: "center" }); return; }
+    }
     else if (!(profile && profile.level) || parts[1] === "profile") profileForm();
     else if (parts[1] === "new") build();
     else if (parts[1] === "session") go("");
@@ -483,7 +613,11 @@
   }
 
   await load();
-  window.addEventListener("hashchange", function () { route(true); });
+  window.addEventListener("hashchange", async function () {
+    // The coach's list is read again each time it opens, so sessions saved since then show up.
+    if (isCoach && window.location.hash === "#practice" && coachPick !== TRY.id && !(await load())) return;
+    route(true);
+  });
   if (sel) sel.addEventListener("change", async function () { choice = null; flash = ""; if (await load()) route(); });
   route();
 })();

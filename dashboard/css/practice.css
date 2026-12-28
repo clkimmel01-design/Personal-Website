@@ -67,3 +67,34 @@
   .pr-history .link-btn { justify-self: start; }
   #pr-build, #pr-save, #pr-save-profile { width: 100%; }
 }
+
+/* Coach: sessions golfers saved, and one session to read */
+.cs-list { list-style: none; margin: 0 0 12px; padding: 0; max-width: 48em; border-top: 1.5px solid var(--green); }
+.cs-list li { border-bottom: 1px solid var(--line); }
+.cs-list li > * { display: grid; grid-template-columns: 7.5em minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 2px 20px; min-height: 64px; padding: 12px 0; color: var(--ink); text-decoration: none; }
+.cs-list b { font-size: 18px; font-weight: 600; line-height: 1.25; overflow-wrap: anywhere; }
+.cs-list a:hover .cs-what b { text-decoration: underline; }
+.cs-list small { display: block; font-size: 14px; color: var(--muted); }
+.cs-when { font-size: 15px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.cs-list .cs-score b { color: var(--green); }
+.cs-one { max-width: 44em; }
+.cs-one section { padding: 16px 0 20px; border-top: 1px solid var(--line); }
+.cs-one section:first-child { border-top: 1.5px solid var(--green); }
+.portal-app .cs-one h2 { margin: 0 0 8px; color: var(--green); }
+.cs-one p { margin: 0 0 6px; }
+.cs-one .cs-big { font-size: 38px; font-weight: 700; line-height: 1.1; color: var(--green); }
+.cs-parts { margin: 12px 0 0; }
+.cs-parts div { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; border-top: 1px solid var(--line); }
+.cs-parts dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+.cs-quote { font-size: 18px; overflow-wrap: anywhere; }
+.cs-habits, .cs-did { list-style: none; margin: 0; padding: 0; }
+.cs-habits li { padding: 5px 0; }
+.cs-habits li::before { content: "\2713"; display: inline-block; width: 1.6em; font-weight: 700; color: var(--green); }
+.cs-habits .is-no { color: var(--muted); }
+.cs-habits .is-no::before { content: "\2013"; color: var(--muted); }
+.cs-did li + li { margin-top: 14px; }
+.cs-did p { margin: 4px 0 0; }
+@media (max-width: 600px) {
+  .cs-list li > * { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .cs-when { grid-column: 1 / -1; font-size: 14px; }
+}

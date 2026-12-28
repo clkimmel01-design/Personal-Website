@@ -134,7 +134,7 @@
       go = '<a class="btn" href="#practice/new">Build a practice</a>';
     }
     return '<section class="sc-next"><div><h1>' + esc(title) + "</h1><p>" + esc(text) + "</p></div>" +
-      (isCoach || !go ? "" : '<div class="sc-go">' + go + other + "</div>") + "</section>";
+      (isCoach ? (last ? '<div class="sc-go"><a href="#practice/golfer/' + esc(sid) + '">See all sessions</a></div>' : "") : !go ? "" : '<div class="sc-go">' + go + other + "</div>") + "</section>";
   }
 
   // ---------- Scores: one row per test, oldest try first. The circle is the best score ever. ----------

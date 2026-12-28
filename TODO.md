@@ -19,6 +19,7 @@
 
 - Ball Striking Challenge in the student portal (Tracking): shot entry, scoring, progress chart, coach view. Caleb's draft rules, in dashboard/js/ball-striking.js
 - Practice in the student portal, Phase 1: golf profile, session builder (4 goals), test score, good habits and best shot, history with "Repeat this session". Drills, tests and level settings are in dashboard/js/practice-engine.js (drill wording is DRAFT)
+- Practice, coach view: Caleb's Practice page lists every golfer's saved sessions and driver speeds, newest first. Pick one golfer, or tap a session to read the score, habits, best shot and drills. Code: coachHome and see in dashboard/js/practice.js
 - Lesson plans in the student portal (Plans): Caleb writes private notes from a lesson for one golfer. They read it on Plans, with a link on Home. Text only, nothing to log (Caleb, 2026-12-28). Code: dashboard/js/plans.js
 - Driver Speed in the student portal (Tracking): one number per session (fastest club speed), Caleb's rules, 2 minute rest timer, cruising speed test (average of 5 normal drives) at the start and after every 8 sessions. Code: dashboard/js/speed.js
 
@@ -29,7 +30,7 @@
 - Caleb: set the real numbers in LEVEL_SETTINGS and WEEKLY_PLAN (marked COACH TO SET) and read the drill wording in dashboard/js/practice-engine.js
 - Portal redesign step 1 (new Home, Practice, note from Caleb) is waiting for Caleb's OK. Look: dashboard/css/scorecard.css, Home: dashboard/js/home.js
 - Portal redesign step 2: the other portal pages (Process, lessons, Ball Striking, Students, Profile) in the same look
-- Practice Phase 2, after Caleb reviews Phase 1: progress charts, personal bests, goal mix, coach table of golfers
+- Practice Phase 2, after Caleb reviews Phase 1: progress charts, personal bests, goal mix, coach table of golfers with filters
 - Run supabase/ball-striking.sql in Supabase before the Ball Striking Challenge goes live
 - After March 14, 2027: take down the 2027 sign-up promo (Home bar and band, tour.html #play)
 - Caleb: read The Process lessons and change any wording. Run supabase/process-learning.sql in Supabase before it goes live

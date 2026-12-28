@@ -62,6 +62,9 @@ Until it is run, the Practice page says it couldn't load. Nothing else is affect
 To check the session builder, open `dashboard/js/practice-engine.test.html` in a
 browser. It should say all tests passed.
 
+To see what golfers practiced: Dashboard > Practice. It lists every golfer's sessions, newest
+first. Choose a golfer at the top, or tap a session to see the score and what they did.
+
 ## Add Lesson plans
 Do this once, before the Plans page goes live. It needs step 2 done first.
 1. In Supabase, open SQL Editor and click New query.

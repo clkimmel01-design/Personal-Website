@@ -95,7 +95,10 @@
       var tr = document.createElement("tr");
       var links = access.filter(function (a) { return a.student_id === s.id; })
         .map(function (a) { return (emails[a.user_id] || "?") + (a.relation === "parent" ? " (parent)" : ""); });
-      td(tr, fullName(s.first_name, s.last_name));
+      var open = document.createElement("a");   // their practice sessions
+      open.href = "#practice/golfer/" + s.id;
+      open.textContent = fullName(s.first_name, s.last_name);
+      td(tr, "").appendChild(open);
       td(tr, s.phone || "");
       td(tr, links.join(", "));
       tbody.appendChild(tr);
