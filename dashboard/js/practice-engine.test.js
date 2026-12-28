@@ -41,6 +41,12 @@
     var s = build();
     same(["warmup", "technique", "practice", "test", "note"].map(function (t) { return minutesOf(s, t); }), [10, 10, 25, 10, 5]);
   });
+  test("Every session has exactly one game and one test", function () {
+    everyInput(function (i) {
+      var s = E.buildSession(i);
+      if (!s.error) ["practice", "test"].forEach(function (t) { same(s.blocks.filter(function (b) { return b.type === t; }).length, 1, t + " " + JSON.stringify(i)); });
+    });
+  });
   test("30 minutes has no technique block", function () { same(minutesOf(build({ minutes: 30 }), "technique"), 0); });
   test("Scoring never has a technique block", function () {
     everyInput(function (i) { if (i.goal === "scoring") { var s = E.buildSession(i); if (!s.error) same(minutesOf(s, "technique"), 0); } });

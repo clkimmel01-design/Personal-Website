@@ -29,11 +29,17 @@
 .pr-field input, .pr-field select { flex-shrink: 0; width: 92px; min-height: 52px; font: inherit; font-size: 22px; font-weight: 600; text-align: center; border: 1px solid #c3c9c2; border-radius: 8px; background: #fff; color: var(--ink); }
 .pr-field select { width: 150px; font-size: 16px; }
 .pr-field [aria-invalid] { border-color: #8a1f17; }
-.pr-card .pr-input { max-width: none; }
+.pr-finish .pr-input { max-width: none; }
 .pr-card .check { min-height: 44px; margin-top: 8px; font-size: 15px; }
-.pr-card .pr-label { display: block; margin: 14px 0 8px; font-weight: 600; font-size: 15px; }
+.pr-finish .pr-label { display: block; margin: 14px 0 8px; font-weight: 600; font-size: 15px; }
 .pr-feel .pr-chips { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
 .pr-feel .ln-chip { padding: 8px 2px; text-align: center; }
+
+.pr-warm { margin: 0 0 18px; max-width: 748px; background: var(--gray); border-radius: 10px; padding: 14px 18px; font-size: 15px; }
+.pr-tip summary { cursor: pointer; font-weight: 600; font-size: 15px; color: var(--green); padding: 10px 0; min-height: 44px; }
+.pr-tip p { font-size: 15px; }
+.pr-finish { max-width: 44em; margin: 0 0 24px; }
+.pr-finish h2 { margin: 0 0 10px; font-size: 20px; font-weight: 600; color: var(--green); }
 
 /* History */
 .pr-history { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }

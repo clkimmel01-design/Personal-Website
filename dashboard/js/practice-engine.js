@@ -423,14 +423,10 @@
     addDrill("warmup", m.warmup, LIBRARY.warmup.filter(function (w) { return has(w.needs, input.place); })[0]);
     if (technique.length) addDrill("technique", m.technique, technique[turn % technique.length]);
 
-    // Longer practice is split between two or three different games.
+    // One game per session (Caleb, 2026-12-27): one thing to play and one test to save, nothing more.
+    // The turn picks a different game next time.
     var games = fitting(input.goal, input.part, "practice", input);
-    var n = Math.min(games.length, m.practice >= 36 ? 3 : m.practice >= 18 ? 2 : 1), left = m.practice;
-    for (var i = 0; i < n; i++) {
-      var share = Math.ceil(left / (n - i));
-      left -= share;
-      addDrill("practice", share, games[(turn * n + i) % games.length]);
-    }
+    addDrill("practice", m.practice, games[turn % games.length]);
 
     add("test", m.test, test.key, test.label, test.howTo);
     add("note", m.note, "note", "Write it down", "How did it feel? Write one thing that worked, or one thing to try next time.");

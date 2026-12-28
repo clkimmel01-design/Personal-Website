@@ -266,8 +266,8 @@
     });
   }
 
-  // ---------- The session: workout cards, the test, then feel and a note ----------
-  var TYPES = { warmup: "Warm-up", technique: "Technique", practice: "Practice game", test: "Test", note: "Note" };
+  // ---------- The session: one game to play, one test to save, then feel and a note ----------
+  var TYPES = { warmup: 1, technique: 1, practice: 1, test: 1, note: 1 };
   var FEELS = [{ id: 1, name: "1", about: "Tough" }, { id: 2, name: "2", about: "Shaky" }, { id: 3, name: "3", about: "Okay" }, { id: 4, name: "4", about: "Good" }, { id: 5, name: "5", about: "Great" }];
 
   function goalLine(t) {
@@ -290,23 +290,30 @@
     if (!draft) { go(""); return; }
     var d = draft, t = d.test, st = studentById(d.studentId);
     var last = d.studentId === currentId() ? rows.find(function (r) { return r.test_key === t.key && r.test_score !== null; }) : null;
+    // Two things to do: play the game, then take the test. The swing tip is folded inside the game.
+    function ofType(type) { return d.blocks.filter(function (b) { return b.type === type; }); }
+    var warm = ofType("warmup")[0], tip = ofType("technique"), games = ofType("practice"), tests = ofType("test"), n = 0;
+    var extra = tip.reduce(function (sum, b) { return sum + b.minutes; }, 0);
+    function card(b, label, minutes, inner) {
+      return '<li class="pr-card is-' + esc(b.type) + '"><div class="pr-top"><span>' + (++n) + ". " + label + "</span><b>" + esc(minutes) + " min</b></div><h2>" + esc(b.title) + "</h2>" + inner + "</li>";
+    }
     body.innerHTML = '<a class="ln-back" href="#practice">Finish later</a>' +
       '<p class="ln-step">' + (showName() ? esc(st.first_name) + ". " : "") + esc(goalName(d.input)) + ", " + esc(named(E.PLACES, d.input.place)) + "</p>" +
       head(partName(d.input) + ", " + d.input.minutes + " minutes") +
-      '<form id="pr-session" novalidate><ol class="pr-cards">' + d.blocks.map(function (b) {
-        var html = '<li class="pr-card is-' + esc(b.type) + '"><div class="pr-top"><span>' + TYPES[b.type] + "</span><b>" + esc(b.minutes) + " min</b></div><h2>" + esc(b.title) + "</h2><p>" + esc(b.howTo) + "</p>";
-        if (b.type === "test") {
-          html += goalLine(t) + (last ? '<p class="pr-goal">Last time: <b>' + esc(E.scoreText(t, last.test_score)) + "</b>, " + day(last.practiced_on) + "</p>" : "") +
-            (t.key === "course_game" ? '<p><a href="../selection-game.html" target="_blank" rel="noopener">Open The Selection Game</a></p>' : "") +
-            '<div id="pr-fields">' + t.fields.map(function (f) { return fieldRow(f, d.raw[f.id]); }).join("") + "</div>" +
-            '<label class="check"><input type="checkbox" id="pr-skip"' + (d.skipped ? " checked" : "") + "> I skipped the test today</label>";
-        }
-        if (b.type === "note") {
-          html += '<p class="pr-label" id="pr-feel-label">How did it feel?</p><div class="pr-feel">' + chips("feel", FEELS, d.feel) + "</div>" +
-            '<label class="pr-label" for="pr-note">One-line note (optional)</label><input id="pr-note" class="pr-input" type="text" maxlength="300" autocomplete="off" value="' + esc(d.note) + '">';
-        }
-        return html + "</li>";
-      }).join("") + '</ol><button type="submit" class="btn" id="pr-save">' + (d.studentId === TRY.id ? "Finish (not saved)" : "Save my session") + '</button><p class="portal-msg" id="pr-msg" role="status" aria-live="polite" hidden></p></form>';
+      '<form id="pr-session" novalidate>' + (warm ? '<p class="pr-warm"><b>Warm up first, ' + esc(warm.minutes) + " min.</b> " + esc(warm.howTo) + "</p>" : "") +
+      '<ol class="pr-cards">' + games.map(function (b, i) {
+        return card(b, "Play", b.minutes + (i ? 0 : extra), "<p>" + esc(b.howTo) + "</p>" + (i ? "" : tip.map(function (x) {
+          return '<details class="pr-tip"><summary>Swing tip to start with: ' + esc(x.title) + ", " + esc(x.minutes) + " min</summary><p>" + esc(x.howTo) + "</p></details>";
+        }).join("")));
+      }).join("") + tests.map(function (b) {
+        return card(b, "Test yourself", b.minutes, "<p>" + esc(b.howTo) + "</p>" +
+          goalLine(t) + (last ? '<p class="pr-goal">Last time: <b>' + esc(E.scoreText(t, last.test_score)) + "</b>, " + day(last.practiced_on) + "</p>" : "") +
+          (t.key === "course_game" ? '<p><a href="../selection-game.html" target="_blank" rel="noopener">Open The Selection Game</a></p>' : "") +
+          '<div id="pr-fields">' + t.fields.map(function (f) { return fieldRow(f, d.raw[f.id]); }).join("") + "</div>" +
+          '<label class="check"><input type="checkbox" id="pr-skip"' + (d.skipped ? " checked" : "") + "> I skipped the test today</label>");
+      }).join("") + '</ol><div class="pr-finish"><h2>How did it feel?</h2><div class="pr-feel">' + chips("feel", FEELS, d.feel) + "</div>" +
+      '<label class="pr-label" for="pr-note">One-line note (optional)</label><input id="pr-note" class="pr-input" type="text" maxlength="300" autocomplete="off" value="' + esc(d.note) + '"></div>' +
+      '<button type="submit" class="btn" id="pr-save">' + (d.studentId === TRY.id ? "Finish (not saved)" : "Save my session") + '</button><p class="portal-msg" id="pr-msg" role="status" aria-live="polite" hidden></p></form>';
 
     function skipped() { P.show($("#pr-fields"), !d.skipped); }
     skipped();
