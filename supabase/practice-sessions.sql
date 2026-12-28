@@ -29,8 +29,12 @@ create table if not exists public.practice_profiles (
       'chipping', 'bunkers', 'putting', 'decisions', 'pressure']),
   long_term_goal text check (char_length(long_term_goal) <= 300),
   coach_note text check (char_length(coach_note) <= 500),
+  coach_note_at timestamptz,   -- when the note was last written. Set by the database.
   updated_at timestamptz not null default now()
 );
+
+-- For a table made before this column existed.
+alter table public.practice_profiles add column if not exists coach_note_at timestamptz;
 
 create table if not exists public.practice_sessions (
   id uuid primary key default gen_random_uuid(),
@@ -85,6 +89,7 @@ begin
   if new.coach_note is distinct from old_note and auth.uid() is not null and not public.is_coach() then
     raise exception 'Only the coach can write the coach note';
   end if;
+  if new.coach_note is distinct from old_note then new.coach_note_at := now(); end if;
   new.updated_at := now();
   return new;
 end;
@@ -149,7 +154,7 @@ create policy practice_sessions_coach_delete on public.practice_sessions
   for delete to authenticated using (public.is_coach());
 
 -- ---------------------------------------------------------------------------
--- Column limits: created_by, created_at and updated_at are not listed, so no one
+-- Column limits: created_by, created_at, updated_at and coach_note_at are not listed, so no one
 -- signed in to the website can set or change them (the coach included).
 -- ---------------------------------------------------------------------------
 revoke all on public.practice_profiles, public.practice_sessions from anon, authenticated;

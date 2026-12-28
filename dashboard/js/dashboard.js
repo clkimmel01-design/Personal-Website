@@ -28,18 +28,9 @@
   $("user-name").textContent = state.profile.full_name || state.profile.email;
   P.show($("portal-user"), true);
   P.show($("portal-main"), true);
-  $("signout-btn").addEventListener("click", function () { sb.auth.signOut(); });
+  ["signout-btn", "signout-here"].forEach(function (id) { $(id).addEventListener("click", function () { sb.auth.signOut(); }); });
 
   // ---- Who are we looking at? (parents with more than one child can switch) ----
-  function renderCurrent() {
-    var first = state.current ? state.current.first_name : (state.profile.full_name || "").split(" ")[0];
-    $("hello").textContent = first ? "Welcome, " + first : "Welcome";
-    if (isCoach) {
-      $("hello-lead").textContent = "Coach view. Open Students to see everyone with portal access.";
-    } else if (!state.current) {
-      $("hello-lead").textContent = "Your account isn't linked to a student yet. Caleb will set that up.";
-    }
-  }
   if (state.students.length > 1) {
     var sel = $("student-select");
     state.students.forEach(function (s) {
@@ -50,11 +41,9 @@
     });
     sel.addEventListener("change", function () {
       state.current = state.students.find(function (s) { return s.id === sel.value; }) || null;
-      renderCurrent();
     });
     P.show($("student-pick"), true);
   }
-  renderCurrent();
 
   // ---- Tabs (address bar #hash keeps the place on reload) ----
   document.querySelectorAll("[data-coach]").forEach(function (el) { el.hidden = !isCoach; });
@@ -202,8 +191,7 @@
     if (r.error) { P.say($("name-msg"), "Couldn't save. Please try again.", "error"); return; }
     state.profile.full_name = name;
     $("user-name").textContent = name || state.profile.email;
-    renderCurrent();
-    P.say($("name-msg"), "Saved.", "ok");
+      P.say($("name-msg"), "Saved.", "ok");
   });
 
   $("pw-form").addEventListener("submit", async function (e) {

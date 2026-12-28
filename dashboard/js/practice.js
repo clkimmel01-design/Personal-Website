@@ -1,5 +1,5 @@
 // Student dashboard: Practice. Builds one session at a time and saves the test score.
-// Addresses: #practice (history), /profile (about your golf), /new (build), /session (the session in progress).
+// Addresses: #practice (history), /profile (about your golf), /new (build), /next (repeat the last one), /session (the session in progress).
 // Students and parents use it for the chosen student. The coach picks a student, or tries it without saving.
 // Drills, tests and level settings are in practice-engine.js.
 (async function () {
@@ -122,7 +122,7 @@
     });
   }
   function book() {
-    var link = document.querySelector('.dash-book a[href*="gymflow"]');   // same booking link as the Home tab
+    var link = document.getElementById("book-link");   // the booking link on the Profile tab
     return link ? '<div class="dash-book"><p>Want help with any of this?</p><a class="btn" href="' + esc(link.href) + '" target="_blank" rel="noopener">Book a lesson</a></div>' : "";
   }
 
@@ -335,8 +335,25 @@
     if (t.goal === null || t.goal === undefined) return "";
     return "<p class=\"pr-goal\">Goal for your level: <b>" + (t.higherIsBetter ? "at least " : "at most ") + esc(E.scoreText(t, t.goal)) + "</b></p>";
   }
-  function fieldRow(f, value) {
-    var id = "pr-f-" + esc(f.id), input;
+  // "Out of 10" tests: one ball to tap for each shot that counted. Which balls were tapped is kept with the draft;
+  // only the count is saved, the same number the typed box used to give.
+  function isBalls(f) { return f.kind === "int" && f.min === 0 && f.max === 10; }
+  function ballsOn(d, f) {
+    var on = (d.balls || {})[f.id];
+    if (Array.isArray(on)) return on;
+    on = [];
+    for (var i = 1; i <= (Number(d.raw[f.id]) || 0); i++) on.push(i);   // a session started before there were balls
+    return on;
+  }
+  function ballRow(f, d) {
+    var on = ballsOn(d, f), html = "";
+    for (var i = 1; i <= f.max; i++) html += '<button type="button" class="sc-ball" data-ball="' + i + '" data-for="' + esc(f.id) + '" aria-pressed="' + (on.indexOf(i) !== -1) + '" aria-label="Ball ' + i + '"></button>';
+    return '<div class="sc-balls" role="group" aria-label="' + esc(f.label) + '"><p class="sc-ballname">' + esc(f.label) + '</p><div class="sc-row">' + html +
+      '</div><p class="sc-count" aria-live="polite"><b data-count="' + esc(f.id) + '">' + on.length + "</b> of " + f.max + "</p></div>";
+  }
+  function fieldRow(f, d) {
+    if (isBalls(f)) return ballRow(f, d);
+    var id = "pr-f-" + esc(f.id), input, value = d.raw[f.id];
     if (f.kind === "topar") {
       input = '<select id="' + id + '" data-field="' + esc(f.id) + '"><option value="">Choose</option>';
       for (var n = f.min; n <= f.max; n++) input += '<option value="' + n + '"' + (String(n) === String(value) ? " selected" : "") + ">" + (n === 0 ? "Even par" : n > 0 ? n + " over par" : -n + " under par") + "</option>";
@@ -370,7 +387,7 @@
         return card(b, "Test yourself", b.minutes, "<p>" + esc(b.howTo) + "</p>" +
           goalLine(t) + (last ? '<p class="pr-goal">Last time: <b>' + esc(E.scoreText(t, last.test_score)) + "</b>, " + day(last.practiced_on) + "</p>" : "") +
           (t.key === "course_game" ? '<p><a href="../selection-game.html" target="_blank" rel="noopener">Open The Selection Game</a></p>' : "") +
-          '<div id="pr-fields">' + t.fields.map(function (f) { return fieldRow(f, d.raw[f.id]); }).join("") + "</div>" +
+          '<div id="pr-fields">' + t.fields.map(function (f) { return fieldRow(f, d); }).join("") + "</div>" +
           '<label class="check"><input type="checkbox" id="pr-skip"' + (d.skipped ? " checked" : "") + "> I skipped the test today</label>");
       }).join("") + '</ol><div class="pr-finish"><h2>What did you do today?</h2><p class="auth-small">Tap the ones you did.</p><div class="pr-habits">' + chips("habit", HABITS.map(function (h) { return { id: h.id, name: h.name, on: d.habits.indexOf(h.id) !== -1 }; }), "") + "</div>" +
       '<label class="pr-label" for="pr-note">What was your best shot today? (optional)</label><input id="pr-note" class="pr-input" type="text" maxlength="300" autocomplete="off" value="' + esc(d.note) + '"></div>' +
@@ -379,6 +396,14 @@
     function skipped() { P.show($("#pr-fields"), !d.skipped); }
     skipped();
     all("[data-field]").forEach(function (n) { n.addEventListener("input", function () { d.raw[n.dataset.field] = n.value; n.removeAttribute("aria-invalid"); keep(); }); });
+    on("[data-ball]", function (b) {
+      var id = b.dataset.for, n = Number(b.dataset.ball), list = ballsOn(d, { id: id }), at = list.indexOf(n);
+      if (at === -1) list.push(n); else list.splice(at, 1);
+      d.balls = d.balls || {}; d.balls[id] = list; d.raw[id] = String(list.length);
+      b.setAttribute("aria-pressed", String(at === -1));
+      $('[data-count="' + id + '"]').textContent = list.length;
+      P.say($("#pr-msg"), ""); keep();
+    });
     $("#pr-skip").addEventListener("change", function (e) { d.skipped = e.target.checked; skipped(); keep(); });
     $("#pr-note").addEventListener("input", function (e) { d.note = e.target.value; keep(); });
     on('[data-pick="habit"]', function (b) {
@@ -390,7 +415,15 @@
   }
 
   async function save(d) {
-    var msg = $("#pr-msg"), read = d.skipped ? { result: null, score: null } : E.readResult(d.test, d.raw);
+    var msg = $("#pr-msg");
+    // No ball tapped can mean "none counted" or "forgot". Ask once, then take it as 0.
+    var none = d.skipped ? [] : d.test.fields.filter(function (f) { return isBalls(f) && !d.raw[f.id]; });
+    if (none.length) {
+      none.forEach(function (f) { d.raw[f.id] = "0"; });
+      P.say(msg, "No balls tapped for “" + none[0].label + "”. If none counted, tap Save again. Didn’t take the test? Tick “I skipped the test today”.", "error");
+      return;
+    }
+    var read = d.skipped ? { result: null, score: null } : E.readResult(d.test, d.raw);
     if (read.error) {
       P.say(msg, read.error + " No test today? Tick “I skipped the test today”.", "error");
       var n = $('[data-field="' + read.field + '"]');
@@ -440,6 +473,11 @@
     else if (!(profile && profile.level) || parts[1] === "profile") profileForm();
     else if (parts[1] === "new") build();
     else if (parts[1] === "session") go("");
+    else if (parts[1] === "next") {   // from "Start practice" on Home. replace, so Back returns to Home
+      window.history.replaceState(null, "", "#practice");
+      if (draft) go("session"); else if (rows[0]) repeat(rows[0]); else go("new");
+      return;
+    }
     else home();
     if (moved) focusTop();
   }
