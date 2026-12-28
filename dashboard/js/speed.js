@@ -1,5 +1,5 @@
 // Student dashboard: Driver Speed (Tracking). One number per session: the fastest club speed.
-// After every 8 speed sessions the next one is a cruising speed day, then the count starts over.
+// The cruising speed test (average of 5 normal drives) comes first, then again after speed sessions 8, 16, 24...
 // Table and rules: supabase/speed-sessions.sql
 (async function () {
   "use strict";
@@ -14,7 +14,8 @@
   if (!session) return;
 
   // ---------- Caleb's rules. Change the numbers here. ----------
-  var ROUND = 8;            // speed sessions between cruising speed days
+  var EVERY = 8;            // cruising speed test at the start, then after every 8 speed sessions
+  var TEST_SWINGS = 5;      // normal drives in the cruising speed test
   var BALLS = 20;           // hit at least this many
   var REST_SECONDS = 120;   // rest after slowing down two swings in a row
   var MIN = 20, MAX = 170;  // same limits as supabase/speed-sessions.sql
@@ -87,10 +88,12 @@
     drawRest();
   }
 
-  // ---------- Where the golfer is in the round of 8 (rows are newest first) ----------
-  function sinceCruise(rows) {
+  // ---------- Is a cruising speed test due? (rows are newest first) ----------
+  // Counts all speed sessions, so a late test doesn't move the next one: it stays on 8, 16, 24.
+  function testDue(rows) {
     var i = rows.findIndex(function (r) { return r.kind === "cruise"; });
-    return i === -1 ? rows.length : i;
+    if (i === -1) return true;
+    return Math.floor(only(rows, "speed").length / EVERY) > Math.floor(only(rows.slice(i), "speed").length / EVERY);
   }
   function only(rows, kind) { return rows.filter(function (r) { return r.kind === kind; }); }
   function best(rows) { return rows.reduce(function (b, r) { return Math.max(b, r.mph); }, 0); }
@@ -101,23 +104,22 @@
     return '<div class="student-pick"><label for="sp-student">Golfer</label><select id="sp-student"><option value="">Choose a golfer</option>' +
       students.map(function (x) { return '<option value="' + esc(x.id) + '"' + (x.id === coachPick ? " selected" : "") + ">" + esc(fullName(x)) + "</option>"; }).join("") + "</select></div>";
   }
-  function roundHtml(done) {
-    var out = "";
-    for (var i = 1; i <= ROUND; i++) out += "<li" + (i <= done ? ' class="is-done"' : i === done + 1 ? ' class="is-now"' : "") + ">" + i + "</li>";
-    return '<ol class="sp-round" aria-hidden="true">' + out + "</ol>";
-  }
   function sessionHtml(rows, cruise) {
-    var done = Math.min(sinceCruise(rows), ROUND), due = done >= ROUND;
-    var html = "<h2>" + (cruise ? "Cruising speed day" : due ? "Extra speed session" : "Speed session " + (done + 1) + " of " + ROUND) + "</h2>" + (cruise && !due ? "" : roundHtml(done));
+    var due = testDue(rows), count = only(rows, "speed").length, first = !only(rows, "cruise").length;
+    var html = "<h2>" + (cruise ? "Cruising speed test" : "Speed session " + (count + 1)) + "</h2>";
     html += cruise
-      ? "<p>" + (due ? "You finished " + ROUND + " speed sessions. Today, no max swings." : "This is your starting point.") + '</p><ol class="sp-rules"><li>Hit driver with the easy swing you use on the course.</li><li>Save your normal club speed, not your fastest.</li></ol>'
+      ? "<p>" + (first ? "Do this first. It shows where you are starting from." : "You’ve done " + count + " speed sessions. See if your normal swing got faster.") + '</p><ol class="sp-rules"><li>Hit ' + TEST_SWINGS + " drivers with your normal swing.</li><li>Type the club speed of each one. We work out the average.</li></ol>"
       : '<ol class="sp-rules"><li>Warm up. Then swing your driver as fast as you can.</li><li>Hit at least ' + BALLS + " balls.</li><li>If you slow down 2 swings in a row, rest for 2 minutes. Then keep going.</li></ol>" +
         '<div class="sp-rest"><button type="button" class="btn btn-ghost" id="sp-rest">Start a 2 minute rest</button><span id="sp-left" class="sp-left" role="timer"></span><span id="sp-said" role="status"></span></div>';
-    html += '<form id="sp-form" class="sp-form" novalidate><div><label for="sp-mph">' + (cruise ? "Normal club speed" : "Fastest club speed") + '</label><span class="sp-mph"><input id="sp-mph" class="pr-input" type="text" inputmode="decimal" maxlength="5" autocomplete="off"><span>mph</span></span></div>' +
+    function box(id, label) { return '<input id="' + id + '" class="pr-input" type="text" inputmode="decimal" maxlength="5" autocomplete="off"' + (label ? ' aria-label="' + label + '"' : "") + ">"; }
+    var five = "";
+    for (var i = 1; i <= TEST_SWINGS; i++) five += box("sp-n" + i, "Swing " + i + " club speed in mph");
+    html += '<form id="sp-form" class="sp-form" novalidate>' + (cruise
+      ? '<fieldset class="sp-five"><legend>Club speed, mph</legend><div>' + five + '</div><p id="sp-avg" role="status">Average: –</p></fieldset>'
+      : '<div><label for="sp-mph">Fastest club speed</label><span class="sp-mph">' + box("sp-mph") + "<span>mph</span></span></div>") +
       '<div><label for="sp-date">Date</label><input id="sp-date" class="pr-input" type="date" min="2020-01-01" max="' + today() + '" value="' + today() + '"></div>' +
       '<button type="submit" class="btn">Save</button></form><p class="portal-msg" id="sp-msg" role="status" aria-live="polite" hidden></p>';
-    if (due) html += '<p><button type="button" class="link-btn" id="sp-swap">' + (cruise ? "Do a speed session instead" : "Back to cruising speed day") + "</button></p>";
-    else if (!rows.length) html += '<p><button type="button" class="link-btn" id="sp-swap">' + (cruise ? "Back to speed session 1" : "Save my cruising speed first") + "</button></p>";
+    if (due) html += '<p><button type="button" class="link-btn" id="sp-swap">' + (cruise ? "Do a speed session instead" : "Back to the cruising speed test") + "</button></p>";
     return '<section class="sp-session">' + html + "</section>";
   }
   function factsHtml(rows) {
@@ -189,7 +191,7 @@
       return;
     }
     var rows = r.data.map(function (x) { return { id: x.id, practiced_on: x.practiced_on, kind: x.kind, mph: Number(x.mph) }; });
-    draw(sid, rows, sinceCruise(rows) >= ROUND);
+    draw(sid, rows, testDue(rows));
   }
 
   function wirePicker() {
@@ -209,12 +211,22 @@
     if ($("#sp-rest")) { $("#sp-rest").addEventListener("click", toggleRest); drawRest(); }
     if ($("#sp-swap")) $("#sp-swap").addEventListener("click", function () { restEnds = 0; draw(sid, rows, !cruise); $("#sp-swap").focus(); });
 
+    function read(field) {   // a number in range, or NaN
+      var text = field.value.trim().replace(",", "."), n = /^\d{1,3}(\.\d*)?$/.test(text) ? Number(text) : NaN;
+      return n >= MIN && n <= MAX ? n : NaN;
+    }
+    var fields = Array.from(body.querySelectorAll(cruise ? ".sp-five input" : "#sp-mph"));
+    function average() { return round1(fields.reduce(function (sum, x) { return sum + read(x); }, 0) / fields.length); }
+    if (cruise) $("#sp-form").addEventListener("input", function () {
+      var a = average(), text = "Average: " + (isNaN(a) ? "–" : a + " mph");
+      if ($("#sp-avg").textContent !== text) $("#sp-avg").textContent = text;
+    });
+
     var id = newId(), msg = $("#sp-msg");   // the same id on a second try, so a session can't be saved twice
     $("#sp-form").addEventListener("submit", async function (e) {
       e.preventDefault();
-      var field = $("#sp-mph"), date = $("#sp-date"), btn = $("#sp-form [type=submit]");
-      var text = field.value.trim().replace(",", "."), mph = /^\d{1,3}(\.\d*)?$/.test(text) ? round1(Number(text)) : NaN;
-      if (!(mph >= MIN && mph <= MAX)) { P.say(msg, "Type a club speed from " + MIN + " to " + MAX + " mph, like 98.4.", "error"); field.focus(); return; }
+      var date = $("#sp-date"), btn = $("#sp-form [type=submit]"), bad = fields.find(function (x) { return isNaN(read(x)); }), mph = average();
+      if (bad) { P.say(msg, (cruise ? "Fill in all " + TEST_SWINGS + " swings, each" : "Type a club speed") + " from " + MIN + " to " + MAX + " mph, like 98.4.", "error"); bad.focus(); return; }
       if (!date.value || !date.checkValidity()) { P.say(msg, "Pick the day you did this. It can’t be in the future.", "error"); date.focus(); return; }
       P.say(msg, "");
       P.busy(btn, true, "Saving…");
@@ -222,13 +234,13 @@
       var r = await get(sb.from("speed_sessions").insert({ id: id, student_id: sid, practiced_on: date.value, kind: kind, mph: mph }));
       if (r.failed && r.code !== "23505") {   // 23505: the first try did get through
         P.busy(btn, false);
-        P.say(msg, "Couldn’t save. Check your connection and try again. Your number is still here.", "error");
+        P.say(msg, "Couldn’t save. Check your connection and try again. What you typed is still here.", "error");
         return;
       }
       var before = best(only(rows, "speed"));
       restEnds = 0;
       if (sid !== currentId()) return;
-      flash = cruise ? "Saved. Cruising speed: " + mph + " mph. Next up: speed session 1."
+      flash = cruise ? "Saved. Cruising speed: " + mph + " mph."
         : before && mph > before ? "New best! " + mph + " mph is " + round1(mph - before) + " faster than your old best." : "Saved: " + mph + " mph.";
       await load();
       window.scrollTo(0, 0);

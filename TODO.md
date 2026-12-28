@@ -20,7 +20,7 @@
 - Ball Striking Challenge in the student portal (Tracking): shot entry, scoring, progress chart, coach view. Caleb's draft rules, in dashboard/js/ball-striking.js
 - Practice in the student portal, Phase 1: golf profile, session builder (4 goals), test score, good habits and best shot, history with "Repeat this session". Drills, tests and level settings are in dashboard/js/practice-engine.js (drill wording is DRAFT)
 - Lesson plans in the student portal (Plans): Caleb writes private notes from a lesson for one golfer. They read it on Plans, with a link on Home. Text only, nothing to log (Caleb, 2026-12-28). Code: dashboard/js/plans.js
-- Driver Speed in the student portal (Tracking): one number per session (fastest club speed), Caleb's rules, 2 minute rest timer, cruising speed day after every 8 sessions. Code: dashboard/js/speed.js
+- Driver Speed in the student portal (Tracking): one number per session (fastest club speed), Caleb's rules, 2 minute rest timer, cruising speed test (average of 5 normal drives) at the start and after every 8 sessions. Code: dashboard/js/speed.js
 
 ## Next
 - Driver Speed: run supabase/speed-sessions.sql in Supabase before it goes live (docs/portal-setup.md, "Add Driver Speed")

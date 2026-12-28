@@ -15,7 +15,7 @@ create table if not exists public.speed_sessions (
     check (practiced_on between date '2020-01-01' and date '2100-01-01'),
   saved_at timestamptz not null default now(),               -- set by the database
   -- speed  = a speed training session, mph is the fastest driver club speed of the day
-  -- cruise = the check after every 8 speed sessions, mph is the normal on-course club speed
+  -- cruise = the test at the start and after every 8 speed sessions, mph is the average of 5 normal drives
   kind text not null check (kind in ('speed', 'cruise')),
   mph numeric(4, 1) not null check (mph between 20 and 170)  -- same limits as dashboard/js/speed.js
 );
