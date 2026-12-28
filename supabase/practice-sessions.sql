@@ -54,7 +54,9 @@ create table if not exists public.practice_sessions (
     check (jsonb_typeof(test_result) = 'object' and octet_length(test_result::text) <= 2000),
   -- One number per test, worked out by the app, so it can be charted.
   test_score numeric check (test_score between -1000 and 1000),
-  feel int check (feel between 1 and 5),
+  -- Which of the three good habits they did: picked a target, pictured the shot, let bad shots go.
+  habits text[] not null default '{}' check (
+    cardinality(habits) <= 3 and habits <@ array['target', 'picture', 'let_go']),
   note text check (char_length(note) <= 300),
   check ((test_result is null) = (test_score is null)),
   check (
@@ -156,7 +158,7 @@ grant insert (student_id, level, typical_score, weekly_hours, places, improve_on
       update (student_id, level, typical_score, weekly_hours, places, improve_on, long_term_goal, coach_note)
   on public.practice_profiles to authenticated;
 grant insert (id, student_id, practiced_on, goal, part, minutes, place, used_trackman, level,
-              session, test_key, test_result, test_score, feel, note),
+              session, test_key, test_result, test_score, habits, note),
       update (practiced_on, goal, part, minutes, place, used_trackman, level,
-              session, test_key, test_result, test_score, feel, note)
+              session, test_key, test_result, test_score, habits, note)
   on public.practice_sessions to authenticated;

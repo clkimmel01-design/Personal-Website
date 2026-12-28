@@ -32,8 +32,10 @@
 .pr-finish .pr-input { max-width: none; }
 .pr-card .check { min-height: 44px; margin-top: 8px; font-size: 15px; }
 .pr-finish .pr-label { display: block; margin: 14px 0 8px; font-weight: 600; font-size: 15px; }
-.pr-feel .pr-chips { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
-.pr-feel .ln-chip { padding: 8px 2px; text-align: center; }
+.pr-finish > p { margin: 0 0 10px; }
+.pr-habits .pr-chips { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.pr-habits .ln-chip::before { content: "\2713"; display: inline-block; width: 1.5em; font-weight: 600; opacity: .25; }
+.pr-habits .ln-chip[aria-pressed="true"]::before { opacity: 1; }
 
 .pr-warm { margin: 0 0 18px; max-width: 748px; background: var(--gray); border-radius: 10px; padding: 14px 18px; font-size: 15px; }
 .pr-tip summary { cursor: pointer; font-weight: 600; font-size: 15px; color: var(--green); padding: 10px 0; min-height: 44px; }
@@ -57,6 +59,7 @@
 
 @media (max-width: 600px) {
   .pr-chips { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pr-habits .pr-chips { grid-template-columns: minmax(0, 1fr); }
   .pr-history li { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .pr-when { grid-column: 1 / -1; color: var(--muted); }
   .pr-when span, .pr-when span + span { display: inline; margin-right: 10px; font-size: 14px; }

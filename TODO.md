@@ -18,7 +18,7 @@
 - 2027 TRK Tour sign-up: section on the TRK Tour page, promo on Home, rules PDFs in rules/
 
 - Ball Striking Challenge in the student portal (Tracking): shot entry, scoring, progress chart, coach view. Caleb's draft rules, in dashboard/js/ball-striking.js
-- Practice in the student portal, Phase 1: golf profile, session builder (4 goals), test score, feel and note, history with "Repeat this session". Drills, tests and level settings are in dashboard/js/practice-engine.js (drill wording is DRAFT)
+- Practice in the student portal, Phase 1: golf profile, session builder (4 goals), test score, good habits and best shot, history with "Repeat this session". Drills, tests and level settings are in dashboard/js/practice-engine.js (drill wording is DRAFT)
 
 ## Next
 - Practice: run supabase/practice-sessions.sql in Supabase before it goes live (docs/portal-setup.md, "Add the Practice feature")

@@ -69,7 +69,7 @@
     try {
       r = await Promise.all([
         sb.from("practice_profiles").select("level, typical_score, weekly_hours, places, improve_on, long_term_goal").eq("student_id", sid).maybeSingle(),
-        sb.from("practice_sessions").select("id, created_at, practiced_on, goal, part, minutes, place, used_trackman, level, session, test_key, test_result, test_score, feel, note")
+        sb.from("practice_sessions").select("id, created_at, practiced_on, goal, part, minutes, place, used_trackman, level, session, test_key, test_result, test_score, habits, note")
           .eq("student_id", sid).order("practiced_on", { ascending: false }).order("created_at", { ascending: false }).limit(300)
       ]);
     } catch (e) { r = [{ error: e }, { error: e }]; }
@@ -85,7 +85,7 @@
   var KEY = "pr-draft-" + session.user.id;
   var draft = null;
   try { draft = JSON.parse(window.localStorage.getItem(KEY)); } catch (e) { draft = null; }
-  if (draft && !(draft.input && Array.isArray(draft.blocks) && draft.test && studentById(draft.studentId))) draft = null;
+  if (draft && !(draft.input && Array.isArray(draft.blocks) && draft.test && Array.isArray(draft.habits) && studentById(draft.studentId))) draft = null;
 
   function keep() {
     try {
@@ -94,7 +94,7 @@
     } catch (e) { /* private browsing: the session still works until the page is closed */ }
   }
   function start(input, built) {
-    draft = { id: newId(), studentId: currentId(), input: input, blocks: built.blocks, test: built.test, raw: {}, skipped: false, feel: 0, note: "" };
+    draft = { id: newId(), studentId: currentId(), input: input, blocks: built.blocks, test: built.test, raw: {}, skipped: false, habits: [], note: "" };
     keep(); go("session");
   }
 
@@ -210,9 +210,9 @@
     } else {
       html += '<ul class="pr-history">' + rows.map(function (r) {
         var t = savedTest(r);
-        return '<li><div class="pr-when"><span>' + day(r.practiced_on) + "</span><span>" + r.minutes + " min</span></div><div class=\"pr-what\"><b>" + esc(partName(r)) + "</b><small>" + esc(goalName(r)) + '</small></div><div class="pr-score">' +
+        return '<li><div class="pr-when"><span>' + day(r.practiced_on) + "</span><span>" + r.minutes + " min</span><span>" + (r.habits || []).length + " of 3 habits</span></div><div class=\"pr-what\"><b>" + esc(partName(r)) + "</b><small>" + esc(goalName(r)) + '</small></div><div class="pr-score">' +
           (r.test_score === null || !t ? "<b>No score</b><small>Test skipped</small>" : "<b>" + esc(E.scoreText(t, r.test_score)) + "</b><small>" + esc(t.label) + "</small>") + "</div>" +
-          (r.note ? '<p class="pr-note">“' + esc(r.note) + "”</p>" : "") +
+          (r.note ? '<p class="pr-note">Best shot: “' + esc(r.note) + "”</p>" : "") +
           (draft ? "" : '<button type="button" class="link-btn" data-repeat="' + esc(r.id) + '" aria-label="Repeat this session: ' + esc(partName(r)) + ", " + day(r.practiced_on) + '">Repeat this session</button>') + "</li>";
       }).join("") + "</ul>" + (draft ? '<p class="auth-small">Finish or discard the session in progress to repeat an old one.</p>' : "");
     }
@@ -325,9 +325,11 @@
     if (sid === TRY.id) tryProfile = mine;
   }
 
-  // ---------- The session: one game to play, one test to save, then feel and a note ----------
+  // ---------- The session: one game to play, one test to save, then good habits and a best shot ----------
   var TYPES = { warmup: 1, technique: 1, practice: 1, test: 1, note: 1 };
-  var FEELS = [{ id: 1, name: "1", about: "Tough" }, { id: 2, name: "2", about: "Shaky" }, { id: 3, name: "3", about: "Okay" }, { id: 4, name: "4", about: "Good" }, { id: 5, name: "5", about: "Great" }];
+  // Counts what the golfer did on purpose, not how the ball flew. Ids are saved, so keep them the same
+  // as in supabase/practice-sessions.sql. Wording is for a 10 year old.
+  var HABITS = [{ id: "target", name: "I picked a target" }, { id: "picture", name: "I pictured my shot first" }, { id: "let_go", name: "I let bad shots go" }];
 
   function goalLine(t) {
     if (t.goal === null || t.goal === undefined) return "";
@@ -370,8 +372,8 @@
           (t.key === "course_game" ? '<p><a href="../selection-game.html" target="_blank" rel="noopener">Open The Selection Game</a></p>' : "") +
           '<div id="pr-fields">' + t.fields.map(function (f) { return fieldRow(f, d.raw[f.id]); }).join("") + "</div>" +
           '<label class="check"><input type="checkbox" id="pr-skip"' + (d.skipped ? " checked" : "") + "> I skipped the test today</label>");
-      }).join("") + '</ol><div class="pr-finish"><h2>How did it feel?</h2><div class="pr-feel">' + chips("feel", FEELS, d.feel) + "</div>" +
-      '<label class="pr-label" for="pr-note">One-line note (optional)</label><input id="pr-note" class="pr-input" type="text" maxlength="300" autocomplete="off" value="' + esc(d.note) + '"></div>' +
+      }).join("") + '</ol><div class="pr-finish"><h2>What did you do today?</h2><p class="auth-small">Tap the ones you did.</p><div class="pr-habits">' + chips("habit", HABITS.map(function (h) { return { id: h.id, name: h.name, on: d.habits.indexOf(h.id) !== -1 }; }), "") + "</div>" +
+      '<label class="pr-label" for="pr-note">What was your best shot today? (optional)</label><input id="pr-note" class="pr-input" type="text" maxlength="300" autocomplete="off" value="' + esc(d.note) + '"></div>' +
       '<button type="submit" class="btn" id="pr-save">' + (d.studentId === TRY.id ? "Finish (not saved)" : "Save my session") + '</button><p class="portal-msg" id="pr-msg" role="status" aria-live="polite" hidden></p></form>';
 
     function skipped() { P.show($("#pr-fields"), !d.skipped); }
@@ -379,9 +381,10 @@
     all("[data-field]").forEach(function (n) { n.addEventListener("input", function () { d.raw[n.dataset.field] = n.value; n.removeAttribute("aria-invalid"); keep(); }); });
     $("#pr-skip").addEventListener("change", function (e) { d.skipped = e.target.checked; skipped(); keep(); });
     $("#pr-note").addEventListener("input", function (e) { d.note = e.target.value; keep(); });
-    on('[data-pick="feel"]', function (b) {
-      d.feel = Number(b.dataset.value); keep();
-      all('[data-pick="feel"]').forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+    on('[data-pick="habit"]', function (b) {
+      var at = d.habits.indexOf(b.dataset.value);
+      if (at === -1) d.habits.push(b.dataset.value); else d.habits.splice(at, 1);
+      b.setAttribute("aria-pressed", String(at === -1)); keep();
     });
     $("#pr-session").addEventListener("submit", function (e) { e.preventDefault(); save(d); });
   }
@@ -394,7 +397,6 @@
       n.setAttribute("aria-invalid", "true"); n.focus();
       return;
     }
-    if (!d.feel) { P.say(msg, "Tap how it felt, from 1 to 5.", "error"); return; }
     var done = d.skipped ? "Session " : "You scored " + E.scoreText(d.test, read.score) + ". Session ";
     if (d.studentId === TRY.id) {
       draft = null; keep(); flash = done + "finished. This was a try-out, so nothing was saved."; go("");
@@ -406,7 +408,7 @@
       error = (await sb.from("practice_sessions").insert({
         id: d.id, student_id: d.studentId, practiced_on: today(), goal: d.input.goal, part: d.input.part, minutes: d.input.minutes,
         place: d.input.place, used_trackman: E.usesTrackman(d.input), level: d.input.level, session: { blocks: d.blocks, test: d.test },
-        test_key: d.test.key, test_result: read.result, test_score: read.score, feel: d.feel, note: d.note.trim().slice(0, 300) || null
+        test_key: d.test.key, test_result: read.result, test_score: read.score, habits: d.habits, note: d.note.trim().slice(0, 300) || null
       })).error;
     } catch (e) { error = e; }
     // 23505 = this session is already saved (an earlier try got through but the reply was lost)

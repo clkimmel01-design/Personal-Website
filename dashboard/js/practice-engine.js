@@ -453,7 +453,7 @@
     addDrill("practice", m.practice, games[turn % games.length]);
 
     add("test", m.test, test.key, test.label, test.howTo);
-    add("note", m.note, "note", "Write it down", "How did it feel? Write one thing that worked, or one thing to try next time.");
+    add("note", m.note, "note", "Write it down", "Tap the good habits you did today. Then write down your best shot.");
     return { blocks: blocks, test: test };
   }
 
