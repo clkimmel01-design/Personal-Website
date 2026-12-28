@@ -49,6 +49,19 @@ key into `dashboard/js/config.js`. Never use the service_role / secret key.
 3. Turn on two-step login for your account (Profile > Security in Supabase,
    and MFA in the portal once that phase is built).
 
+## Add the Practice feature
+Do this once, before the Practice page goes live. It needs step 2 done first.
+1. In Supabase, open SQL Editor and click New query.
+2. Open `supabase/practice-sessions.sql`, copy all of it, and paste it in.
+3. Press Run. It should say "Success. No rows returned".
+4. Open Table Editor. You should see `practice_profiles` and `practice_sessions`.
+
+It only adds these two tables and their privacy rules. Running it twice is safe.
+Until it is run, the Practice page says it couldn't load. Nothing else is affected.
+
+To check the session builder, open `dashboard/js/practice-engine.test.html` in a
+browser. It should say all tests passed.
+
 ## Adding a student
 Dashboard > Students > Add a student. Pick "New student" or an existing
 student (to add a parent or second login), choose who will log in, enter the

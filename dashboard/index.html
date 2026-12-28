@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="css/game-rounds.css">
   <link rel="stylesheet" href="css/learning.css">
   <link rel="stylesheet" href="css/ball-striking.css">
+  <link rel="stylesheet" href="css/practice.css">
 </head>
 <body class="portal-app">
 
@@ -39,6 +40,7 @@
   <div id="portal-main" class="dash" hidden>
     <nav class="dash-nav" aria-label="Dashboard">
       <a href="#home" data-tab="home">Home</a>
+      <a href="#practice" data-tab="practice">Practice</a>
       <div class="dash-group">
         <a class="dash-cat" href="#process">Mental</a>
         <div class="dash-group-links" role="group" aria-label="Mental">
@@ -102,6 +104,11 @@
           <p>Ready for your next lesson?</p>
           <a class="btn" href="https://app.gymflow.io/golfTRK/golftrk/overlandpark/site/appointments/375" target="_blank" rel="noopener">Book a lesson</a>
         </div>
+      </section>
+
+      <!-- Practice: one session at a time (js/practice.js, drills in js/practice-engine.js) -->
+      <section class="dash-panel" data-panel="practice" hidden>
+        <div id="pr-body"><p class="auth-small">Loading practice…</p></div>
       </section>
 
       <!-- Strokes Gained -->
@@ -277,5 +284,7 @@
   <script src="js/process-lessons.js"></script>
   <script src="js/learning.js"></script>
   <script src="js/ball-striking.js"></script>
+  <script src="js/practice-engine.js"></script>
+  <script src="js/practice.js"></script>
 </body>
 </html>
