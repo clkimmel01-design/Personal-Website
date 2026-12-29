@@ -49,6 +49,43 @@ key into `dashboard/js/config.js`. Never use the service_role / secret key.
 3. Turn on two-step login for your account (Profile > Security in Supabase,
    and MFA in the portal once that phase is built).
 
+## Add the Practice feature
+Do this once, before the Practice page goes live. It needs step 2 done first.
+1. In Supabase, open SQL Editor and click New query.
+2. Open `supabase/practice-sessions.sql`, copy all of it, and paste it in.
+3. Press Run. It should say "Success. No rows returned".
+4. Open Table Editor. You should see `practice_profiles` and `practice_sessions`.
+
+It only adds these two tables and their privacy rules. Running it twice is safe.
+Until it is run, the Practice page says it couldn't load. Nothing else is affected.
+
+To check the session builder, open `dashboard/js/practice-engine.test.html` in a
+browser. It should say all tests passed.
+
+To see what golfers practiced: Dashboard > Practice. It lists every golfer's sessions, newest
+first. Choose a golfer at the top, or tap a session to see the score and what they did.
+
+## Add Lesson plans
+Do this once, before the Plans page goes live. It needs step 2 done first.
+1. In Supabase, open SQL Editor and click New query.
+2. Open `supabase/lesson-plans.sql`, copy all of it, and paste it in.
+3. Press Run. It should say "Success. No rows returned".
+
+It only adds one table and its privacy rules. Running it twice is safe.
+Until it is run, the Plans page says it couldn't load. Nothing else is affected.
+
+To write a plan: Dashboard > Plans, choose the golfer, press Write a plan.
+Only you, that student and a linked parent can read it.
+
+## Add Driver Speed
+Do this once, before the Driver Speed page goes live. It needs step 2 done first.
+1. In Supabase, open SQL Editor and click New query.
+2. Open `supabase/speed-sessions.sql`, copy all of it, and paste it in.
+3. Press Run. It should say "Success. No rows returned".
+
+It only adds one table and its privacy rules. Running it twice is safe.
+Until it is run, the Driver Speed page says it couldn't load. Nothing else is affected.
+
 ## Adding a student
 Dashboard > Students > Add a student. Pick "New student" or an existing
 student (to add a parent or second login), choose who will log in, enter the
