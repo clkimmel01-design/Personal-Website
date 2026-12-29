@@ -20,7 +20,7 @@
   var LEVEL_SETTINGS = {
     beginner: {                       // COACH TO SET
       startWindowDeg: 5,              // start line, TrackMan: degrees left or right that still count
-      startGateYds: 30,               // start line, no TrackMan: width of the gate 100 yards away
+      startGateYds: 20,               // start line, no TrackMan: width of the gate 150 yards away (set by Caleb)
       curveSideYds: 20,               // curve, TrackMan: yards left or right that still count
       curveZoneYds: 40,               // curve, no TrackMan: full width of the target zone
       pressureZoneYds: 40,            // pressure, full shots: full width of the target zone
@@ -29,13 +29,13 @@
         course_trackman: null, course_game: null, osvea: 6, pressure_shots: 3, pressure_putts: 3 }
     },
     intermediate: {                   // COACH TO SET
-      startWindowDeg: 3, startGateYds: 20, curveSideYds: 15, curveZoneYds: 30, pressureZoneYds: 30,
+      startWindowDeg: 3, startGateYds: 10, curveSideYds: 15, curveZoneYds: 30, pressureZoneYds: 30,
       goals: { contact_smash: null, contact_center: 6, start_window: 6, start_gate: 6, curve_window: 6, curve_zone: 6,
         speed: null, carry: null, wedge_spread: null, wedge_close: 5, chipping: 5, bunkers: 5, putting: 16,
         course_trackman: null, course_game: null, osvea: 8, pressure_shots: 5, pressure_putts: 5 }
     },
     advanced: {                       // COACH TO SET
-      startWindowDeg: 2, startGateYds: 15, curveSideYds: 10, curveZoneYds: 20, pressureZoneYds: 20,
+      startWindowDeg: 2, startGateYds: 5, curveSideYds: 10, curveZoneYds: 20, pressureZoneYds: 20,
       goals: { contact_smash: null, contact_center: 8, start_window: 8, start_gate: 8, curve_window: 8, curve_zone: 8,
         speed: null, carry: null, wedge_spread: null, wedge_close: 7, chipping: 7, bunkers: 7, putting: 20,
         course_trackman: null, course_game: null, osvea: 10, pressure_shots: 7, pressure_putts: 7 }
@@ -254,7 +254,7 @@
         howTo: function (s) { return "Hit 10 balls at one target. After each ball, look at Launch Direction on the screen. It counts if the number is " + s.startWindowDeg + " degrees or less, left or right."; } },
       { key: "start_gate", trackman: false, needs: [RANGE], label: "Through the gate", unit: "out of 10", higherIsBetter: true,
         fields: [outOf10("hits", "Balls that started through the gate")], scoreFrom: { use: "hits" },
-        howTo: function (s) { return "Pick two things about 100 yards away and about " + s.startGateYds + " yards apart. That is your gate. Hit 10 balls and count the ones that start between them, even if they curve later."; } }
+        howTo: function (s) { return "Pick two things about 150 yards away and about " + s.startGateYds + " yards apart. That is your gate. Hit 10 balls and count the ones that start between them, even if they curve later."; } }
     ],
     curve: [
       { key: "curve_window", trackman: true, needs: [BAY, RANGE], label: "Close to the target line", unit: "out of 10", higherIsBetter: true,
