@@ -86,6 +86,18 @@ Do this once, before the Driver Speed page goes live. It needs step 2 done first
 It only adds one table and its privacy rules. Running it twice is safe.
 Until it is run, the Driver Speed page says it couldn't load. Nothing else is affected.
 
+## Add Tasks
+Do this once, before Tasks goes live. It needs step 2 done first.
+1. In Supabase, open SQL Editor and click New query.
+2. Open `supabase/student-tasks.sql`, copy all of it, and paste it in.
+3. Press Run. It should say "Success. No rows returned".
+
+It only adds one table, one function and their privacy rules. Running it twice is safe.
+Until it is run, the Tasks page says it couldn't load. Nothing else is affected.
+
+To give a task: Dashboard > Students > Give a task. Pick one golfer, several, or everyone.
+It shows on their Home until they tick it off. No email or text is sent.
+
 ## Adding a student
 Dashboard > Students > Add a student. Pick "New student" or an existing
 student (to add a parent or second login), choose who will log in, enter the

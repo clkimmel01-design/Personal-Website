@@ -3,8 +3,8 @@
 // Nothing here is made up: a part with no data yet is left out or says what to do first.
 (async function () {
   "use strict";
-  var P = window.Portal, E = window.PracticeEngine, M = window.PROCESS_MODULE;
-  if (!P || !P.configured || !E || !M) return;
+  var P = window.Portal, E = window.PracticeEngine, M = window.PROCESS_MODULE, T = window.PortalTasks;
+  if (!P || !P.configured || !E || !M || !T) return;
   var sb = P.client;
   var body = document.getElementById("home-body");
   if (!body) return;
@@ -67,10 +67,11 @@
       get(sb.from("lesson_plans").select("id, title, lesson_on").eq("student_id", sid)
         .order("lesson_on", { ascending: false }).order("created_at", { ascending: false }).limit(1)),
       get(sb.from("speed_sessions").select("practiced_on, saved_at, mph").eq("student_id", sid).eq("kind", "speed")
-        .order("practiced_on", { ascending: false }).order("saved_at", { ascending: false }).limit(300))
+        .order("practiced_on", { ascending: false }).order("saved_at", { ascending: false }).limit(300)),
+      T.load(sid)
     ]);
     if (no !== loadNo) return;   // a newer request has started
-    show(sid, { profile: r[0], sessions: r[1], striking: r[2], rounds: r[3], lessons: r[4], plans: r[5], speeds: r[6] });
+    show(sid, { profile: r[0], sessions: r[1], striking: r[2], rounds: r[3], lessons: r[4], plans: r[5], speeds: r[6], tasks: r[7] });
   }
 
   // ---------- Caleb's note ----------
@@ -207,9 +208,11 @@
     }).join("") + "</select></div>";
   }
   function show(sid, d) {
-    body.innerHTML = picker() + noteHtml(d.profile) + nextHtml(sid, d.sessions) + planHtml(d.plans) + scoresHtml(d) + '<div class="sc-two">' + processHtml(d) +
+    var golfer = students.find(function (x) { return x.id === sid; });
+    body.innerHTML = picker() + noteHtml(d.profile) + T.homeHtml(d.tasks, sid, golfer ? golfer.first_name : "", isCoach) + nextHtml(sid, d.sessions) + planHtml(d.plans) + scoresHtml(d) + '<div class="sc-two">' + processHtml(d) +
       (isCoach ? "" : '<section class="sc-book"><h2>Next lesson with Caleb</h2><p>Pick a time at GolfTRK Overland Park.</p><p><a class="sc-link" href="' + esc(document.getElementById("book-link").href) + '" target="_blank" rel="noopener">Book a lesson</a></p></section>') + "</div>";
     wireNote(sid);
+    T.wire(body);
     var pick = $("#home-student");
     if (pick) pick.addEventListener("change", async function () {
       coachPick = pick.value; await load();

@@ -1,0 +1,34 @@
+/* Student dashboard: Tasks, on their own page and on Home (sits on top of scorecard.css and plans.css). */
+.tk-list { list-style: none; margin: 0; padding: 0; max-width: 44em; border-top: 1.5px solid var(--green); }
+.tk-list li { padding: 14px 0; border-bottom: 1px solid var(--line); }
+.tk-list p { margin: 0; }
+.tk-do { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 14px; align-items: start; padding: 4px 0; min-height: 36px; font-size: 19px; font-weight: 600; line-height: 1.3; cursor: pointer; }
+.tk-do input { width: 28px; height: 28px; margin: 0; accent-color: var(--green); cursor: pointer; }
+.tk-do span { padding-top: 2px; overflow-wrap: anywhere; }
+.tk-more { padding-left: 42px; }
+.tk-title { font-size: 18px; font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; }
+.tk-due { color: var(--muted); font-size: 15px; }
+.is-late .tk-due { color: #8a1f17; }
+.tk-list .tk-details { margin-top: 6px; white-space: pre-line; overflow-wrap: anywhere; }
+.tk-go a { display: inline-block; padding: 10px 0; font-weight: 600; }
+.tk-list .is-done .tk-do { color: var(--muted); font-weight: 400; text-decoration: line-through; }
+.tk-list .is-done .tk-go { display: none; }
+
+.tk-coach li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 20px; align-items: start; }
+.tk-coach .link-btn { min-width: 6em; text-align: right; }
+.tk-coach .is-sure { color: #8a1f17; font-weight: 600; }
+#tasks-body .student-pick { margin-bottom: 0; }
+
+.tk-home { margin: 0 0 40px; }
+.tk-home h2 { margin: 0 0 8px; color: var(--green); }
+.tk-home > p { margin: 0; }
+.tk-home .tk-links { gap: 0 24px; margin-top: 4px; }
+.tk-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; }
+.tk-links a:not(.btn) { padding: 10px 0; }
+
+.tk-who { border: 0; margin: 0; padding: 0; }
+.tk-who legend { padding: 0; margin-bottom: 4px; font-size: inherit; font-weight: 600; font-stretch: 100%; word-spacing: 0; }
+.pl-form .tk-who .check { margin: 0; min-height: 44px; }
+.tk-who .check input { width: 22px; height: 22px; }
+
+@media (max-width: 800px) { .tk-home { margin-bottom: 28px; } }
