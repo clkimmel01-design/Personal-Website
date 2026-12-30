@@ -24,7 +24,7 @@
 - Driver Speed in the student portal (Tracking): one number per session (fastest club speed), Caleb's rules, 2 minute rest timer, cruising speed test (average of 5 normal drives) at the start and after every 8 sessions. Code: dashboard/js/speed.js
 - Mindset in the student portal (Mental): 6 Golfer A and Golfer B stories Caleb can give as a task. Text is DRAFT in dashboard/js/mindset-stories.js
 - Tasks in the student portal: Caleb gives a task to one or more golfers (Students > Give a task), they tick it off on Home. Code: dashboard/js/tasks.js
-- Portal Home: to-dos first, then scores, then the newest lesson plan written out. Building a practice moved to Practice > Build a practice plan. Portal header shows the logo only and the person's name, never their email (Caleb, 2026-12-30)
+- Portal Home: to-dos first, then scores, then the newest lesson plan written out. The Practice page keeps two kinds of plan apart: Coach’s plan (Caleb writes it) and Your own practice plan (golfers generate it). Portal header shows the logo only and the person's name, never their email (Caleb, 2026-12-30)
 
 ## Next
 - Caleb: read the 6 Mindset stories and change any wording

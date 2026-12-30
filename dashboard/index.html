@@ -67,11 +67,23 @@
       <!-- Category pages. To add a page to a category, add it here and to PARENT in js/dashboard.js. -->
       <section class="dash-panel" data-panel="work" hidden>
         <h1>Practice</h1>
+        <!-- Two kinds of plan, kept apart on purpose (Caleb, 2026-12-30): the one he writes, and the one golfers make. -->
+        <h2 class="dash-sub">Coach’s plan</h2>
+        <p class="cat-lead">Written by Caleb after a lesson.</p>
         <ul class="cat-list">
-          <li><a href="#practice/new"><strong>Build a practice plan</strong><span>Pick what to work on and how long you have.</span></a></li>
-          <li><a href="#practice"><strong>Practice sessions</strong><span>Every session you saved, ready to repeat.</span></a></li>
-          <li><a href="#plans"><strong>Lesson plans</strong><span>Private notes from each lesson.</span></a></li>
+          <li data-golfer><a href="#plans"><strong>Read your coach’s plan</strong><span>The newest one, and older ones.</span></a></li>
+          <li data-coach hidden><a href="#plans"><strong>Coach’s plans</strong><span>Write one, or read what you wrote.</span></a></li>
           <li data-golfer><a href="#tasks"><strong>Tasks</strong><span>Things Caleb asked you to do.</span></a></li>
+        </ul>
+        <h2 class="dash-sub" data-golfer>Your own practice plan</h2>
+        <h2 class="dash-sub" data-coach hidden>Golfers’ own practice plans</h2>
+        <p class="cat-lead" data-golfer>You make this one. Pick a skill and a time, and get a plan to follow.</p>
+        <p class="cat-lead" data-coach hidden>Golfers make these for the days they practice alone.</p>
+        <ul class="cat-list">
+          <li data-golfer><a href="#practice/new"><strong>Generate your own practice plan</strong><span>For the days you practice alone.</span></a></li>
+          <li data-golfer><a href="#practice"><strong>Your saved practices</strong><span>Your scores, and plans you can repeat.</span></a></li>
+          <li data-coach hidden><a href="#practice"><strong>Saved practices</strong><span>What each golfer did, newest first.</span></a></li>
+          <li data-coach hidden><a href="#practice/new"><strong>Generate a practice plan</strong><span>Try it, or record one with a golfer.</span></a></li>
         </ul>
       </section>
       <section class="dash-panel" data-panel="mental" hidden>

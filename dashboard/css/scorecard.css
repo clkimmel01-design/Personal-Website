@@ -23,6 +23,8 @@
 
 /* Category pages (Practice, Mental, Tracking) and the way back to them */
 .portal-app .cat-list { list-style: none; margin: 20px 0 0; padding: 0; max-width: 44em; border-top: 1.5px solid var(--green); }
+.cat-lead { margin: 4px 0 0; color: var(--muted); }
+.portal-app .cat-lead + .cat-list { margin-top: 12px; }
 .cat-list a { display: block; padding: 18px 28px 18px 0; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; position: relative; }
 .cat-list a::after { content: ""; position: absolute; right: 6px; top: 50%; width: 9px; height: 9px; margin-top: -5px; border: solid var(--green); border-width: 2px 2px 0 0; transform: rotate(45deg); }
 .cat-list strong { display: block; font-size: 21px; font-weight: 600; line-height: 1.25; }
@@ -133,7 +135,7 @@
 /* Home: the newest lesson plan written out in full */
 .sc-planfull { max-width: 40em; margin: 36px 0; }
 .portal-app .sc-planfull > h2 { margin: 0; font-size: 34px; color: var(--ink); overflow-wrap: anywhere; }
-.sc-planfull .pl-when { margin-top: 4px; }
+.sc-planfull .pl-when { margin: 0 0 4px; }
 .sc-planfull .pl-text { margin-top: 12px; padding-top: 16px; }
 .sc-planfull .pl-text h2 { font-size: 22px; margin-top: 22px; }
 .sc-planfull > p:last-child { margin: 0; }

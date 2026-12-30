@@ -1,4 +1,4 @@
-// Student dashboard: Home. To-dos, Caleb's note, scores, the newest lesson plan written out and the Process.
+// Student dashboard: Home. To-dos, Caleb's note, scores, the newest coach’s plan written out and the Process.
 // Building a practice is not here on purpose (Caleb, 2026-12-30). It's under Practice.
 // Golfers and parents see the chosen student. The coach picks a golfer, sees their Home and writes the note.
 // Nothing here is made up: a part with no data yet is left out or says what to do first.
@@ -102,11 +102,11 @@
     });
   }
 
-  // ---------- The newest lesson plan, in full (drawn by js/plans.js). Left out when there is none. ----------
+  // ---------- The newest coach’s plan, in full (drawn by js/plans.js). Left out when there is none. ----------
   function planHtml(plans) {
     var p = (plans.data || [])[0];
     if (!p) return "";
-    return '<section class="sc-planfull"><h2>' + esc(p.title) + '</h2><p class="pl-when">Lesson plan, ' + shortDay(p.lesson_on + "T12:00:00") + '</p><div class="pl-text">' + window.PortalPlans.html(p.body) + '</div><p><a class="sc-link" href="' + (isCoach ? "#plans/" + esc(p.id) + '">Open this plan' : '#plans">See older plans') + "</a></p></section>";
+    return '<section class="sc-planfull"><p class="pl-when">Coach’s plan from Caleb, ' + shortDay(p.lesson_on + "T12:00:00") + '</p><h2>' + esc(p.title) + '</h2><div class="pl-text">' + window.PortalPlans.html(p.body) + '</div><p><a class="sc-link" href="' + (isCoach ? "#plans/" + esc(p.id) + '">Open this coach’s plan' : '#plans">See all coach’s plans') + "</a></p></section>";
   }
 
   // ---------- Scores: one row per test, oldest try first. The circle is the best score ever. ----------

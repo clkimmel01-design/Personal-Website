@@ -17,7 +17,7 @@
     { key: "ball-striking", name: "Ball Striking Challenge", href: "#ball-striking", go: "Open the challenge", title: "Take the Ball Striking Challenge" },
     { key: "speed", name: "Driver Speed", href: "#speed", go: "Open Driver Speed", title: "Do one driver speed session" },
     { key: "selection-game", name: "Selection Game", href: "../selection-game.html", go: "Play the game", title: "Play one round of the Selection Game" },
-    { key: "plans", name: "Lesson plans", href: "#plans", go: "Open your plans", title: "Read your lesson plan" }
+    { key: "plans", name: "Coach’s plans", href: "#plans", go: "Open your coach’s plan", title: "Read your coach’s plan" }
   ].concat(((M && M.lessons) || []).map(function (l) {
     return { key: "learning/" + l.id, name: "Process lesson: " + l.title, href: "#learning/" + l.id, go: "Open the lesson", title: "Read the lesson: " + l.title };
   }), (window.MINDSET || []).map(function (s) {

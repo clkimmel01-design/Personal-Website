@@ -171,7 +171,7 @@
     var first = !(profile && profile.level), p = profile || {}, lv = p.level || "", picks = (p.improve_on || []).slice();
     var scores = p.typical_score && SCORES.indexOf(p.typical_score) === -1 ? SCORES.concat(p.typical_score) : SCORES;
     body.innerHTML = (first ? picker() : '<a class="ln-back" href="#practice">Back</a>') +
-      head(first ? "Let's set up your practice" : "About your golf", first ? "A few quick questions. Then you can build your first session." : "") +
+      head(first ? "Let's set up your practice" : "About your golf", first ? "A few quick questions. Then you can generate your own practice plan." : "") +
       '<form id="pr-profile" novalidate>' +
       step(1, "What's your level?", chips("level", [
         { id: "beginner", name: "Beginner", about: "New, or still learning the basics" },
@@ -181,7 +181,7 @@
         scores.map(function (x) { return "<option" + (x === p.typical_score ? " selected" : "") + ">" + esc(x) + "</option>"; }).join("") + "</select>") +
       step(3, "What do you want to improve?", '<p class="auth-small">Pick up to ' + MOST + ".</p>" + chips("improve", IMPROVE, "")) +
       step(4, "Something else, or a big goal?", '<textarea id="pr-goal" class="pr-input" rows="3" maxlength="300" aria-label="Something else, or a big goal" placeholder="Optional. For example: break 90 this summer.">' + esc(p.long_term_goal) + "</textarea>") +
-      '<button type="submit" class="btn" id="pr-save-profile">' + (first ? "Save and build a session" : "Save") + '</button><p class="portal-msg" id="pr-msg" role="status" aria-live="polite" hidden></p></form>';
+      '<button type="submit" class="btn" id="pr-save-profile">' + (first ? "Save and make a plan" : "Save") + '</button><p class="portal-msg" id="pr-msg" role="status" aria-live="polite" hidden></p></form>';
     wirePicker();
     on('[data-pick="level"]', function (b) {
       lv = b.dataset.value;
@@ -238,7 +238,7 @@
   function golferName(sid) { var st = studentById(sid); return st ? fullName(st) : "Golfer"; }
   function coachHome() {
     var st = coachPick ? studentById(coachPick) : null, max = coachPick ? 300 : COACH_ROWS;
-    var html = picker() + head(st ? st.first_name + "’s practice" : "Practice sessions", rows.length ? "Newest first. Tap a session to see what they did." : "");
+    var html = picker() + head(st ? st.first_name + "’s practice" : "Saved practices", rows.length ? "Newest first. Tap a session to see what they did." : "");
     if (flash) { html += '<p class="portal-msg is-ok pr-flash" role="status">' + esc(flash) + "</p>"; flash = ""; }
     if (draft) html += resumeHtml();
     var list = rows.map(function (r) { return { on: r.practiced_on, at: r.created_at, row: r }; })
@@ -316,11 +316,11 @@
 
   // ---------- Practice home: build button and history ----------
   function home() {
-    var html = picker() + head("Practice", "Build one session at a time. Each one ends with a short test, so you can see yourself improve.");
+    var html = picker() + head("Your saved practices", "These are practice plans you made yourself. Each one ends with a short test, so you can see yourself improve.");
     if (flash) { html += '<p class="portal-msg is-ok pr-flash" role="status">' + esc(flash) + "</p>"; flash = ""; }
     if (draft) html += resumeHtml();
     else {
-      html += '<p><a class="btn" href="#practice/new">Build a session</a></p>';
+      html += '<p><a class="btn" href="#practice/new">Generate your own practice plan</a></p>';
     }
     html += thisWeek() + '<h2 class="dash-sub">Your sessions</h2>';
     if (!rows.length) {
@@ -384,7 +384,7 @@
     var bay = picked.indexOf("trackman") !== -1, onlyBay = bay && picked.length === 1, tm = onlyBay ? true : c.trackman;
     var stuck = c.goal === "distance" && tm === false && !bay;
 
-    body.innerHTML = '<a class="ln-back" href="#practice">Back</a>' + head("Build a session") +
+    body.innerHTML = '<a class="ln-back" href="#practice">Back</a>' + head(isCoach ? "Generate a practice plan" : "Generate your own practice plan") +
       step(1, "What do you want to get better at?", chips("goal", E.GOALS.map(function (g) {
         return { id: g.id, name: g.name, about: g.parts.map(function (p) { return p.name; }).join(", ") };
       }), c.goal)) +
@@ -398,7 +398,7 @@
       step(5, "Do you have TrackMan or a launch monitor?", chips("trackman", [{ id: "yes", name: "Yes" }, { id: "no", name: "No", off: onlyBay }], tm === null ? "" : tm ? "yes" : "no") +
         '<p class="auth-small pr-hint">' + (onlyBay ? "A TrackMan bay has one." : "It’s a device that shows how far and how fast you hit it.") + "</p>") +
       '<div class="portal-msg is-info" id="pr-swap" role="status" hidden><p>' + esc("Distance practice needs TrackMan or a launch monitor, so you can see your numbers. Try Ball striking instead.") + '</p><button type="button" class="btn btn-sm" id="pr-to-striking">Switch to Ball striking</button></div>' +
-      '<button type="button" class="btn" id="pr-build">Build my session</button><p class="portal-msg" id="pr-msg" role="status" aria-live="polite" hidden></p>';
+      '<button type="button" class="btn" id="pr-build">Generate my plan</button><p class="portal-msg" id="pr-msg" role="status" aria-live="polite" hidden></p>';
 
     P.show($("#pr-swap"), stuck);
     P.show($("#pr-build"), !stuck);
