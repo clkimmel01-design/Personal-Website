@@ -47,21 +47,33 @@
 
   // ---- Tabs (address bar #hash keeps the place on reload) ----
   document.querySelectorAll("[data-coach]").forEach(function (el) { el.hidden = !isCoach; });
-  var tabs = ["home", "plans", "tasks", "practice", "process", "learning", "game", "ball-striking", "speed", "stats", "profile"].concat(isCoach ? ["students"] : []);
+  document.querySelectorAll("[data-golfer]").forEach(function (el) { el.hidden = isCoach; });
+  var tabs = ["home", "work", "mental", "tracking", "plans", "tasks", "practice", "process", "learning", "game", "ball-striking", "speed", "stats", "profile"].concat(isCoach ? ["students"] : []);
+
+  // The menu link each page sits under. Pages not listed here have their own link.
+  var PARENT = {
+    practice: "work", plans: "work", tasks: isCoach ? "students" : "work",
+    process: "mental", learning: "mental", game: "mental",
+    "ball-striking": "tracking", speed: "tracking", stats: "tracking"
+  };
 
   function openTab() {
-    var name = window.location.hash.replace("#", "").split("/")[0] || "home";
+    var path = window.location.hash.replace("#", "").split("/");
+    var name = path[0] || "home";
     if (tabs.indexOf(name) === -1) name = "home";
     document.querySelectorAll(".dash-panel").forEach(function (p) { p.hidden = p.dataset.panel !== name; });
-    var lit = name === "tasks" ? (isCoach ? "students" : "home") : name;   // Tasks isn't in the menu
+    var lit = PARENT[name] || name;
     document.querySelectorAll(".dash-nav a[data-tab]").forEach(function (a) {
-      if (a.dataset.tab === lit) a.setAttribute("aria-current", "page");
+      if (a.dataset.tab === lit) a.setAttribute("aria-current", lit === name ? "page" : "true");
       else a.removeAttribute("aria-current");
     });
-    // Mark the open category (on phones, only that category's links show)
-    document.querySelectorAll(".dash-group").forEach(function (g) {
-      g.classList.toggle("is-open", Boolean(g.querySelector('[aria-current="page"]')));
-    });
+    // The way back to the category. Deeper pages (#learning/options) have their own back links.
+    var up = $("dash-up");
+    if (lit !== name) {
+      up.href = "#" + lit;
+      up.textContent = document.querySelector('.dash-nav a[data-tab="' + lit + '"]').textContent;
+    }
+    P.show(up, lit !== name && !path[1]);
     if (name === "students") loadStudents();
     window.scrollTo(0, 0);
   }

@@ -53,7 +53,7 @@
 - Selection Game: open sign-up for non-students (only invited portal students save rounds today)
 - Selection Game ideas: levels, more greens, stress meter with breathing, Visualize/Execute/Accept modes
 - Portal: Strokes Gained is hidden for now (2026-12-23). Bring back later (pick and cite the benchmark table first)
-- Portal menu (2026-12-23): Mental = Process, Learning the Process, Selection Game. Tracking = Ball Striking Challenge, Stats, more to come
+- Portal menu (2026-12-30): Home, Practice, Mental, Tracking, Students (coach), Profile. Practice, Mental and Tracking each open a page that lists what is inside. New pages go on one of those lists (dashboard/index.html), not in the menu
 - Portal: decide what Stats tracks
 - Portal: after-round OSVEA check-in (Caleb approves the questions)
 - More Learning modules (The Process is the first)

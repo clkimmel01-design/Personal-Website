@@ -20,9 +20,17 @@
 .portal-app .dash { grid-template-columns: 210px minmax(0, 1fr); gap: 56px; padding-top: 36px; }
 .portal-app .dash-nav { gap: 0; }
 .portal-app .dash-nav a { border-radius: 0; padding: 10px 12px; }
-.portal-app .dash-group { gap: 0; }
-.portal-app .dash-nav .dash-cat { text-transform: none; letter-spacing: 0; font-size: 16px; font-weight: 700; color: var(--green); padding: 10px 12px; }
-.portal-app .dash-group-links { gap: 0; }
+
+/* Category pages (Practice, Mental, Tracking) and the way back to them */
+.portal-app .cat-list { list-style: none; margin: 20px 0 0; padding: 0; max-width: 44em; border-top: 1.5px solid var(--green); }
+.cat-list a { display: block; padding: 18px 28px 18px 0; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; position: relative; }
+.cat-list a::after { content: ""; position: absolute; right: 6px; top: 50%; width: 9px; height: 9px; margin-top: -5px; border: solid var(--green); border-width: 2px 2px 0 0; transform: rotate(45deg); }
+.cat-list strong { display: block; font-size: 21px; font-weight: 600; line-height: 1.25; }
+.cat-list a:hover strong { text-decoration: underline; }
+.cat-list span { display: block; margin-top: 3px; color: var(--muted); }
+.portal-app .dash-body .dash-up { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin: -10px 0 6px; font-weight: 600; text-decoration: none; }
+.dash-up::before { content: ""; width: 8px; height: 8px; border: solid currentColor; border-width: 0 0 2px 2px; transform: rotate(45deg); }
+.portal-app .dash-body .dash-up:hover { text-decoration: underline; }
 
 /* Caleb's note */
 .sc-note { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 20px; align-items: start; padding-bottom: 24px; margin-bottom: 28px; border-bottom: 1px solid var(--line); }
@@ -103,21 +111,17 @@
 
 @media (max-width: 800px) {
   .portal-app { padding-bottom: calc(66px + env(safe-area-inset-bottom)); }
-  .portal-app:has(.dash-group.is-open) { padding-bottom: calc(114px + env(safe-area-inset-bottom)); }
   .portal-app .site-header { position: static; }
   .portal-app .site-header .wrap { flex-wrap: nowrap; justify-content: space-between; min-height: 60px; padding-block: 6px; }
   .portal-app .portal-user a { display: block; }
   .portal-app #signout-btn { display: none; }   /* on phones, Sign out is on the Profile page: tap your name */
   .portal-app .dash { grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 20px 20px 32px; }
 
-  /* Menu at the bottom, in reach of a thumb. An open category shows its links just above. */
+  /* Menu at the bottom, in reach of a thumb. */
   .portal-app .dash-nav { position: fixed; inset: auto 0 0; z-index: 20; margin: 0; padding: 0 0 env(safe-area-inset-bottom); flex-wrap: wrap; gap: 0; background: #fff; border: 0; border-top: 1.5px solid var(--green); }
-  .portal-app .dash-nav > a, .portal-app .dash-nav .dash-cat { flex: 1 1 0; display: grid; place-items: center; min-height: 60px; padding: 4px 2px; font-size: 15px; font-weight: 500; color: var(--muted); }
-  .portal-app .dash-nav > a[aria-current="page"], .portal-app .dash-group.is-open .dash-cat { background: var(--green); color: #fff; font-weight: 600; box-shadow: none; }
+  .portal-app .dash-nav > a { flex: 1 1 0; display: grid; place-items: center; min-height: 60px; padding: 4px 2px; font-size: 15px; font-weight: 500; color: var(--muted); }
+  .portal-app .dash-nav > a[aria-current] { background: var(--green); color: #fff; font-weight: 600; box-shadow: none; }
   .portal-app .dash-nav .nav-profile { display: none; }
-  .portal-app .dash-group.is-open .dash-group-links { order: -1; border: 0; border-bottom: 1px solid var(--line); padding: 0 12px; gap: 0; }
-  .portal-app .dash-nav .dash-group-links a { font-size: 15px; padding: 12px 8px; min-height: 48px; }
-  .portal-app .dash-nav .dash-group-links a[aria-current="page"] { background: none; color: var(--green); font-weight: 700; box-shadow: inset 0 -3px 0 var(--green); }
 
   .portal-app .dash-panel h1 { font-size: 36px; }
   .portal-app .dash-sub, .portal-app .dash-body h2 { font-size: 23px; }

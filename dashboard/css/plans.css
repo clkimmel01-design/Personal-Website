@@ -42,6 +42,3 @@
   .pl-list a { display: grid; }
   .sc-plan { margin-bottom: 26px; }
 }
-@media (max-width: 480px) {
-  .portal-app .dash-nav > a, .portal-app .dash-nav .dash-cat { font-size: 14px; }
-}
