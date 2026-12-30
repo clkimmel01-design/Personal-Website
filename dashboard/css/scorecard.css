@@ -137,5 +137,4 @@
 .sc-planfull .pl-text { margin-top: 12px; padding-top: 16px; }
 .sc-planfull .pl-text h2 { font-size: 22px; margin-top: 22px; }
 .sc-planfull > p:last-child { margin: 0; }
-.sc-scores + .tk-home { margin-top: 36px; }
 @media (max-width: 800px) { .sc-planfull { margin: 28px 0; } .portal-app .sc-planfull > h2 { font-size: 30px; } }

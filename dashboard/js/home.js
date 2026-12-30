@@ -1,4 +1,4 @@
-// Student dashboard: Home. Caleb's note, scores, the newest lesson plan written out, tasks and the Process.
+// Student dashboard: Home. To-dos, Caleb's note, scores, the newest lesson plan written out and the Process.
 // Building a practice is not here on purpose (Caleb, 2026-12-30). It's under Practice.
 // Golfers and parents see the chosen student. The coach picks a golfer, sees their Home and writes the note.
 // Nothing here is made up: a part with no data yet is left out or says what to do first.
@@ -180,7 +180,7 @@
   }
   function show(sid, d) {
     var golfer = students.find(function (x) { return x.id === sid; });
-    body.innerHTML = picker() + noteHtml(d.profile) + scoresHtml(d) + planHtml(d.plans) + T.homeHtml(d.tasks, sid, golfer ? golfer.first_name : "", isCoach) + '<div class="sc-two">' + processHtml(d) +
+    body.innerHTML = picker() + T.homeHtml(d.tasks, sid, golfer ? golfer.first_name : "", isCoach) + noteHtml(d.profile) + scoresHtml(d) + planHtml(d.plans) + '<div class="sc-two">' + processHtml(d) +
       (isCoach ? "" : '<section class="sc-book"><h2>Next lesson with Caleb</h2><p>Pick a time at GolfTRK Overland Park.</p><p><a class="sc-link" href="' + esc(document.getElementById("book-link").href) + '" target="_blank" rel="noopener">Book a lesson</a></p></section>') + "</div>";
     wireNote(sid);
     T.wire(body);
