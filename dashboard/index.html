@@ -18,6 +18,7 @@
   <link rel="stylesheet" href="css/scorecard.css">
   <link rel="stylesheet" href="css/plans.css">
   <link rel="stylesheet" href="css/speed.css">
+  <link rel="stylesheet" href="css/tasks.css">
 </head>
 <body class="portal-app">
 
@@ -83,6 +84,11 @@
         <div id="plans-body"><p class="auth-small">Loading plans…</p></div>
       </section>
 
+      <!-- Tasks from Caleb (js/tasks.js). Reached from Home and Students, not the menu, so the phone menu stays short. -->
+      <section class="dash-panel" data-panel="tasks" hidden>
+        <div id="tasks-body"><p class="auth-small">Loading tasks…</p></div>
+      </section>
+
       <!-- Practice: one session at a time (js/practice.js, drills in js/practice-engine.js) -->
       <section class="dash-panel" data-panel="practice" hidden>
         <div id="pr-body"><p class="auth-small">Loading practice…</p></div>
@@ -143,6 +149,7 @@
       <!-- Coach: Students -->
       <section class="dash-panel" data-panel="students" hidden>
         <h1>Students</h1>
+        <p class="tk-links"><a class="btn" href="#tasks/new">Give a task</a> <a href="#tasks">See all tasks</a></p>
 
         <div class="dash-box add-student">
           <h2>Add a student</h2>
@@ -271,6 +278,7 @@
   <script src="js/ball-striking.js"></script>
   <script src="js/practice-engine.js"></script>
   <script src="js/practice.js"></script>
+  <script src="js/tasks.js"></script>
   <script src="js/home.js"></script>
   <script src="js/plans.js"></script>
   <script src="js/speed.js"></script>

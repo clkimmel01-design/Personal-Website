@@ -47,14 +47,15 @@
 
   // ---- Tabs (address bar #hash keeps the place on reload) ----
   document.querySelectorAll("[data-coach]").forEach(function (el) { el.hidden = !isCoach; });
-  var tabs = ["home", "plans", "practice", "process", "learning", "game", "ball-striking", "speed", "stats", "profile"].concat(isCoach ? ["students"] : []);
+  var tabs = ["home", "plans", "tasks", "practice", "process", "learning", "game", "ball-striking", "speed", "stats", "profile"].concat(isCoach ? ["students"] : []);
 
   function openTab() {
     var name = window.location.hash.replace("#", "").split("/")[0] || "home";
     if (tabs.indexOf(name) === -1) name = "home";
     document.querySelectorAll(".dash-panel").forEach(function (p) { p.hidden = p.dataset.panel !== name; });
+    var lit = name === "tasks" ? (isCoach ? "students" : "home") : name;   // Tasks isn't in the menu
     document.querySelectorAll(".dash-nav a[data-tab]").forEach(function (a) {
-      if (a.dataset.tab === name) a.setAttribute("aria-current", "page");
+      if (a.dataset.tab === lit) a.setAttribute("aria-current", "page");
       else a.removeAttribute("aria-current");
     });
     // Mark the open category (on phones, only that category's links show)
