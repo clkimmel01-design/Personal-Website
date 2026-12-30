@@ -41,6 +41,10 @@ button.btn:disabled { opacity: .6; cursor: wait; transform: none; }
 .wrap.portal-setup { padding: 64px 20px; text-align: center; }
 .wrap.portal-setup h1 { color: var(--green); font-weight: 600; }
 
+/* Bar at the top of old and test copies of the site (js/portal.js) */
+.test-copy { margin: 0; padding: 12px 20px; background: #1a1f1b; color: #fff; font-size: 16px; text-align: center; }
+.test-copy a { color: #fff; font-weight: 600; display: inline-block; padding: 4px 0; }
+
 /* Dashboard layout */
 .portal-user { display: flex; align-items: center; gap: 14px; font-size: 15px; font-weight: 500; }
 .dash { max-width: 1140px; margin: 0 auto; padding: 32px 20px 64px; display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 40px; }
