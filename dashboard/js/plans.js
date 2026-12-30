@@ -9,6 +9,7 @@
   var body = document.getElementById("plans-body");
   if (!body) return;
 
+  window.PortalPlans = { html: planHtml };   // Home shows the newest plan written out
   var s = await sb.auth.getSession();
   var session = s && s.data && s.data.session;
   if (!session) return;

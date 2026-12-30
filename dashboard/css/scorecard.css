@@ -42,14 +42,6 @@
 .sc-noteform label { display: block; font-weight: 600; margin-bottom: 6px; }
 .sc-noteform .pr-input { max-width: none; margin-bottom: 10px; }
 
-/* Next practice */
-.sc-next { display: flex; align-items: center; justify-content: space-between; gap: 20px 40px; margin-bottom: 40px; }
-.portal-app .sc-next h1 { font-size: 60px; line-height: 1; margin: 0; }
-.sc-next p { margin: 8px 0 0; font-size: 19px; }
-.sc-go { display: grid; justify-items: center; flex: none; }
-.sc-go .btn { font-size: 18px; padding: 16px 34px; }
-.sc-go a:not(.btn) { padding: 12px 0; font-size: 16px; }
-
 /* Scores */
 .sc-scores h2, .sc-process h2, .sc-book h2 { margin: 0 0 6px; color: var(--green); }
 .sc-scores > p { margin: 0; }
@@ -104,7 +96,6 @@
 
 @media (min-width: 801px) and (max-width: 1080px) {
   .portal-app .dash { gap: 36px; }
-  .portal-app .sc-next h1 { font-size: 46px; }
   .sc-table tbody td { width: 62px; }
   .sc-two { gap: 32px 36px; }
 }
@@ -128,10 +119,6 @@
   .sc-note { grid-template-columns: 60px minmax(0, 1fr); gap: 14px; padding: 0; margin-bottom: 20px; border: 0; }
   .sc-note img { width: 60px; height: 60px; }
   .sc-note blockquote { font-size: 21px; }
-  .sc-next { display: block; margin-bottom: 26px; }
-  .portal-app .sc-next h1 { font-size: 38px; }
-  .sc-next p { font-size: 17px; margin-top: 6px; }
-  .sc-go { justify-items: stretch; text-align: center; margin-top: 16px; }
   .sc-wide { display: none; }
   .sc-narrow { display: inline; }
   .sc-table tbody td { width: 52px; height: 56px; font-size: 19px; }
@@ -142,3 +129,13 @@
 @media (max-width: 600px) {
   .sc-row { grid-template-columns: repeat(5, minmax(0, 56px)); gap: 12px; justify-content: space-between; }
 }
+
+/* Home: the newest lesson plan written out in full */
+.sc-planfull { max-width: 40em; margin: 36px 0; }
+.portal-app .sc-planfull > h2 { margin: 0; font-size: 34px; color: var(--ink); overflow-wrap: anywhere; }
+.sc-planfull .pl-when { margin-top: 4px; }
+.sc-planfull .pl-text { margin-top: 12px; padding-top: 16px; }
+.sc-planfull .pl-text h2 { font-size: 22px; margin-top: 22px; }
+.sc-planfull > p:last-child { margin: 0; }
+.sc-scores + .tk-home { margin-top: 36px; }
+@media (max-width: 800px) { .sc-planfull { margin: 28px 0; } .portal-app .sc-planfull > h2 { font-size: 30px; } }

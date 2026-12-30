@@ -19,14 +19,14 @@
   <link rel="stylesheet" href="css/plans.css">
   <link rel="stylesheet" href="css/speed.css">
   <link rel="stylesheet" href="css/tasks.css">
+  <link rel="stylesheet" href="css/mindset.css">
 </head>
 <body class="portal-app">
 
   <header class="site-header">
     <div class="wrap">
       <a class="brand" href="../index.html">
-        <img src="../images/logo-mark.png" alt="" width="39" height="43">
-        <span>CALEB KIMMEL</span>
+        <img src="../images/logo-mark.png" alt="Caleb Kimmel Golf, home" width="39" height="43">
       </a>
       <div class="portal-user" id="portal-user" hidden>
         <a href="#profile" id="user-name"></a>
@@ -68,7 +68,8 @@
       <section class="dash-panel" data-panel="work" hidden>
         <h1>Practice</h1>
         <ul class="cat-list">
-          <li><a href="#practice"><strong>Practice sessions</strong><span>One game to play and one score to save.</span></a></li>
+          <li><a href="#practice/new"><strong>Build a practice plan</strong><span>Pick what to work on and how long you have.</span></a></li>
+          <li><a href="#practice"><strong>Practice sessions</strong><span>Every session you saved, ready to repeat.</span></a></li>
           <li><a href="#plans"><strong>Lesson plans</strong><span>Private notes from each lesson.</span></a></li>
           <li data-golfer><a href="#tasks"><strong>Tasks</strong><span>Things Caleb asked you to do.</span></a></li>
         </ul>
@@ -78,6 +79,7 @@
         <ul class="cat-list">
           <li><a href="#process"><strong>Process</strong><span>The five steps for every shot, on one page.</span></a></li>
           <li><a href="#learning"><strong>Learning the Process</strong><span>Short lessons on each step, then a final quiz.</span></a></li>
+          <li><a href="#mindset"><strong>Mindset</strong><span>Short stories about two golfers with the same swing.</span></a></li>
           <li><a href="#game"><strong>Selection Game</strong><span>Practice picking the right shot over 9 holes.</span></a></li>
         </ul>
       </section>
@@ -133,6 +135,11 @@
       <!-- Mental: Learning the Process (js/learning.js, text in js/process-lessons.js) -->
       <section class="dash-panel" data-panel="learning" hidden>
         <div id="ln-body"><p class="auth-small">Loading lessons…</p></div>
+      </section>
+
+      <!-- Mental: Mindset, Golfer A and Golfer B stories (js/mindset.js, text in js/mindset-stories.js) -->
+      <section class="dash-panel" data-panel="mindset" hidden>
+        <div id="mindset-body"><p class="auth-small">Loading stories…</p></div>
       </section>
 
       <!-- Mental: Selection Game rounds (js/game-rounds.js) -->
@@ -291,9 +298,11 @@
   <script src="js/ball-striking.js"></script>
   <script src="js/practice-engine.js"></script>
   <script src="js/practice.js"></script>
+  <script src="js/mindset-stories.js"></script>
   <script src="js/tasks.js"></script>
-  <script src="js/home.js"></script>
+  <script src="js/mindset.js"></script>
   <script src="js/plans.js"></script>
+  <script src="js/home.js"></script>
   <script src="js/speed.js"></script>
 </body>
 </html>

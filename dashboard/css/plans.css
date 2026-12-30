@@ -31,14 +31,7 @@
 .pl-hint { margin: 0 0 8px; color: var(--muted); font-size: 15px; }
 .pl-look { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--line); }
 
-/* Home: link to the newest plan */
-.sc-plan { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 4px 24px; margin: 0 0 36px; padding: 14px 0; border-block: 1px solid var(--line); }
-.sc-plan p { margin: 0; font-size: 17px; overflow-wrap: anywhere; }
-.sc-plan small { display: block; font-size: 15px; color: var(--muted); }
-.sc-plan a { font-weight: 600; padding: 8px 0; }
-
 @media (max-width: 800px) {
   .pl-text { font-size: 18px; }
   .pl-list a { display: grid; }
-  .sc-plan { margin-bottom: 26px; }
 }

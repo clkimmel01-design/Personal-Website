@@ -25,7 +25,17 @@
   }
 
   // ---- Header ----
-  $("user-name").textContent = state.profile.full_name || state.profile.email;
+  // The person's name, never their email: the name they saved on Profile, or the golfer's name on their own login.
+  // A parent who hasn't saved a name yet is asked for it.
+  var own = null;
+  if (!isCoach && !state.profile.full_name) {
+    var acc = await sb.from("student_access").select("student_id, relation").eq("user_id", user.id).eq("relation", "self");
+    own = state.students.find(function (s) { return (acc.data || []).some(function (a) { return a.student_id === s.id; }); });
+  }
+  function showName() {
+    $("user-name").textContent = state.profile.full_name || (own ? own.first_name + (own.last_name ? " " + own.last_name : "") : "Add your name");
+  }
+  showName();
   P.show($("portal-user"), true);
   P.show($("portal-main"), true);
   ["signout-btn", "signout-here"].forEach(function (id) { $(id).addEventListener("click", function () { sb.auth.signOut(); }); });
@@ -48,12 +58,12 @@
   // ---- Tabs (address bar #hash keeps the place on reload) ----
   document.querySelectorAll("[data-coach]").forEach(function (el) { el.hidden = !isCoach; });
   document.querySelectorAll("[data-golfer]").forEach(function (el) { el.hidden = isCoach; });
-  var tabs = ["home", "work", "mental", "tracking", "plans", "tasks", "practice", "process", "learning", "game", "ball-striking", "speed", "stats", "profile"].concat(isCoach ? ["students"] : []);
+  var tabs = ["home", "work", "mental", "tracking", "plans", "tasks", "practice", "process", "learning", "mindset", "game", "ball-striking", "speed", "stats", "profile"].concat(isCoach ? ["students"] : []);
 
   // The menu link each page sits under. Pages not listed here have their own link.
   var PARENT = {
     practice: "work", plans: "work", tasks: isCoach ? "students" : "work",
-    process: "mental", learning: "mental", game: "mental",
+    process: "mental", learning: "mental", mindset: "mental", game: "mental",
     "ball-striking": "tracking", speed: "tracking", stats: "tracking"
   };
 
@@ -206,7 +216,7 @@
     var r = await sb.from("profiles").update({ full_name: name }).eq("id", user.id);
     if (r.error) { P.say($("name-msg"), "Couldn't save. Please try again.", "error"); return; }
     state.profile.full_name = name;
-    $("user-name").textContent = name || state.profile.email;
+    showName();
       P.say($("name-msg"), "Saved.", "ok");
   });
 
