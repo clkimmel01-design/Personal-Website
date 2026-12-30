@@ -19,6 +19,7 @@
   <link rel="stylesheet" href="css/plans.css">
   <link rel="stylesheet" href="css/speed.css">
   <link rel="stylesheet" href="css/tasks.css">
+  <link rel="stylesheet" href="css/mindset.css">
 </head>
 <body class="portal-app">
 
@@ -51,6 +52,7 @@
         <div class="dash-group-links" role="group" aria-label="Mental">
           <a href="#process" data-tab="process">Process</a>
           <a href="#learning" data-tab="learning">Learning the Process</a>
+          <a href="#mindset" data-tab="mindset">Mindset</a>
           <a href="#game" data-tab="game">Selection Game</a>
         </div>
       </div>
@@ -120,6 +122,11 @@
       <!-- Mental: Learning the Process (js/learning.js, text in js/process-lessons.js) -->
       <section class="dash-panel" data-panel="learning" hidden>
         <div id="ln-body"><p class="auth-small">Loading lessons…</p></div>
+      </section>
+
+      <!-- Mental: Mindset, Golfer A and Golfer B stories (js/mindset.js, text in js/mindset-stories.js) -->
+      <section class="dash-panel" data-panel="mindset" hidden>
+        <div id="mindset-body"><p class="auth-small">Loading stories…</p></div>
       </section>
 
       <!-- Mental: Selection Game rounds (js/game-rounds.js) -->
@@ -278,7 +285,9 @@
   <script src="js/ball-striking.js"></script>
   <script src="js/practice-engine.js"></script>
   <script src="js/practice.js"></script>
+  <script src="js/mindset-stories.js"></script>
   <script src="js/tasks.js"></script>
+  <script src="js/mindset.js"></script>
   <script src="js/home.js"></script>
   <script src="js/plans.js"></script>
   <script src="js/speed.js"></script>

@@ -1,0 +1,35 @@
+/* Student dashboard: Mindset stories (sits on top of scorecard.css and plans.css). */
+.ms-list { list-style: none; margin: 0 0 12px; padding: 0; max-width: 44em; border-top: 1.5px solid var(--green); }
+.ms-list a { display: block; padding: 15px 0; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; }
+.ms-list strong { display: block; font-size: 19px; font-weight: 600; line-height: 1.25; }
+.ms-list a:hover strong { text-decoration: underline; }
+.ms-list span { display: block; margin-top: 3px; color: var(--muted); }
+
+.ms-story { max-width: 54em; font-size: 18px; line-height: 1.5; }
+.portal-app .ms-story h1 { margin: 0; }
+.ms-idea { margin: 8px 0 0; font-weight: 600; color: var(--green); }
+.ms-scene { margin: 20px 0 0; max-width: 36em; }
+.ms-moment { margin-top: 30px; border-top: 1.5px solid var(--green); padding-top: 12px; }
+.portal-app .ms-story h2 { margin: 0 0 12px; color: var(--green); }
+.ms-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; }
+.ms-pair h3 { margin: 0 0 4px; font-size: 19px; color: var(--muted); }
+.ms-pair p { margin: 0; }
+.ms-b { border-left: 1px solid var(--line); padding-left: 28px; }
+.ms-b h3 { color: var(--green); }
+.ms-end { margin-top: 34px; border-top: 1.5px solid var(--green); padding-top: 14px; }
+.ms-end p { margin: 0 0 24px; max-width: 36em; }
+.portal-app .ms-end h2 { margin-bottom: 4px; }
+#ms-task p { margin: 0 0 12px; }
+.ms-next { margin: 20px 0 0; }
+.ms-next a { display: inline-block; padding: 10px 0; font-weight: 600; }
+
+@media (max-width: 700px) {
+  .ms-pair { grid-template-columns: minmax(0, 1fr); }
+  .ms-b { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); margin-top: 14px; padding-top: 14px; }
+}
+
+/* Four links now sit under Mental, so on a phone the long names use two lines and none runs off the edge. */
+@media (max-width: 480px) {
+  .portal-app .dash-group.is-open .dash-group-links { justify-content: space-between; overflow-x: visible; }
+  .portal-app .dash-nav .dash-group-links a { display: grid; place-items: center; flex: 0 1 auto; white-space: normal; text-align: center; line-height: 1.15; padding: 6px; font-size: 14px; }
+}

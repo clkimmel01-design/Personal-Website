@@ -1,5 +1,6 @@
 // Student dashboard: Tasks. Caleb gives a task to one or more golfers, and they tick it off.
 // Addresses: #tasks (list), and for the coach #tasks/new and #tasks/new/<student id> (give one).
+// #tasks/new/<student id or nothing>/<page key> also picks the page to open, like #tasks/new//mindset/tournament-first-tee.
 // Golfers see their open tasks on Home too (js/home.js uses window.PortalTasks for that).
 // Golfers and parents can only tick. The database enforces that (supabase/student-tasks.sql).
 (function () {
@@ -19,6 +20,8 @@
     { key: "plans", name: "Lesson plans", href: "#plans", go: "Open your plans", title: "Read your lesson plan" }
   ].concat(((M && M.lessons) || []).map(function (l) {
     return { key: "learning/" + l.id, name: "Process lesson: " + l.title, href: "#learning/" + l.id, go: "Open the lesson", title: "Read the lesson: " + l.title };
+  }), (window.MINDSET || []).map(function (s) {
+    return { key: "mindset/" + s.id, name: "Mindset story: " + s.title, href: "#mindset/" + s.id, go: "Read the story", title: "Read the story: " + s.title };
   }));
 
   // ---------- Small helpers ----------
@@ -221,7 +224,7 @@
     }
 
     // ----- Coach: give a task -----
-    function givePage(sid) {
+    function givePage(sid, pageKey) {
       if (!students.length) { window.location.hash = "#tasks"; return; }
       var only = students.length === 1;
       draw('<p class="pl-back"><a href="#tasks">All tasks</a></p><h1 tabindex="-1">Give a task</h1>' +
@@ -247,6 +250,8 @@
         var p = PAGES.find(function (x) { return x.key === page.value; });
         if (!title.value.trim() || title.value === filled) title.value = filled = p ? p.title : "";
       });
+
+      if (pageKey && PAGES.some(function (p) { return p.key === pageKey; })) { page.value = pageKey; page.dispatchEvent(new Event("change")); }
 
       form.addEventListener("input", function () { P.say(msg, ""); });
       form.addEventListener("submit", async function (e) {
@@ -283,7 +288,7 @@
       await loadWho();
       if (no !== routeNo) return;
       if (!isCoach) return myPage(no);
-      if (parts[1] === "new") return givePage(parts[2] || "");
+      if (parts[1] === "new") return givePage(parts[2] || "", parts.slice(3).join("/"));
       return coachPage(no);
     }
     window.addEventListener("hashchange", route);

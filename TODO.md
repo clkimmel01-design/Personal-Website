@@ -22,10 +22,11 @@
 - Practice, coach view: Caleb's Practice page lists every golfer's saved sessions and driver speeds, newest first. Pick one golfer, or tap a session to read the score, habits, best shot and drills. Code: coachHome and see in dashboard/js/practice.js
 - Lesson plans in the student portal (Plans): Caleb writes private notes from a lesson for one golfer. They read it on Plans, with a link on Home. Text only, nothing to log (Caleb, 2026-12-28). Code: dashboard/js/plans.js
 - Driver Speed in the student portal (Tracking): one number per session (fastest club speed), Caleb's rules, 2 minute rest timer, cruising speed test (average of 5 normal drives) at the start and after every 8 sessions. Code: dashboard/js/speed.js
+- Mindset in the student portal (Mental): 6 Golfer A and Golfer B stories Caleb can give as a task. Text is DRAFT in dashboard/js/mindset-stories.js
 - Tasks in the student portal: Caleb gives a task to one or more golfers (Students > Give a task), they tick it off on Home. Code: dashboard/js/tasks.js
 
 ## Next
-- Tasks: run supabase/student-tasks.sql in Supabase before it goes live (docs/portal-setup.md, "Add Tasks")
+- Caleb: read the 6 Mindset stories and change any wording
 - Driver Speed: run supabase/speed-sessions.sql in Supabase before it goes live (docs/portal-setup.md, "Add Driver Speed")
 - Lesson plans: run supabase/lesson-plans.sql in Supabase before it goes live (docs/portal-setup.md, "Add Lesson plans")
 - Practice: run supabase/practice-sessions.sql in Supabase before it goes live (docs/portal-setup.md, "Add the Practice feature")
@@ -47,7 +48,6 @@
 - Caleb: enter challenge scores in the sheet, then ask Claude to refresh challenge.html
 
 ## Later
-- Golfer A vs Golfer B stories: short mindset stories for practice and play. Each story becomes a page a task can open (PAGES in dashboard/js/tasks.js)
 - Practice: open sign-up with a free member role (sign-up stays off for now)
 - Selection Game Phase 2: leaderboard with nicknames
 - Selection Game: open sign-up for non-students (only invited portal students save rounds today)
