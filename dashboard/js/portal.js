@@ -15,6 +15,20 @@
 
   function show(el, on) { if (el) el.hidden = !on; }
 
+  // Netlify keeps an old copy of the site for every pull request. They look like the real portal
+  // and use the same sign-ins, but miss newer pages and can't send invites. So say so at the top.
+  function testCopyBar() {
+    if (!/\.netlify\.app$/.test(window.location.hostname)) return;
+    var bar = document.createElement("p"), link = document.createElement("a");
+    bar.className = "test-copy";
+    bar.textContent = "This is a test copy. Some things are missing or won't work. ";
+    link.href = "https://calebkimmel.com/dashboard/";
+    link.textContent = "Open the real portal";
+    bar.appendChild(link);
+    document.body.insertBefore(bar, document.body.firstChild);
+  }
+  testCopyBar();
+
   // Small status line under a form. Always plain text, never HTML.
   function say(el, text, kind) {
     if (!el) return;
