@@ -9,6 +9,7 @@
   var body = document.getElementById("plans-body");
   if (!body) return;
 
+  window.PortalPlans = { html: planHtml };   // Home shows the newest plan written out
   var s = await sb.auth.getSession();
   var session = s && s.data && s.data.session;
   if (!session) return;
@@ -98,13 +99,13 @@
     if (h) h.focus();
   }
   function back(path, text) { return '<p class="pl-back"><a href="#plans' + (path ? "/" + path : "") + '">' + esc(text) + "</a></p>"; }
-  function trouble() { draw('<h1 tabindex="-1">Lesson plans</h1><p class="dash-lead">We can’t load this right now. Try reloading the page.</p>'); }
+  function trouble() { draw('<h1 tabindex="-1">Coach’s plans</h1><p class="dash-lead">We can’t load this right now. Try reloading the page.</p>'); }
 
   async function listPage(no) {
     var sid = currentId(), st = byId(sid);
     if (!students.length) {
       if (who[1].failed) { trouble(); return; }
-      draw('<h1 tabindex="-1">Lesson plans</h1><p class="dash-lead">' + (isCoach
+      draw('<h1 tabindex="-1">Coach’s plans</h1><p class="dash-lead">' + (isCoach
         ? 'Add your first student. Then you can write them a plan.</p><p><a class="btn" href="#students">Add a student</a></p>'
         : "Your account isn’t linked to a student yet. Caleb will set that up.</p>"));
       return;
@@ -112,14 +113,14 @@
     var r = sid ? await get(sb.from("lesson_plans").select("id, title, lesson_on").eq("student_id", sid)
       .order("lesson_on", { ascending: false }).order("created_at", { ascending: false }).limit(300)) : { data: [] };
     if (no !== routeNo) return;
-    var rows = r.data || [], html = '<h1 tabindex="-1">Lesson plans</h1>';
+    var rows = r.data || [], html = '<h1 tabindex="-1">Coach’s plans</h1>';
     if (isCoach) {
       html += '<p class="dash-lead">Write a plan for one golfer. Only you, that golfer and a linked parent can see it.</p>' +
         '<div class="student-pick"><label for="plans-student">Golfer</label><select id="plans-student"><option value="">Choose a golfer</option>' +
         students.map(function (x) { return '<option value="' + esc(x.id) + '"' + (x.id === sid ? " selected" : "") + ">" + esc(fullName(x)) + "</option>"; }).join("") + "</select></div>" +
         (st && !r.failed ? '<p class="pl-new"><a class="btn" href="#plans/new">Write a plan for ' + esc(st.first_name) + "</a></p>" : "");
     } else {
-      html += '<p class="dash-lead">Plans Caleb wrote from ' + (students.length > 1 ? esc(st.first_name) + "’s" : "your") + " lessons. They’re private.</p>";
+      html += '<p class="dash-lead">Written by Caleb from ' + (students.length > 1 ? esc(st.first_name) + "’s" : "your") + " lessons. They’re private.</p>";
     }
     if (r.failed) html += "<p>We can’t load the plans right now. Try reloading the page.</p>";
     else if (rows.length) {
@@ -141,7 +142,7 @@
     if (!/^[\w-]{1,40}$/.test(id)) return { failed: false, data: null };
     return get(sb.from("lesson_plans").select("id, student_id, title, body, lesson_on").eq("id", id).maybeSingle());
   }
-  function notFound() { draw(back("", "All plans") + '<h1 tabindex="-1">Plan not found</h1><p class="dash-lead">It may have been removed.</p>', true); }
+  function notFound() { draw(back("", "All coach’s plans") + '<h1 tabindex="-1">Plan not found</h1><p class="dash-lead">It may have been removed.</p>', true); }
 
   async function readPage(no, id) {
     var r = await onePlan(id), p = r.data;
@@ -150,7 +151,7 @@
     if (!p) { notFound(); return; }
     var st = byId(p.student_id);
     if (isCoach) coachPick = p.student_id;
-    draw(back("", "All plans") + '<article class="pl-plan"><h1 tabindex="-1">' + esc(p.title) + '</h1><p class="pl-when">' +
+    draw(back("", "All coach’s plans") + '<article class="pl-plan"><h1 tabindex="-1">' + esc(p.title) + '</h1><p class="pl-when">' +
       (st && (isCoach || students.length > 1) ? esc(fullName(st)) + ", " : "Lesson on ") + esc(day(p.lesson_on)) + '</p><div class="pl-text">' + planHtml(p.body) + "</div></article>" +
       (isCoach ? '<div class="bs-row pl-tools"><a class="btn btn-sm" href="#plans/' + esc(p.id) + '/edit">Edit plan</a><button type="button" class="link-btn" id="plan-delete">Delete</button></div>' +
         '<div id="plan-sure" hidden><p>Delete this plan for good? ' + esc(st ? st.first_name : "The golfer") + ' won’t be able to see it anymore.</p><div class="bs-row"><button type="button" class="btn btn-sm btn-danger" id="plan-yes">Delete plan</button><button type="button" class="link-btn" id="plan-no">Keep it</button></div></div>' +
@@ -184,7 +185,7 @@
     if (!st) { go(""); return; }
     var key = draftKey(sid, id), draft = readDraft(key), v = draft || p || { title: "", body: "", lesson_on: today() };
 
-    draw(back(id || "", id ? "Back to the plan" : "All plans") + '<h1 tabindex="-1">' + (id ? "Edit plan for " : "New plan for ") + esc(fullName(st)) + "</h1>" +
+    draw(back(id || "", id ? "Back to the plan" : "All coach’s plans") + '<h1 tabindex="-1">' + (id ? "Edit plan for " : "New plan for ") + esc(fullName(st)) + "</h1>" +
       (draft ? '<p class="pr-flash">This is your unsaved writing from before. <button type="button" class="link-btn" id="plan-reset">' + (id ? "Go back to the saved plan" : "Start over") + "</button></p>" : "") +
       '<form id="plan-form" class="pl-form" novalidate>' +
       '<label for="plan-title">Title</label><input id="plan-title" class="pr-input" type="text" maxlength="' + TITLE_MAX + '" autocomplete="off" value="' + esc(v.title) + '">' +

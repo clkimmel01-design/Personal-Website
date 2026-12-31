@@ -19,14 +19,14 @@
   <link rel="stylesheet" href="css/plans.css">
   <link rel="stylesheet" href="css/speed.css">
   <link rel="stylesheet" href="css/tasks.css">
+  <link rel="stylesheet" href="css/mindset.css">
 </head>
 <body class="portal-app">
 
   <header class="site-header">
     <div class="wrap">
       <a class="brand" href="../index.html">
-        <img src="../images/logo-mark.png" alt="" width="39" height="43">
-        <span>CALEB KIMMEL</span>
+        <img src="../images/logo-mark.png" alt="Caleb Kimmel Golf, home" width="39" height="43">
       </a>
       <div class="portal-user" id="portal-user" hidden>
         <a href="#profile" id="user-name"></a>
@@ -42,33 +42,18 @@
   </div>
 
   <div id="portal-main" class="dash" hidden>
+    <!-- Five or six links, never more. Everything else is listed on a category page (Practice, Mental, Tracking) below. -->
     <nav class="dash-nav" aria-label="Dashboard">
       <a href="#home" data-tab="home">Home</a>
-      <a href="#plans" data-tab="plans">Plans</a>
-      <a href="#practice" data-tab="practice">Practice</a>
-      <div class="dash-group">
-        <a class="dash-cat" href="#process">Mental</a>
-        <div class="dash-group-links" role="group" aria-label="Mental">
-          <a href="#process" data-tab="process">Process</a>
-          <a href="#learning" data-tab="learning">Learning the Process</a>
-          <a href="#game" data-tab="game">Selection Game</a>
-        </div>
-      </div>
-      <div class="dash-group">
-        <a class="dash-cat" href="#ball-striking">Tracking</a>
-        <div class="dash-group-links" role="group" aria-label="Tracking">
-          <a href="#ball-striking" data-tab="ball-striking">Ball Striking Challenge</a>
-          <a href="#speed" data-tab="speed">Driver Speed</a>
-          <a href="#stats" data-tab="stats">Stats</a>
-          <!-- Strokes Gained hidden for now (Caleb, 2026-12-23). Un-hide here and add it to dashboard.js tabs. -->
-          <a href="#strokes" data-tab="strokes" hidden>Strokes Gained</a>
-        </div>
-      </div>
+      <a href="#work" data-tab="work">Practice</a>
+      <a href="#mental" data-tab="mental">Mental</a>
+      <a href="#tracking" data-tab="tracking">Tracking</a>
       <a href="#students" data-tab="students" data-coach hidden>Students</a>
       <a href="#profile" data-tab="profile" class="nav-profile">Profile</a>
     </nav>
 
     <main class="dash-body">
+      <a class="dash-up" id="dash-up" href="#home" hidden></a>
       <div class="student-pick" id="student-pick" hidden>
         <label for="student-select">Viewing</label>
         <select id="student-select"></select>
@@ -79,12 +64,54 @@
         <div id="home-body"><p class="auth-small">Loading…</p></div>
       </section>
 
+      <!-- Category pages. To add a page to a category, add it here and to PARENT in js/dashboard.js. -->
+      <section class="dash-panel" data-panel="work" hidden>
+        <h1>Practice</h1>
+        <!-- Two kinds of plan, kept apart on purpose (Caleb, 2026-12-30): the one he writes, and the one golfers make. -->
+        <h2 class="dash-sub">Coach’s plan</h2>
+        <p class="cat-lead">Written by Caleb after a lesson.</p>
+        <ul class="cat-list">
+          <li data-golfer><a href="#plans"><strong>Read your coach’s plan</strong><span>The newest one, and older ones.</span></a></li>
+          <li data-coach hidden><a href="#plans"><strong>Coach’s plans</strong><span>Write one, or read what you wrote.</span></a></li>
+          <li data-golfer><a href="#tasks"><strong>Tasks</strong><span>Things Caleb asked you to do.</span></a></li>
+        </ul>
+        <h2 class="dash-sub" data-golfer>Your own practice plan</h2>
+        <h2 class="dash-sub" data-coach hidden>Golfers’ own practice plans</h2>
+        <p class="cat-lead" data-golfer>You make this one. Pick a skill and a time, and get a plan to follow.</p>
+        <p class="cat-lead" data-coach hidden>Golfers make these for the days they practice alone.</p>
+        <ul class="cat-list">
+          <li data-golfer><a href="#practice/new"><strong>Generate your own practice plan</strong><span>For the days you practice alone.</span></a></li>
+          <li data-golfer><a href="#practice"><strong>Your saved practices</strong><span>Your scores, and plans you can repeat.</span></a></li>
+          <li data-coach hidden><a href="#practice"><strong>Saved practices</strong><span>What each golfer did, newest first.</span></a></li>
+          <li data-coach hidden><a href="#practice/new"><strong>Generate a practice plan</strong><span>Try it, or record one with a golfer.</span></a></li>
+        </ul>
+      </section>
+      <section class="dash-panel" data-panel="mental" hidden>
+        <h1>Mental</h1>
+        <ul class="cat-list">
+          <li><a href="#process"><strong>Process</strong><span>The five steps for every shot, on one page.</span></a></li>
+          <li><a href="#learning"><strong>Learning the Process</strong><span>Short lessons on each step, then a final quiz.</span></a></li>
+          <li><a href="#mindset"><strong>Mindset</strong><span>Short stories about two golfers with the same swing.</span></a></li>
+          <li><a href="#game"><strong>Selection Game</strong><span>Practice picking the right shot over 9 holes.</span></a></li>
+        </ul>
+      </section>
+      <section class="dash-panel" data-panel="tracking" hidden>
+        <h1>Tracking</h1>
+        <ul class="cat-list">
+          <li><a href="#ball-striking"><strong>Ball Striking Challenge</strong><span>Good shots with each club. Enough of them moves you up a level.</span></a></li>
+          <li><a href="#speed"><strong>Driver Speed</strong><span>The fastest swing from each speed session.</span></a></li>
+          <li><a href="#stats"><strong>Stats</strong><span>Coming soon.</span></a></li>
+          <!-- Strokes Gained hidden for now (Caleb, 2026-12-23). To bring it back: remove hidden, and add it to tabs and PARENT in js/dashboard.js. -->
+          <li hidden><a href="#strokes"><strong>Strokes Gained</strong><span>Where you gain and lose strokes.</span></a></li>
+        </ul>
+      </section>
+
       <!-- Plans: private lesson plans from Caleb (js/plans.js) -->
       <section class="dash-panel" data-panel="plans" hidden>
         <div id="plans-body"><p class="auth-small">Loading plans…</p></div>
       </section>
 
-      <!-- Tasks from Caleb (js/tasks.js). Reached from Home and Students, not the menu, so the phone menu stays short. -->
+      <!-- Tasks from Caleb (js/tasks.js). Golfers: Practice > Tasks and Home. Coach: Students. -->
       <section class="dash-panel" data-panel="tasks" hidden>
         <div id="tasks-body"><p class="auth-small">Loading tasks…</p></div>
       </section>
@@ -120,6 +147,11 @@
       <!-- Mental: Learning the Process (js/learning.js, text in js/process-lessons.js) -->
       <section class="dash-panel" data-panel="learning" hidden>
         <div id="ln-body"><p class="auth-small">Loading lessons…</p></div>
+      </section>
+
+      <!-- Mental: Mindset, Golfer A and Golfer B stories (js/mindset.js, text in js/mindset-stories.js) -->
+      <section class="dash-panel" data-panel="mindset" hidden>
+        <div id="mindset-body"><p class="auth-small">Loading stories…</p></div>
       </section>
 
       <!-- Mental: Selection Game rounds (js/game-rounds.js) -->
@@ -278,9 +310,11 @@
   <script src="js/ball-striking.js"></script>
   <script src="js/practice-engine.js"></script>
   <script src="js/practice.js"></script>
+  <script src="js/mindset-stories.js"></script>
   <script src="js/tasks.js"></script>
-  <script src="js/home.js"></script>
+  <script src="js/mindset.js"></script>
   <script src="js/plans.js"></script>
+  <script src="js/home.js"></script>
   <script src="js/speed.js"></script>
 </body>
 </html>

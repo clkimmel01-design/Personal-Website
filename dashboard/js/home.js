@@ -1,4 +1,5 @@
-// Student dashboard: Home. Caleb's note, the next practice, recent scores and the next Process lesson.
+// Student dashboard: Home. To-dos, Caleb's note, scores, the newest coach’s plan written out and the Process.
+// Building a practice is not here on purpose (Caleb, 2026-12-30). It's under Practice.
 // Golfers and parents see the chosen student. The coach picks a golfer, sees their Home and writes the note.
 // Nothing here is made up: a part with no data yet is left out or says what to do first.
 (async function () {
@@ -24,11 +25,9 @@
     });
   }
   function $(sel) { return body.querySelector(sel); }
-  function named(list, id) { var x = list.find(function (y) { return y.id === id; }); return x ? x.name : ""; }
   function fullName(st) { return st.first_name + (st.last_name ? " " + st.last_name : ""); }
   function shortDay(iso) { return new Date(iso).toLocaleDateString(undefined, { month: "short", day: "numeric" }); }
   function toPar(n) { return n === 0 ? "E" : n > 0 ? "+" + n : "−" + -n; }
-  function partName(row) { var p = E.partOf(row.goal, row.part); return p ? p.name : "Practice"; }
 
   // ---------- Who ----------
   var who = await Promise.all([
@@ -57,14 +56,14 @@
     if (!sid) { empty(); return; }
     var r = await Promise.all([
       get(sb.from("practice_profiles").select("level, coach_note, coach_note_at").eq("student_id", sid).maybeSingle()),
-      get(sb.from("practice_sessions").select("id, created_at, practiced_on, goal, part, minutes, place, level, test_key, test_score")
+      get(sb.from("practice_sessions").select("level, test_key, test_score")
         .eq("student_id", sid).order("practiced_on", { ascending: false }).order("created_at", { ascending: false }).limit(300)),
       get(sb.from("ball_striking_tests").select("played_on, taken_at, level, good, shots")
         .eq("student_id", sid).order("played_on", { ascending: false }).order("taken_at", { ascending: false }).limit(300)),
       get(sb.from("game_rounds").select("played_at, score_to_par, holes_played")
         .eq("student_id", sid).order("played_at", { ascending: false }).limit(300)),
       get(sb.from("learning_progress").select("lesson").eq("student_id", sid).eq("module", M.id)),
-      get(sb.from("lesson_plans").select("id, title, lesson_on").eq("student_id", sid)
+      get(sb.from("lesson_plans").select("id, title, body, lesson_on").eq("student_id", sid)
         .order("lesson_on", { ascending: false }).order("created_at", { ascending: false }).limit(1)),
       get(sb.from("speed_sessions").select("practiced_on, saved_at, mph").eq("student_id", sid).eq("kind", "speed")
         .order("practiced_on", { ascending: false }).order("saved_at", { ascending: false }).limit(300)),
@@ -103,39 +102,11 @@
     });
   }
 
-  // ---------- The newest lesson plan (js/plans.js). Left out when there is none. ----------
+  // ---------- The newest coach’s plan, in full (drawn by js/plans.js). Left out when there is none. ----------
   function planHtml(plans) {
     var p = (plans.data || [])[0];
-    return p ? '<section class="sc-plan"><p>' + esc(p.title) + "<small>Lesson plan, " + shortDay(p.lesson_on + "T12:00:00") + '</small></p><a href="#plans/' + esc(p.id) + '">Open plan</a></section>' : "";
-  }
-
-  // ---------- Next practice ----------
-  function draftFor(sid) {
-    try {
-      var d = JSON.parse(window.localStorage.getItem("pr-draft-" + session.user.id));
-      return d && d.studentId === sid && d.input ? d : null;
-    } catch (e) { return null; }
-  }
-  function nextHtml(sid, sessions) {
-    var d = isCoach ? null : draftFor(sid), last = (sessions.data || [])[0], title, text, go = "", other = "";
-    if (d) {
-      title = "Keep going: " + partName(d.input);
-      text = "You started this " + d.input.minutes + " minute session. It’s saved on this device.";
-      go = '<a class="btn" href="#practice/session">Keep going</a>';
-    } else if (last) {
-      var t = last.test_key && last.test_score !== null ? E.testByKey(last.test_key, last.level) : null;
-      title = "Next up: " + partName(last);
-      text = last.minutes + " minutes. " + named(E.PLACES, last.place) + "." + (t ? " Last time you got " + E.scoreText(t, last.test_score) + "." : "");
-      go = '<a class="btn" href="#practice/next">Start practice</a>';
-      other = '<a href="#practice/new">Practice something else</a>';
-    } else if (sessions.failed) {
-      title = "Your practice"; text = "We can’t load your practice right now. Try reloading the page.";
-    } else {
-      title = "Build your first practice"; text = "One game to play and one score to save.";
-      go = '<a class="btn" href="#practice/new">Build a practice</a>';
-    }
-    return '<section class="sc-next"><div><h1>' + esc(title) + "</h1><p>" + esc(text) + "</p></div>" +
-      (isCoach ? (last ? '<div class="sc-go"><a href="#practice/golfer/' + esc(sid) + '">See all sessions</a></div>' : "") : !go ? "" : '<div class="sc-go">' + go + other + "</div>") + "</section>";
+    if (!p) return "";
+    return '<section class="sc-planfull"><p class="pl-when">Coach’s plan from Caleb, ' + shortDay(p.lesson_on + "T12:00:00") + '</p><h2>' + esc(p.title) + '</h2><div class="pl-text">' + window.PortalPlans.html(p.body) + '</div><p><a class="sc-link" href="' + (isCoach ? "#plans/" + esc(p.id) + '">Open this coach’s plan' : '#plans">See all coach’s plans') + "</a></p></section>";
   }
 
   // ---------- Scores: one row per test, oldest try first. The circle is the best score ever. ----------
@@ -179,12 +150,12 @@
 
     var failed = d.sessions.failed || d.striking.failed || d.rounds.failed || d.speeds.failed;
     if (!html) {
-      return '<section class="sc-scores"><h2>Your scores</h2><p>' + (failed ? "We can’t load your scores right now. Try reloading the page."
+      return '<section class="sc-scores"><h1>' + (isCoach ? "Scores" : "Your scores") + '</h1><p>' + (failed ? "We can’t load your scores right now. Try reloading the page."
         : 'Nothing yet. Save a practice, take the <a href="#ball-striking">Ball Striking Challenge</a> or play the <a href="../selection-game.html">Selection Game</a>, and your score shows up here.') + "</p></section>";
     }
-    return '<section class="sc-scores"><h2>Your scores</h2><table class="sc-table"><thead><tr><th scope="col">Oldest to newest</th>' +
+    return '<section class="sc-scores"><h1>' + (isCoach ? "Scores" : "Your scores") + '</h1><table class="sc-table"><thead><tr><th scope="col">Oldest to newest</th>' +
       '<td class="sc-wide"></td><td class="sc-wide"></td><td></td><td></td><th scope="col">Latest</th><th scope="col" class="sc-wide sc-goal">Goal</th></tr></thead><tbody>' + html +
-      '</tbody></table><p class="sc-key">' + (html.indexOf("sc-best") !== -1 ? "Circled is your best." : "") + (failed ? " Some scores couldn’t load." : "") + "</p></section>";
+      '</tbody></table><p class="sc-key">' + (html.indexOf("sc-best") !== -1 ? "Circled is your best." : "") + (failed ? " Some scores couldn’t load." : "") + '</p><p><a class="sc-link" href="#tracking">Open Tracking</a></p></section>';
   }
 
   // ---------- The Process ----------
@@ -209,7 +180,7 @@
   }
   function show(sid, d) {
     var golfer = students.find(function (x) { return x.id === sid; });
-    body.innerHTML = picker() + noteHtml(d.profile) + T.homeHtml(d.tasks, sid, golfer ? golfer.first_name : "", isCoach) + nextHtml(sid, d.sessions) + planHtml(d.plans) + scoresHtml(d) + '<div class="sc-two">' + processHtml(d) +
+    body.innerHTML = picker() + T.homeHtml(d.tasks, sid, golfer ? golfer.first_name : "", isCoach) + noteHtml(d.profile) + scoresHtml(d) + planHtml(d.plans) + '<div class="sc-two">' + processHtml(d) +
       (isCoach ? "" : '<section class="sc-book"><h2>Next lesson with Caleb</h2><p>Pick a time at GolfTRK Overland Park.</p><p><a class="sc-link" href="' + esc(document.getElementById("book-link").href) + '" target="_blank" rel="noopener">Book a lesson</a></p></section>') + "</div>";
     wireNote(sid);
     T.wire(body);

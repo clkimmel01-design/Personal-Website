@@ -25,7 +25,17 @@
   }
 
   // ---- Header ----
-  $("user-name").textContent = state.profile.full_name || state.profile.email;
+  // The person's name, never their email: the name they saved on Profile, or the golfer's name on their own login.
+  // A parent who hasn't saved a name yet is asked for it.
+  var own = null;
+  if (!isCoach && !state.profile.full_name) {
+    var acc = await sb.from("student_access").select("student_id, relation").eq("user_id", user.id).eq("relation", "self");
+    own = state.students.find(function (s) { return (acc.data || []).some(function (a) { return a.student_id === s.id; }); });
+  }
+  function showName() {
+    $("user-name").textContent = state.profile.full_name || (own ? own.first_name + (own.last_name ? " " + own.last_name : "") : "Add your name");
+  }
+  showName();
   P.show($("portal-user"), true);
   P.show($("portal-main"), true);
   ["signout-btn", "signout-here"].forEach(function (id) { $(id).addEventListener("click", function () { sb.auth.signOut(); }); });
@@ -47,21 +57,33 @@
 
   // ---- Tabs (address bar #hash keeps the place on reload) ----
   document.querySelectorAll("[data-coach]").forEach(function (el) { el.hidden = !isCoach; });
-  var tabs = ["home", "plans", "tasks", "practice", "process", "learning", "game", "ball-striking", "speed", "stats", "profile"].concat(isCoach ? ["students"] : []);
+  document.querySelectorAll("[data-golfer]").forEach(function (el) { el.hidden = isCoach; });
+  var tabs = ["home", "work", "mental", "tracking", "plans", "tasks", "practice", "process", "learning", "mindset", "game", "ball-striking", "speed", "stats", "profile"].concat(isCoach ? ["students"] : []);
+
+  // The menu link each page sits under. Pages not listed here have their own link.
+  var PARENT = {
+    practice: "work", plans: "work", tasks: isCoach ? "students" : "work",
+    process: "mental", learning: "mental", mindset: "mental", game: "mental",
+    "ball-striking": "tracking", speed: "tracking", stats: "tracking"
+  };
 
   function openTab() {
-    var name = window.location.hash.replace("#", "").split("/")[0] || "home";
+    var path = window.location.hash.replace("#", "").split("/");
+    var name = path[0] || "home";
     if (tabs.indexOf(name) === -1) name = "home";
     document.querySelectorAll(".dash-panel").forEach(function (p) { p.hidden = p.dataset.panel !== name; });
-    var lit = name === "tasks" ? (isCoach ? "students" : "home") : name;   // Tasks isn't in the menu
+    var lit = PARENT[name] || name;
     document.querySelectorAll(".dash-nav a[data-tab]").forEach(function (a) {
-      if (a.dataset.tab === lit) a.setAttribute("aria-current", "page");
+      if (a.dataset.tab === lit) a.setAttribute("aria-current", lit === name ? "page" : "true");
       else a.removeAttribute("aria-current");
     });
-    // Mark the open category (on phones, only that category's links show)
-    document.querySelectorAll(".dash-group").forEach(function (g) {
-      g.classList.toggle("is-open", Boolean(g.querySelector('[aria-current="page"]')));
-    });
+    // The way back to the category. Deeper pages (#learning/options) have their own back links.
+    var up = $("dash-up");
+    if (lit !== name) {
+      up.href = "#" + lit;
+      up.textContent = document.querySelector('.dash-nav a[data-tab="' + lit + '"]').textContent;
+    }
+    P.show(up, lit !== name && !path[1]);
     if (name === "students") loadStudents();
     window.scrollTo(0, 0);
   }
@@ -194,7 +216,7 @@
     var r = await sb.from("profiles").update({ full_name: name }).eq("id", user.id);
     if (r.error) { P.say($("name-msg"), "Couldn't save. Please try again.", "error"); return; }
     state.profile.full_name = name;
-    $("user-name").textContent = name || state.profile.email;
+    showName();
       P.say($("name-msg"), "Saved.", "ok");
   });
 
