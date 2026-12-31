@@ -19,7 +19,16 @@
       var session = s && s.data && s.data.session;
       if (!session) return { signedIn: false, students: [] };
       var prof = await client.from('profiles').select('role').eq('id', session.user.id).maybeSingle();
-      if (prof.data && prof.data.role === 'coach') return { signedIn: true, coach: true, students: [] };
+      if (prof.data && prof.data.role === 'coach') {
+        // The coach plays as himself: rounds go to his own student record (made on first save).
+        var mine = await client.from('student_access').select('student_id, students(first_name, last_name)')
+          .eq('user_id', session.user.id).eq('relation', 'self').limit(1);
+        var row = mine.data && mine.data[0];
+        return {
+          signedIn: true, coach: true, userId: session.user.id,
+          students: [row ? { id: row.student_id, name: nameOf(row.students) || 'You' } : { id: null, name: 'You', create: true }]
+        };
+      }
       var st = await client.from('students').select('id, first_name, last_name').order('first_name');
       return {
         signedIn: true, coach: false,
@@ -32,8 +41,24 @@
     }
   }
 
+  function nameOf(st) { return st ? st.first_name + (st.last_name ? ' ' + st.last_name : '') : ''; }
+
+  // Coach only: make his own student record and link it to his login.
+  async function ensureCoachStudent(userId) {
+    var prof = await client.from('profiles').select('full_name').eq('id', userId).maybeSingle();
+    var full = (prof.data && prof.data.full_name) || 'Coach';
+    var parts = full.trim().split(/\s+/);
+    var ins = await client.from('students').insert({ first_name: parts[0].slice(0, 60), last_name: parts.slice(1).join(' ').slice(0, 60) || null })
+      .select('id').single();
+    if (ins.error) throw ins.error;
+    var link = await client.from('student_access').insert({ student_id: ins.data.id, user_id: userId, relation: 'self' });
+    if (link.error) throw link.error;
+    return ins.data.id;
+  }
+
   // round: { studentId, card: [{green, pin, result}], score, obsRight, obsTotal }
   async function save(round) {
+    if (!round.studentId && round.coachUserId) round.studentId = await ensureCoachStudent(round.coachUserId);
     var counts = { birdie: 0, par: 0, bogey: 0, double: 0 };
     round.card.forEach(function (h) { counts[h.result] += 1; });
     var res = await client.from('game_rounds').insert({
