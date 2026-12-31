@@ -446,5 +446,9 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--green); outline
   .play-steps h3 { margin-top: 4px; }
   .play-events { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-/* The sticky header is tall on phones: keep jump links from hiding headings under it */
-@media (max-width: 600px) { #play, #leaderboard { scroll-margin-top: 200px; } }
+/* The menu wraps to several rows on small screens, so let the header scroll away
+   there instead of covering the page (also phones held sideways) */
+@media (max-width: 800px), (max-height: 500px) {
+  .site-header { position: static; }
+  html { scroll-padding-top: 16px; }
+}
