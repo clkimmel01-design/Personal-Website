@@ -63,21 +63,15 @@
     return (sel && sel.value) || (students[0] ? students[0].id : "");
   }
 
-  // The starting tee is picked before the first round, and played for a while before there is a score to save.
-  // Until then it's kept on this device. After that the first round remembers it.
-  function startKey(sid) { return "op-start-" + sid; }
-  function keptStart(sid) { try { return teeAt(window.localStorage.getItem(startKey(sid))); } catch (e) { return -1; } }
-  function keepStart(sid, name) { try { window.localStorage.setItem(startKey(sid), name); } catch (e) { /* private browsing */ } }
-
   // ---------- Where the golfer stands. rows are in the order they were saved, newest first. ----------
-  function standing(rows, start) {
-    if (!rows.length) return { start: start, now: start, done: false, passed: 0 };
-    var last = rows[0], at = teeAt(last.tee), pass = last.to_par <= 0;
+  // pick is the tee last chosen by hand (the starting tee, or Change tee). It counts until the next round is saved.
+  // After that, par or better moves up one from the tee that round was played from.
+  function standing(rows, pick) {
+    var last = rows[0], chosen = pick && (!last || Date.parse(pick.set_at) > Date.parse(last.saved_at)) ? teeAt(pick.tee) : -1;
+    var at = last ? teeAt(last.tee) : -1, pass = Boolean(last) && last.to_par <= 0;
     return {
-      start: teeAt(rows[rows.length - 1].tee),
-      now: pass ? Math.min(at + 1, TEES.length - 1) : at,
-      done: pass && at === TEES.length - 1,
-      passed: rows.filter(function (r) { return r.to_par <= 0; }).length
+      now: chosen !== -1 ? chosen : pass ? Math.min(at + 1, TEES.length - 1) : at,
+      done: chosen === -1 && pass && at === TEES.length - 1
     };
   }
 
@@ -87,17 +81,18 @@
     return '<div class="student-pick"><label for="op-student">Golfer</label><select id="op-student"><option value="">Choose a golfer</option>' +
       students.map(function (x) { return '<option value="' + esc(x.id) + '"' + (x.id === coachPick ? " selected" : "") + ">" + esc(fullName(x)) + "</option>"; }).join("") + "</select></div>";
   }
-  function startHtml(st) {
-    return '<div class="op-start"><label for="op-tee">Starting tee</label><select id="op-tee" class="pr-input"><option value="">Pick a tee</option>' + TEES.map(function (t, i) {
-      return "<option" + (i === st.now ? " selected" : "") + ' value="' + t.name + '">' + t.name + " (" + t.front.toLocaleString() + " yards)</option>";
-    }).join("") + "</select><p>Shortest to longest. You pick this once.</p></div>";
+  function teeHtml(st, first) {
+    return '<div class="op-start"' + (first ? "" : ' id="op-change-box" hidden') + '><label for="op-tee">' + (first ? "Starting tee" : "Which tee do you want to play?") + '</label><select id="op-tee" class="pr-input">' + (st.now === -1 || st.done ? '<option value="">Pick a tee</option>' : "") + TEES.map(function (t, i) {
+      return "<option" + (i === st.now && !st.done ? " selected" : "") + ' value="' + t.name + '">' + t.name + " (" + t.front.toLocaleString() + " yards)</option>";
+    }).join("") + "</select><p>Shortest to longest, front 9 yards." + (first ? " You can change it any time." : "") + '</p><p class="portal-msg" id="op-tee-msg" role="status" aria-live="polite" hidden></p></div>';
   }
   function playHtml(rows, st) {
-    if (st.done) return '<section class="sp-session"><h2>You finished every tee</h2><p class="op-lead">Par or better from Tee 7. That completes Operation Par.</p></section>';
-    var html = rows.length ? "" : startHtml(st);
+    var change = rows.length ? '<p class="op-change"><button type="button" class="link-btn" id="op-change" aria-expanded="false" aria-controls="op-change-box">' + (st.done ? "Pick a tee and keep playing" : "Change tee") + "</button></p>" + teeHtml(st, false) : "";
+    if (st.done) return '<section class="sp-session"><h2>You finished Operation Par</h2><p class="op-lead">Par or better from Tee 7, the longest tee.</p>' + change + "</section>";
+    var html = rows.length ? "" : teeHtml(st, true);
     if (st.now !== -1) {
       var t = TEES[st.now];
-      html += '<h2 class="op-now"><small>' + (isCoach ? "Tee now" : "Your tee now") + "</small>" + t.name + '</h2><p class="op-lead">Play 9 holes and count every stroke. To move up, shoot <b>' + PAR.front + " or better on the front</b> or <b>" + PAR.back + " or better on the back</b>.</p>" +
+      html += '<h2 class="op-now"><small>' + (isCoach ? "Tee now" : "Your tee now") + "</small>" + t.name + "</h2>" + change + '<p class="op-lead">Play 9 holes and count every stroke. To move up, shoot <b>' + PAR.front + " or better on the front</b> or <b>" + PAR.back + " or better on the back</b>.</p>" +
         '<form id="op-form" class="sp-form" novalidate><fieldset class="op-nine"><legend>Which nine?</legend>' + ["front", "back"].map(function (n) {
           return '<label><input type="radio" name="op-nine" value="' + n + '"><span>' + (n === "front" ? "Front 9" : "Back 9") + "<small>" + t[n].toLocaleString() + " yards</small></span></label>";
         }).join("") + '</fieldset><div><label for="op-score">9-hole score</label><span class="sp-mph"><input id="op-score" class="pr-input" type="text" inputmode="numeric" maxlength="3" autocomplete="off"></span></div>' +
@@ -110,9 +105,10 @@
     return '<details class="op-setup"' + (open ? " open" : "") + '><summary>TrackMan settings</summary><dl>' + SETTINGS.map(function (x) { return "<div><dt>" + x[0] + "</dt><dd>" + esc(x[1]) + "</dd></div>"; }).join("") + "</dl></details>";
   }
   function ladderHtml(rows, st) {
-    return "<h2>Tees</h2><p class=\"op-count\">" + (st.now === -1 ? "Shortest to longest." : st.passed + " of " + (TEES.length - st.start) + " passed.") + '</p><table class="op-tees"><thead><tr><th scope="col">Tee</th><th scope="col">Status</th><th scope="col">Rounds</th><th scope="col">Best</th><th scope="col" class="op-wide">Front / back yards</th></tr></thead><tbody>' + TEES.map(function (t, i) {
+    var passed = TEES.filter(function (t) { return rows.some(function (r) { return r.tee === t.name && r.to_par <= 0; }); }).length;
+    return "<h2>Tees</h2><p class=\"op-count\">" + "Shortest to longest. " + passed + " passed." + '</p><table class="op-tees"><thead><tr><th scope="col">Tee</th><th scope="col">Status</th><th scope="col">Rounds</th><th scope="col">Best</th><th scope="col" class="op-wide">Front / back yards</th></tr></thead><tbody>' + TEES.map(function (t, i) {
       var mine = rows.filter(function (r) { return r.tee === t.name; }), best = mine.length ? Math.min.apply(null, mine.map(function (r) { return r.to_par; })) : null;
-      var state = best !== null && best <= 0 ? "Passed" : i === st.now ? "Play this tee" : st.now === -1 ? "" : i < st.start ? "Skipped" : "Locked";
+      var state = i === st.now && !st.done ? "Play this tee" : best !== null && best <= 0 ? "Passed" : best !== null ? "Played" : st.now === -1 ? "" : i < st.now ? "Skipped" : "Not yet";
       return '<tr class="' + (state === "Passed" ? "is-passed" : state === "Play this tee" ? "is-now" : "") + '"><th scope="row">' + t.name + "</th><td>" + state + "</td><td>" + (mine.length || "") + "</td><td>" + (best === null ? "" : toPar(best)) + '</td><td class="op-wide">' + t.front.toLocaleString() + " / " + t.back.toLocaleString() + "</td></tr>";
     }).join("") + '</tbody></table><p class="sp-note">Best is to par. E means even par.</p>';
   }
@@ -135,15 +131,19 @@
       wirePicker();
       return;
     }
-    var r = await get(sb.from("operation_par_rounds").select("id, played_on, saved_at, tee, nine, score, to_par").eq("student_id", sid)
-      .order("saved_at", { ascending: false }).limit(500));
+    var both = await Promise.all([
+      get(sb.from("operation_par_rounds").select("id, played_on, saved_at, tee, nine, score, to_par").eq("student_id", sid)
+        .order("saved_at", { ascending: false }).limit(500)),
+      get(sb.from("operation_par_tees").select("tee, set_at").eq("student_id", sid).maybeSingle())
+    ]);
+    var r = { failed: both[0].failed || both[1].failed, data: both[0].data };
     if (no !== loadNo) return;
     if (r.failed) {
       body.innerHTML = picker() + '<h1>Operation Par</h1><p class="dash-lead">We can’t load the rounds right now. Try reloading the page.</p>';
       wirePicker();
       return;
     }
-    draw(sid, r.data);
+    draw(sid, r.data, both[1].data);
   }
 
   function wirePicker() {
@@ -155,18 +155,30 @@
     });
   }
 
-  function draw(sid, rows) {
-    var st = standing(rows, keptStart(sid));
+  function draw(sid, rows, pick) {
+    var st = standing(rows, pick);
     body.innerHTML = picker() + '<h1>Operation Par</h1><p class="dash-lead">Play 9 holes on TrackMan. Shoot par or better and you move up to the next longer tee.</p>' +
       (flash ? '<p class="pr-flash" role="status">' + esc(flash) + "</p>" : "") +
       playHtml(rows, st) + setupHtml(!rows.length) + ladderHtml(rows, st) + roundsHtml(rows);
     flash = "";
     wirePicker();
 
-    if ($("#op-tee")) $("#op-tee").addEventListener("change", function () {
-      keepStart(sid, $("#op-tee").value);
-      draw(sid, rows);
-      $("#op-tee").focus();
+    if ($("#op-change")) $("#op-change").addEventListener("click", function () {
+      var hide = !$("#op-change-box").hidden;
+      $("#op-change-box").hidden = hide;
+      $("#op-change").setAttribute("aria-expanded", String(!hide));
+      if (!hide) $("#op-tee").focus();
+    });
+    if ($("#op-tee")) $("#op-tee").addEventListener("change", async function () {
+      var box = $("#op-tee"), tee = box.value;
+      if (!tee) return;
+      box.disabled = true;
+      var r = await get(sb.from("operation_par_tees").upsert({ student_id: sid, tee: tee }, { onConflict: "student_id" }));
+      if (sid !== currentId()) return;
+      if (r.failed) { box.disabled = false; P.say($("#op-tee-msg"), "Couldn’t change the tee. Check your connection and try again.", "error"); return; }
+      if (rows.length) flash = "Tee changed. Play from " + tee + ".";
+      await load();
+      var next = rows.length ? $("#op-change") : $("#op-tee"); if (next) next.focus();
     });
 
     var id = newId(), msg = $("#op-msg");   // the same id on a second try, so a round can't be saved twice
