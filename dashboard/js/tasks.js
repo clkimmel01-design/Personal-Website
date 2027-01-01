@@ -16,6 +16,8 @@
     { key: "practice", name: "Practice", href: "#practice", go: "Open Practice", title: "Do one practice session" },
     { key: "ball-striking", name: "Ball Striking Challenge", href: "#ball-striking", go: "Open the challenge", title: "Take the Ball Striking Challenge" },
     { key: "speed", name: "Driver Speed", href: "#speed", go: "Open Driver Speed", title: "Do one driver speed session" },
+    { key: "putting", name: "Putting Test", href: "#putting", go: "Open the Putting Test", title: "Take the Putting Test" },
+    { key: "operation-par", name: "Operation Par", href: "#operation-par", go: "Open Operation Par", title: "Play a round of Operation Par" },
     { key: "selection-game", name: "Selection Game", href: "../selection-game.html", go: "Play the game", title: "Play one round of the Selection Game" },
     { key: "plans", name: "Coach’s plans", href: "#plans", go: "Open your coach’s plan", title: "Read your coach’s plan" }
   ].concat(((M && M.lessons) || []).map(function (l) {

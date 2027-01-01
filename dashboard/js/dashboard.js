@@ -58,13 +58,13 @@
   // ---- Tabs (address bar #hash keeps the place on reload) ----
   document.querySelectorAll("[data-coach]").forEach(function (el) { el.hidden = !isCoach; });
   document.querySelectorAll("[data-golfer]").forEach(function (el) { el.hidden = isCoach; });
-  var tabs = ["home", "work", "mental", "tracking", "plans", "tasks", "practice", "process", "learning", "mindset", "game", "ball-striking", "speed", "stats", "profile"].concat(isCoach ? ["students"] : []);
+  var tabs = ["home", "work", "mental", "tracking", "plans", "tasks", "practice", "process", "learning", "mindset", "game", "ball-striking", "putting", "speed", "operation-par", "stats", "profile"].concat(isCoach ? ["students"] : []);
 
   // The menu link each page sits under. Pages not listed here have their own link.
   var PARENT = {
     practice: "work", plans: "work", tasks: isCoach ? "students" : "work",
     process: "mental", learning: "mental", mindset: "mental", game: "mental",
-    "ball-striking": "tracking", speed: "tracking", stats: "tracking"
+    "ball-striking": "tracking", putting: "tracking", speed: "tracking", "operation-par": "tracking", stats: "tracking"
   };
 
   function openTab() {

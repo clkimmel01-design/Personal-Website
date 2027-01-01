@@ -1,0 +1,79 @@
+/* Student dashboard: Putting Test and Operation Par (sits on top of scorecard.css and speed.css) */
+.portal-app #pt-body h2, .portal-app #op-body h2 { margin: 0 0 12px; color: var(--green); }
+.op-lead { margin: 0 0 20px; max-width: 40em; font-size: 18px; }
+.op-lead:empty { display: none; }
+
+/* Operation Par */
+.portal-app #op-body .op-now { margin: 0 0 8px; font-size: 44px; font-weight: 700; line-height: 1.1; }
+.op-now small { display: block; margin: 0 0 2px; font-size: 16px; font-weight: 500; color: var(--muted); }
+.op-change { margin: -6px 0 12px; }
+.op-start { margin: 0 0 24px; max-width: 24em; }
+.op-start label { display: block; margin: 0 0 6px; font-weight: 600; }
+.op-start p { margin: 6px 0 0; font-size: 15px; color: var(--muted); }
+.op-nine { flex: 1 1 100%; display: flex; gap: 10px; margin: 0; padding: 0; border: 0; }
+.portal-app .op-nine legend { padding: 0; margin: 0 0 6px; font-size: 16px; font-weight: 600; }
+.portal-app .op-nine label { position: relative; flex: 0 1 180px; margin: 0; font-size: 18px; }
+.op-nine input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.op-nine span { display: block; padding: 10px 14px; border: 1px solid #c3c9c2; border-radius: 8px; }
+.op-nine small { display: block; font-size: 15px; font-weight: 400; }
+.op-nine input:checked + span { background: var(--green); border-color: var(--green); color: #fff; }
+.op-nine input:focus-visible + span { outline: 3px solid rgba(26,62,36,.35); outline-offset: 2px; }
+.op-setup { max-width: 44em; margin: 0 0 32px; }
+.op-setup summary { min-height: 44px; padding: 10px 0; font-weight: 600; color: var(--green); cursor: pointer; }
+.op-setup dl { margin: 0; border-top: 1px solid var(--line); }
+.op-setup dl div { display: grid; grid-template-columns: 9em minmax(0, 1fr); gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line); }
+.op-setup dt { color: var(--muted); }
+.op-setup dd { margin: 0; font-weight: 600; }
+.op-count { margin: -6px 0 12px; }
+.op-tees { width: 100%; max-width: 44em; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.op-tees th, .op-tees td { padding: 11px 8px 11px 0; border-bottom: 1px solid var(--line); text-align: left; font-weight: 400; }
+.op-tees thead th { border-bottom: 1.5px solid var(--green); font-size: 14px; color: var(--muted); vertical-align: bottom; }
+.op-tees tbody th { font-weight: 600; }
+.op-tees .is-now th, .op-tees .is-now td { background: var(--green); color: #fff; font-weight: 600; }
+.op-tees .is-now th { padding-left: 10px; }
+.op-tees .is-passed td:nth-child(2) { font-weight: 600; color: var(--green); }
+.portal-app #op-body .op-gap { margin-top: 36px; }
+.op-rounds b small { display: inline; }
+
+/* Putting Test */
+.portal-app .pt-box { width: 110px; height: 56px; margin: 0; padding-block: 0; font-size: 20px; font-weight: 700; }
+.pt-break { flex: 1 1 100%; }
+#pt-more { margin-bottom: 20px; }
+.pt-gap { margin: 0 0 32px; }
+.portal-app #pt-body .pt-ft { margin: 0 0 20px; font-size: 76px; font-weight: 700; line-height: 1; outline: none; font-variant-numeric: tabular-nums; }
+.pt-ft small { font-size: 24px; font-weight: 500; }
+.pt-picks { display: flex; gap: 8px; max-width: 420px; margin: 0 0 14px; }
+.pt-pick { flex: 1 1 0; min-height: 60px; padding: 0 6px; border: 1px solid #c3c9c2; border-radius: 8px; background: #fff; color: var(--ink); font: inherit; font-size: 20px; font-weight: 600; cursor: pointer; }
+.pt-pick[aria-pressed="true"] { background: var(--green); border-color: var(--green); color: #fff; }
+.pt-pick:focus-visible { outline: 3px solid rgba(26,62,36,.35); outline-offset: 2px; }
+.pt-miss { margin: 28px 0 0; }
+.pt-miss > p { margin: -6px 0 14px; color: var(--muted); }
+.pt-feet { display: flex; align-items: center; gap: 14px; margin: 0 0 14px; }
+.pt-feet label { font-weight: 600; }
+.pt-nav { margin-top: 24px; }
+#pt-body .sp-list li { padding: 8px 0; }
+.pt-see { justify-self: end; padding: 10px 0; color: var(--green); font-weight: 600; }
+.pt-lines { max-width: 44em; margin: 0 0 32px; border-top: 1.5px solid var(--green); }
+.pt-lines div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.pt-lines dt { font-weight: 600; }
+.pt-lines dt small { display: block; font-size: 15px; font-weight: 400; color: var(--muted); }
+.pt-lines dd { max-width: 7.5em; margin: 0; text-align: right; font-size: 19px; font-weight: 700; color: var(--green); font-variant-numeric: tabular-nums; }
+.pt-spots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; max-width: 420px; margin: 12px 0 36px; }
+.pt-spot, .pt-hole { display: grid; align-content: center; justify-items: center; min-height: 92px; padding: 6px; border: 1px solid var(--line); border-radius: 8px; color: var(--muted); font-size: 15px; text-align: center; }
+.pt-spot b { font-size: 24px; line-height: 1.1; font-weight: 500; }
+.pt-spot small { font-size: 14px; }
+.pt-spot.is-on { border-color: var(--green); color: var(--ink); }
+.pt-spot.is-on b { font-weight: 700; color: var(--green); }
+.pt-hole { border: 0; }
+.pt-hole span { display: grid; place-items: center; width: 62px; height: 62px; border-radius: 50%; background: #1a1f1b; color: #fff; }
+.pt-table + details, .pt-card { margin-top: 28px; }
+.pt-remove { margin-top: 24px; }
+
+@media (max-width: 600px) {
+  .op-wide { display: none; }
+  .op-nine label { flex: 1 1 0; }
+  .portal-app .pt-box { width: 104px; }
+  .op-tees th, .op-tees td { padding-right: 5px; }
+  .op-tees thead th { font-size: 13px; }
+  .pt-lines dd { font-size: 17px; }
+}

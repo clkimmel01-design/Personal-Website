@@ -22,11 +22,14 @@
 - Practice, coach view: Caleb's Practice page lists every golfer's saved sessions and driver speeds, newest first. Pick one golfer, or tap a session to read the score, habits, best shot and drills. Code: coachHome and see in dashboard/js/practice.js
 - Lesson plans in the student portal (Plans): Caleb writes private notes from a lesson for one golfer. They read it on Plans, with a link on Home. Text only, nothing to log (Caleb, 2026-12-28). Code: dashboard/js/plans.js
 - Driver Speed in the student portal (Tracking): one number per session (fastest club speed), Caleb's rules, 2 minute rest timer, cruising speed test (average of 5 normal drives) at the start and after every 8 sessions. Code: dashboard/js/speed.js
+- Putting Test in the student portal (Tracking): 18 random distances, every hole a par 2, recorded hole by hole or as totals. Speed control and miss spots as in Caleb’s Google Sheet "Putting test rules". Code: dashboard/js/putting.js
+- Operation Par in the student portal (Tracking): 9 holes at Longleaf on TrackMan, par or better moves you up a tee, and golfers can change tees any time (Caleb, 2027-01-01). Rules from Caleb’s Google Sheet "Operation Par". Code: dashboard/js/operation-par.js
 - Mindset in the student portal (Mental): 6 Golfer A and Golfer B stories Caleb can give as a task. Text is DRAFT in dashboard/js/mindset-stories.js
 - Tasks in the student portal: Caleb gives a task to one or more golfers (Students > Give a task), they tick it off on Home. Code: dashboard/js/tasks.js
 - Portal Home: to-dos first, then scores, then the newest lesson plan written out. The Practice page keeps two kinds of plan apart: Coach’s plan (Caleb writes it) and Your own practice plan (golfers generate it). Portal header shows the logo only and the person's name, never their email (Caleb, 2026-12-30)
 
 ## Next
+- Putting Test and Operation Par: run supabase/putting-tests.sql and supabase/operation-par.sql in Supabase before they go live (docs/portal-setup.md)
 - Caleb: read the 6 Mindset stories and change any wording
 - Driver Speed: run supabase/speed-sessions.sql in Supabase before it goes live (docs/portal-setup.md, "Add Driver Speed")
 - Lesson plans: run supabase/lesson-plans.sql in Supabase before it goes live (docs/portal-setup.md, "Add Lesson plans")
