@@ -20,6 +20,11 @@
 .pl-text ul, .pl-text ol { margin: 0 0 18px; padding-left: 1.3em; }
 .pl-text li { margin: 0 0 8px; padding-left: .2em; }
 .pl-text li::marker { color: var(--green); }
+/* The four steps: name on the left, words on the right */
+.pl-steps section { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 0 24px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.pl-steps section:first-child { padding-top: 0; }
+.portal-app .pl-text .pl-steps h2 { margin: 0; font-size: 20px; line-height: 30px; }
+.pl-steps section > div > :last-child { margin-bottom: 0; }
 .pl-tools { margin-top: 28px; }
 
 .pl-form { max-width: 44em; }
@@ -33,5 +38,6 @@
 
 @media (max-width: 800px) {
   .pl-text { font-size: 18px; }
+  .pl-steps section { grid-template-columns: minmax(0, 1fr); gap: 2px; padding: 14px 0; }
   .pl-list a { display: grid; }
 }

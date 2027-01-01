@@ -9,12 +9,24 @@
   var body = document.getElementById("plans-body");
   if (!body) return;
 
+  // Every new plan has the same four steps, in this order. They are saved as headings inside the plan's text,
+  // so the database didn't change and plans written before this still open. Renaming a step here turns
+  // plans already saved with the old name back into ordinary text with headings.
+  var STEPS = [
+    { name: "Problem", hint: "The one thing holding them back." },
+    { name: "Solution", hint: "What to do instead." },
+    { name: "Drill", hint: "How to practice it, and how much. Start a line with - for a list." },
+    { name: "Goal", hint: "How they’ll know it’s working." },
+    { name: "Notes", hint: "Anything else, like a link. Leave it empty if there’s nothing.", optional: true }
+  ];
+
   window.PortalPlans = { html: planHtml };   // Home shows the newest plan written out
   var s = await sb.auth.getSession();
   var session = s && s.data && s.data.session;
   if (!session) return;
 
   var TITLE_MAX = 100, BODY_MAX = 10000;   // same limits as supabase/lesson-plans.sql
+  var STEP_MAX = 1900;                     // five boxes together stay under BODY_MAX
 
   // ---------- Small helpers ----------
   function esc(t) {
@@ -45,7 +57,34 @@
       return '<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(url) + "</a>" + esc(end);
     }).join("");
   }
+  function joinSteps(vals) {
+    if (!vals.some(Boolean)) return "";
+    return STEPS.map(function (st, i) {
+      // A "# " inside a box would look like the next step, so it becomes plain text.
+      var v = (vals[i] || "").replace(/^[ \t]*#+[ \t]+/gm, "").trim();
+      return st.optional && !v ? "" : "# " + st.name + "\n" + v;
+    }).filter(Boolean).join("\n\n");
+  }
+  // The text of each step, or null when a plan isn't written in steps.
+  function splitSteps(text) {
+    var vals = [], ok = String(text).replace(/\r\n?/g, "\n").split("\n").every(function (line) {
+      var next = STEPS[vals.length];
+      if (next && line.trim() === "# " + next.name) { vals.push(""); return true; }
+      if (!vals.length) return !line.trim();
+      vals[vals.length - 1] += line + "\n";
+      return true;
+    });
+    if (!ok || STEPS.some(function (st, i) { return !st.optional && i >= vals.length; })) return null;
+    return STEPS.map(function (st, i) { return (vals[i] || "").trim(); });
+  }
   function planHtml(text) {
+    var vals = splitSteps(text);
+    if (!vals) return textHtml(text);
+    return '<div class="pl-steps">' + STEPS.map(function (st, i) {
+      return vals[i] || !st.optional ? '<section><h2>' + st.name + "</h2><div>" + textHtml(vals[i]) + "</div></section>" : "";
+    }).join("") + "</div>";
+  }
+  function textHtml(text) {
     var out = "", list = "", para = [];
     function endPara() { if (para.length) out += "<p>" + para.join("<br>") + "</p>"; para = []; }
     function endList() { if (list) out += "</" + list + ">"; list = ""; }
@@ -184,20 +223,28 @@
     var sid = coachPick, st = byId(sid);
     if (!st) { go(""); return; }
     var key = draftKey(sid, id), draft = readDraft(key), v = draft || p || { title: "", body: "", lesson_on: today() };
+    // A new plan gets the step boxes. An older plan written as one piece of text keeps its one box.
+    var steps = v.body ? splitSteps(v.body) : STEPS.map(function () { return ""; });
 
     draw(back(id || "", id ? "Back to the plan" : "All coach’s plans") + '<h1 tabindex="-1">' + (id ? "Edit plan for " : "New plan for ") + esc(fullName(st)) + "</h1>" +
       (draft ? '<p class="pr-flash">This is your unsaved writing from before. <button type="button" class="link-btn" id="plan-reset">' + (id ? "Go back to the saved plan" : "Start over") + "</button></p>" : "") +
       '<form id="plan-form" class="pl-form" novalidate>' +
       '<label for="plan-title">Title</label><input id="plan-title" class="pr-input" type="text" maxlength="' + TITLE_MAX + '" autocomplete="off" value="' + esc(v.title) + '">' +
       '<label for="plan-date">Lesson date</label><input id="plan-date" class="pr-input" type="date" min="2020-01-01" max="2099-12-31" value="' + esc(v.lesson_on) + '">' +
-      '<label for="plan-text">The plan</label><p class="pl-hint" id="plan-hint">Type it or paste it in. Start a line with # for a heading, or - for a bullet.</p>' +
-      '<textarea id="plan-text" class="pr-input" rows="14" maxlength="' + BODY_MAX + '" aria-describedby="plan-hint">' + "\n" + esc(v.body) + "</textarea>" +
+      (steps ? STEPS.map(function (x, i) {
+        return '<label for="plan-step-' + i + '">' + x.name + (x.optional ? " (optional)" : "") + '</label><p class="pl-hint" id="plan-hint-' + i + '">' + x.hint + "</p>" +
+          '<textarea id="plan-step-' + i + '" class="pr-input" rows="' + (x.name === "Drill" ? 5 : 3) + '" maxlength="' + STEP_MAX + '" aria-describedby="plan-hint-' + i + '">' + "\n" + esc(steps[i]) + "</textarea>";
+      }).join("") : '<label for="plan-text">The plan</label><p class="pl-hint" id="plan-hint">Type it or paste it in. Start a line with # for a heading, or - for a bullet.</p>' +
+        '<textarea id="plan-text" class="pr-input" rows="14" maxlength="' + BODY_MAX + '" aria-describedby="plan-hint">' + "\n" + esc(v.body) + "</textarea>") +
       '<p class="portal-msg" id="plan-msg" role="status" aria-live="polite" hidden></p>' +
       '<div class="bs-row"><button type="submit" class="btn">' + (id ? "Save changes" : "Share with " + esc(st.first_name)) + '</button><button type="button" class="link-btn" id="plan-look" aria-expanded="false" aria-controls="plan-look-box">See how it looks</button></div></form>' +
       '<div id="plan-look-box" class="pl-look" hidden></div>', true);
 
     var form = $("#plan-form"), msg = $("#plan-msg"), look = $("#plan-look"), lookBox = $("#plan-look-box");
-    function values() { return { title: $("#plan-title").value.trim(), body: $("#plan-text").value.trim(), lesson_on: $("#plan-date").value }; }
+    function bodyText() {
+      return steps ? joinSteps(STEPS.map(function (x, i) { return $("#plan-step-" + i).value.trim(); })) : $("#plan-text").value.trim();
+    }
+    function values() { return { title: $("#plan-title").value.trim(), body: bodyText(), lesson_on: $("#plan-date").value }; }
     function showLook() {
       var x = values();
       lookBox.innerHTML = '<article class="pl-plan"><h1>' + esc(x.title || "Untitled") + '</h1><div class="pl-text">' + (planHtml(x.body) || "<p>Nothing written yet.</p>") + "</div></article>";
@@ -217,6 +264,8 @@
       function stop(text, field) { P.say(msg, text, "error"); $(field).focus(); }
       if (!x.title) { stop("Give the plan a title.", "#plan-title"); return; }
       if (!x.lesson_on || !$("#plan-date").checkValidity()) { stop("Pick the lesson date.", "#plan-date"); return; }
+      var gap = steps ? STEPS.findIndex(function (st, i) { return !st.optional && !$("#plan-step-" + i).value.trim(); }) : -1;
+      if (gap !== -1) { stop("Fill in the " + STEPS[gap].name + " box.", "#plan-step-" + gap); return; }
       if (!x.body) { stop("Write the plan first.", "#plan-text"); return; }
       P.say(msg, "");
       P.busy(btn, true, "Saving…");
