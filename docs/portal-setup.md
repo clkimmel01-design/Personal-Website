@@ -86,6 +86,15 @@ Do this once, before the Driver Speed page goes live. It needs step 2 done first
 It only adds one table and its privacy rules. Running it twice is safe.
 Until it is run, the Driver Speed page says it couldn't load. Nothing else is affected.
 
+## Add the Putting Test and Operation Par
+Do this once, before they go live. It needs step 2 done first.
+1. In Supabase, open SQL Editor and click New query.
+2. Open `supabase/putting-tests.sql`, copy all of it, and paste it in. Press Run.
+3. Do the same with `supabase/operation-par.sql`.
+
+Each one should say "Success. No rows returned". Running them twice is safe.
+Until they are run, both pages say they couldn't load, and Home says some scores couldn't load.
+
 ## Add Tasks
 Do this once, before Tasks goes live. It needs step 2 done first.
 1. In Supabase, open SQL Editor and click New query.

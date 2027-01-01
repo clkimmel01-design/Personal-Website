@@ -67,10 +67,13 @@
         .order("lesson_on", { ascending: false }).order("created_at", { ascending: false }).limit(1)),
       get(sb.from("speed_sessions").select("practiced_on, saved_at, mph").eq("student_id", sid).eq("kind", "speed")
         .order("practiced_on", { ascending: false }).order("saved_at", { ascending: false }).limit(300)),
-      T.load(sid)
+      T.load(sid),
+      get(sb.from("putting_tests").select("played_on, saved_at, low_ft, high_ft, target, to_par").eq("student_id", sid)
+        .order("played_on", { ascending: false }).order("saved_at", { ascending: false }).limit(300)),
+      get(sb.from("operation_par_rounds").select("saved_at, tee, to_par").eq("student_id", sid).order("saved_at", { ascending: false }).limit(300))
     ]);
     if (no !== loadNo) return;   // a newer request has started
-    show(sid, { profile: r[0], sessions: r[1], striking: r[2], rounds: r[3], lessons: r[4], plans: r[5], speeds: r[6], tasks: r[7] });
+    show(sid, { profile: r[0], sessions: r[1], striking: r[2], rounds: r[3], lessons: r[4], plans: r[5], speeds: r[6], tasks: r[7], putting: r[8], par: r[9] });
   }
 
   // ---------- Caleb's note ----------
@@ -146,9 +149,13 @@
     }
     var speeds = d.speeds.data || [];
     if (speeds.length) html += scoreRow("Driver speed", "fastest swing, mph", speeds.map(function (x) { return Number(x.mph); }), false, null, String);
+    var putts = d.putting.data || [], tees = d.par.data || [];
+    if (putts.length) html += scoreRow("Putting Test", putts[0].low_ft + " to " + putts[0].high_ft + " ft, to par",   // only the same distances compare
+      putts.filter(function (x) { return x.low_ft === putts[0].low_ft && x.high_ft === putts[0].high_ft; }).map(function (x) { return x.to_par; }), true, putts[0].target, toPar);
+    if (tees.length) html += scoreRow("Operation Par", tees[0].tee + ", to par", tees.filter(function (x) { return x.tee === tees[0].tee; }).map(function (x) { return x.to_par; }), true, 0, toPar);
     if (rounds.length) html += scoreRow("Selection Game", "9 holes, to par", rounds.map(function (r) { return r.score_to_par; }), true, null, toPar);
 
-    var failed = d.sessions.failed || d.striking.failed || d.rounds.failed || d.speeds.failed;
+    var failed = d.sessions.failed || d.striking.failed || d.rounds.failed || d.speeds.failed || d.putting.failed || d.par.failed;
     if (!html) {
       return '<section class="sc-scores"><h1>' + (isCoach ? "Scores" : "Your scores") + '</h1><p>' + (failed ? "We can’t load your scores right now. Try reloading the page."
         : 'Nothing yet. Save a practice, take the <a href="#ball-striking">Ball Striking Challenge</a> or play the <a href="../selection-game.html">Selection Game</a>, and your score shows up here.') + "</p></section>";

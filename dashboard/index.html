@@ -18,6 +18,7 @@
   <link rel="stylesheet" href="css/scorecard.css">
   <link rel="stylesheet" href="css/plans.css">
   <link rel="stylesheet" href="css/speed.css">
+  <link rel="stylesheet" href="css/putting.css">
   <link rel="stylesheet" href="css/tasks.css">
   <link rel="stylesheet" href="css/mindset.css">
 </head>
@@ -99,7 +100,9 @@
         <h1>Tracking</h1>
         <ul class="cat-list">
           <li><a href="#ball-striking"><strong>Ball Striking Challenge</strong><span>Good shots with each club. Enough of them moves you up a level.</span></a></li>
+          <li><a href="#putting"><strong>Putting Test</strong><span>18 putts from random distances. Try to shoot 9 under.</span></a></li>
           <li><a href="#speed"><strong>Driver Speed</strong><span>The fastest swing from each speed session.</span></a></li>
+          <li><a href="#operation-par"><strong>Operation Par</strong><span>9 holes on TrackMan. Par or better moves you up a tee.</span></a></li>
           <li><a href="#stats"><strong>Stats</strong><span>Coming soon.</span></a></li>
           <!-- Strokes Gained hidden for now (Caleb, 2026-12-23). To bring it back: remove hidden, and add it to tabs and PARENT in js/dashboard.js. -->
           <li hidden><a href="#strokes"><strong>Strokes Gained</strong><span>Where you gain and lose strokes.</span></a></li>
@@ -170,6 +173,16 @@
       <!-- Tracking: Driver Speed (js/speed.js) -->
       <section class="dash-panel" data-panel="speed" hidden>
         <div id="sp-body"><p class="auth-small">Loading speeds…</p></div>
+      </section>
+
+      <!-- Tracking: Putting Test (js/putting.js) -->
+      <section class="dash-panel" data-panel="putting" hidden>
+        <div id="pt-body"><p class="auth-small">Loading scores…</p></div>
+      </section>
+
+      <!-- Tracking: Operation Par (js/operation-par.js) -->
+      <section class="dash-panel" data-panel="operation-par" hidden>
+        <div id="op-body"><p class="auth-small">Loading rounds…</p></div>
       </section>
 
       <!-- Tracking: Stats -->
@@ -316,5 +329,7 @@
   <script src="js/plans.js"></script>
   <script src="js/home.js"></script>
   <script src="js/speed.js"></script>
+  <script src="js/putting.js"></script>
+  <script src="js/operation-par.js"></script>
 </body>
 </html>
